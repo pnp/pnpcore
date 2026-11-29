@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - Added explanation why a model consolidated away inside a batch cannot be used #1922 [svermaak - svermaak]
 - Fixed list item add/update for long, float and decimal values #1914 [turquoise-turtle - turquoise-turtle]
 - Added HTML entity preservation when extracting and saving page web parts #1932 [bcameron1231 - Beau Cameron]
+- Fixec issue while changing of field properties #1934 [gszdev - gszdev]
 
 ## [1.19]
 
