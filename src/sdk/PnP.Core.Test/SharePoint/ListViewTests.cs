@@ -398,5 +398,99 @@ namespace PnP.Core.Test.SharePoint
 
             }
         }
+
+        [TestMethod]
+        public async Task SetListViewXmlAsync()
+        {
+            //TestCommon.Instance.Mocking = false;
+            using (var context = await TestCommon.Instance.GetContextAsync(TestCommon.TestSite))
+            {
+                IView result = null;
+                try
+                {
+                    var list = await context.Web.Lists.GetByTitleAsync("Documents", p => p.Title, p => p.ListExperience, p => p.Views);
+
+                    var viewTitle = "SetListViewXmlAsync";
+                    result = await list.Views.AddAsync(new ViewOptions()
+                    {
+                        Title = viewTitle,
+                        RowLimit = 3,
+                        ViewFields = new string[] { "DocIcon", "LinkFilenameNoMenu", "Modified" }
+                    });
+
+                    Assert.IsNotNull(result);
+                    Assert.AreEqual(viewTitle, result.Title);
+
+                    // Load the current view schema
+                    var listViews = await list.GetAsync(p => p.Views.QueryProperties(p => p.Title, p => p.ListViewXml));
+                    var view = listViews.Views.AsRequested().FirstOrDefault(v => v.Title == viewTitle);
+                    Assert.IsNotNull(view);
+                    Assert.IsFalse(view.ListViewXml.Contains("<ColumnWidth>"));
+
+                    // Add a column width definition to the view schema and persist it
+                    var viewXml = view.ListViewXml.Replace("</View>", "<ColumnWidth><FieldRef Name=\"Modified\" width=\"370\" /></ColumnWidth></View>");
+                    await view.SetViewXmlAsync(viewXml);
+
+                    // Reload the view and verify the column width was persisted without resetting the view fields
+                    listViews = await list.GetAsync(p => p.Views.QueryProperties(p => p.Title, p => p.ListViewXml, p => p.ViewFields));
+                    view = listViews.Views.AsRequested().FirstOrDefault(v => v.Title == viewTitle);
+                    Assert.IsNotNull(view);
+                    Assert.IsTrue(view.ListViewXml.Contains("<ColumnWidth><FieldRef Name=\"Modified\" width=\"370\" /></ColumnWidth>"));
+                    Assert.IsTrue(view.ViewFields.Items.Contains("Modified"));
+                }
+                finally
+                {
+                    // Removes the view
+                    await result.DeleteAsync();
+                }
+            }
+        }
+
+        [TestMethod]
+        public async Task SetListViewXml()
+        {
+            //TestCommon.Instance.Mocking = false;
+            using (var context = await TestCommon.Instance.GetContextAsync(TestCommon.TestSite))
+            {
+                IView result = null;
+                try
+                {
+                    var list = await context.Web.Lists.GetByTitleAsync("Documents", p => p.Title, p => p.ListExperience, p => p.Views);
+
+                    var viewTitle = "SetListViewXml";
+                    result = list.Views.Add(new ViewOptions()
+                    {
+                        Title = viewTitle,
+                        RowLimit = 3,
+                        ViewFields = new string[] { "DocIcon", "LinkFilenameNoMenu", "Modified" }
+                    });
+
+                    Assert.IsNotNull(result);
+                    Assert.AreEqual(viewTitle, result.Title);
+
+                    // Load the current view schema
+                    var listViews = await list.GetAsync(p => p.Views.QueryProperties(p => p.Title, p => p.ListViewXml));
+                    var view = listViews.Views.AsRequested().FirstOrDefault(v => v.Title == viewTitle);
+                    Assert.IsNotNull(view);
+                    Assert.IsFalse(view.ListViewXml.Contains("<ColumnWidth>"));
+
+                    // Add a column width definition to the view schema and persist it
+                    var viewXml = view.ListViewXml.Replace("</View>", "<ColumnWidth><FieldRef Name=\"Modified\" width=\"370\" /></ColumnWidth></View>");
+                    view.SetViewXml(viewXml);
+
+                    // Reload the view and verify the column width was persisted without resetting the view fields
+                    listViews = await list.GetAsync(p => p.Views.QueryProperties(p => p.Title, p => p.ListViewXml, p => p.ViewFields));
+                    view = listViews.Views.AsRequested().FirstOrDefault(v => v.Title == viewTitle);
+                    Assert.IsNotNull(view);
+                    Assert.IsTrue(view.ListViewXml.Contains("<ColumnWidth><FieldRef Name=\"Modified\" width=\"370\" /></ColumnWidth>"));
+                    Assert.IsTrue(view.ViewFields.Items.Contains("Modified"));
+                }
+                finally
+                {
+                    // Removes the view
+                    await result.DeleteAsync();
+                }
+            }
+        }
     }
 }
