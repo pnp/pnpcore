@@ -187,7 +187,7 @@ namespace PnP.Core.Model.SharePoint
             await RequestAsync(apiCall, HttpMethod.Post).ConfigureAwait(false);
         }
 
-        internal static ApiCall GetSetViewXmlApiCall(string viewXml)
+        private static ApiCall GetSetViewXmlApiCall(string viewXml)
         {
             var body = new
             {

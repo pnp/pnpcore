@@ -255,16 +255,18 @@ namespace PnP.Core.Model.SharePoint
         #region Methods
 
         /// <summary>
-        /// Sets the XML schema for the current view
+        /// Sets the XML schema for the current view. Use this method instead of updating <see cref="ListViewXml"/> when you
+        /// want to persist view settings that are only part of the view schema, e.g. column widths (<c>ColumnWidth</c>)
         /// </summary>
-        /// <param name="viewXml">XML schema to apply to the view</param>
+        /// <param name="viewXml">XML schema to apply to the view, e.g. the (modified) value of <see cref="ListViewXml"/></param>
         /// <returns></returns>
         Task SetViewXmlAsync(string viewXml);
 
         /// <summary>
-        /// Sets the XML schema for the current view
+        /// Sets the XML schema for the current view. Use this method instead of updating <see cref="ListViewXml"/> when you
+        /// want to persist view settings that are only part of the view schema, e.g. column widths (<c>ColumnWidth</c>)
         /// </summary>
-        /// <param name="viewXml">XML schema to apply to the view</param>
+        /// <param name="viewXml">XML schema to apply to the view, e.g. the (modified) value of <see cref="ListViewXml"/></param>
         /// <returns></returns>
         void SetViewXml(string viewXml);
 
