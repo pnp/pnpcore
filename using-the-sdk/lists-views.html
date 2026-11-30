@@ -130,6 +130,24 @@ var viewToUpdate = myList.Views.AsRequested().FirstOrDefault(p =&gt; p.Title == 
 viewToUpdate.Title = &quot;All&quot;;
 await viewToUpdate.UpdateAsync();
 </code></pre>
+<h2 id="updating-the-view-xml-schema">Updating the view XML schema</h2>
+<p>Some view settings, like column widths, are only part of the view's XML schema and are not persisted when you update the <code>ListViewXml</code> property using <code>UpdateAsync</code>. To change these you can use one of the <code>SetViewXml</code> methods, which apply the full XML schema to the view.</p>
+<pre><code class="lang-csharp">// Get Documents list with views, including the current view XML schema
+var myList = await context.Web.Lists.GetByTitleAsync(&quot;Documents&quot;, p =&gt; p.Views.QueryProperties(p =&gt; p.Title, p =&gt; p.ListViewXml));
+
+// Get the view to update
+var myView = myList.Views.AsRequested().FirstOrDefault(p =&gt; p.Title == &quot;All Documents&quot;);
+
+// Make the &quot;Modified&quot; column wider
+var viewXml = myView.ListViewXml.Replace(&quot;&lt;/View&gt;&quot;, &quot;&lt;ColumnWidth&gt;&lt;FieldRef Name=\&quot;Modified\&quot; width=\&quot;370\&quot; /&gt;&lt;/ColumnWidth&gt;&lt;/View&gt;&quot;);
+
+// Apply the updated XML schema to the view
+await myView.SetViewXmlAsync(viewXml);
+</code></pre>
+<div class="NOTE">
+<h5>Note</h5>
+<p>The XML you pass replaces the complete view schema, so it's recommended to start from the view's current <code>ListViewXml</code> value and only change what you need.</p>
+</div>
 <h2 id="deleting-a-view">Deleting a view</h2>
 <p>Deleting a view can be done using the regular Delete methods.</p>
 <pre><code class="lang-csharp">// Get Documents list with views via title

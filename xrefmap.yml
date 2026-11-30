@@ -53083,6 +53083,38 @@ references:
   isSpec: "True"
   fullName: PnP.Core.Model.SharePoint.IView.ServerRelativeUrl
   nameWithType: IView.ServerRelativeUrl
+- uid: PnP.Core.Model.SharePoint.IView.SetViewXml(System.String)
+  name: SetViewXml(string)
+  href: api/PnP.Core.Model.SharePoint.IView.html#PnP_Core_Model_SharePoint_IView_SetViewXml_System_String_
+  commentId: M:PnP.Core.Model.SharePoint.IView.SetViewXml(System.String)
+  name.vb: SetViewXml(String)
+  fullName: PnP.Core.Model.SharePoint.IView.SetViewXml(string)
+  fullName.vb: PnP.Core.Model.SharePoint.IView.SetViewXml(String)
+  nameWithType: IView.SetViewXml(string)
+  nameWithType.vb: IView.SetViewXml(String)
+- uid: PnP.Core.Model.SharePoint.IView.SetViewXml*
+  name: SetViewXml
+  href: api/PnP.Core.Model.SharePoint.IView.html#PnP_Core_Model_SharePoint_IView_SetViewXml_
+  commentId: Overload:PnP.Core.Model.SharePoint.IView.SetViewXml
+  isSpec: "True"
+  fullName: PnP.Core.Model.SharePoint.IView.SetViewXml
+  nameWithType: IView.SetViewXml
+- uid: PnP.Core.Model.SharePoint.IView.SetViewXmlAsync(System.String)
+  name: SetViewXmlAsync(string)
+  href: api/PnP.Core.Model.SharePoint.IView.html#PnP_Core_Model_SharePoint_IView_SetViewXmlAsync_System_String_
+  commentId: M:PnP.Core.Model.SharePoint.IView.SetViewXmlAsync(System.String)
+  name.vb: SetViewXmlAsync(String)
+  fullName: PnP.Core.Model.SharePoint.IView.SetViewXmlAsync(string)
+  fullName.vb: PnP.Core.Model.SharePoint.IView.SetViewXmlAsync(String)
+  nameWithType: IView.SetViewXmlAsync(string)
+  nameWithType.vb: IView.SetViewXmlAsync(String)
+- uid: PnP.Core.Model.SharePoint.IView.SetViewXmlAsync*
+  name: SetViewXmlAsync
+  href: api/PnP.Core.Model.SharePoint.IView.html#PnP_Core_Model_SharePoint_IView_SetViewXmlAsync_
+  commentId: Overload:PnP.Core.Model.SharePoint.IView.SetViewXmlAsync
+  isSpec: "True"
+  fullName: PnP.Core.Model.SharePoint.IView.SetViewXmlAsync
+  nameWithType: IView.SetViewXmlAsync
 - uid: PnP.Core.Model.SharePoint.IView.StyleId
   name: StyleId
   href: api/PnP.Core.Model.SharePoint.IView.html#PnP_Core_Model_SharePoint_IView_StyleId
