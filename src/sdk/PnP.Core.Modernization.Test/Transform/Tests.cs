@@ -1,9 +1,9 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PnP.Core.Modernization.Entities;
 using PnP.Core.Modernization.Pages;
 using PnP.Core.Modernization.Transform;
-using System;
-using System.Collections.Generic;
 
 namespace PnP.Core.Modernization.Tests.Transform
 {

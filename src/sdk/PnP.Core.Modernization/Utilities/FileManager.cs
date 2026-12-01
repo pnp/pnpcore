@@ -1,10 +1,10 @@
-﻿using PnP.Core.Modernization.Entities;
-using PnP.Core.Modernization.Telemetry;
-using PnP.Core.Modernization.Transform;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using PnP.Core.Modernization.Entities;
+using PnP.Core.Modernization.Telemetry;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Utilities
 {

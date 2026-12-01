@@ -1,10 +1,10 @@
+using System.Linq;
 using AngleSharp;
 using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PnP.Core.Modernization.Transform;
-using System.Linq;
 
 namespace PnP.Core.Modernization.Test.Transform.RichText
 {

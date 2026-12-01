@@ -1,9 +1,9 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PnP.Core.Modernization.Services;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Text.Json;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PnP.Core.Modernization.Services;
 
 namespace PnP.Core.Modernization.Tests.Transform.Wp
 {

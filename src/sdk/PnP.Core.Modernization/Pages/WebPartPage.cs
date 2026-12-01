@@ -1,10 +1,9 @@
-﻿using PnP.Core.Modernization.Entities;
-
-using PnP.Core.Modernization.Telemetry;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using PnP.Core.Modernization.Entities;
+using PnP.Core.Modernization.Telemetry;
 
 namespace PnP.Core.Modernization.Pages
 {

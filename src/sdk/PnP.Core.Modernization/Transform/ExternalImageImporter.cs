@@ -1,4 +1,3 @@
-using PnP.Core.Modernization.Telemetry;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -7,6 +6,7 @@ using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using PnP.Core.Modernization.Telemetry;
 
 namespace PnP.Core.Modernization.Transform
 {

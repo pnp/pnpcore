@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
 using AngleSharp.Html.Parser;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -7,11 +11,6 @@ using PnP.Core.Modernization.Entities;
 using PnP.Core.Modernization.Functions;
 using PnP.Core.Modernization.Telemetry;
 using PnP.Core.Modernization.Transform;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-
 
 namespace PnP.Core.Modernization.Test.Transform.Functions
 {

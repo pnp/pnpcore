@@ -1,14 +1,12 @@
-﻿using AngleSharp.Dom;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
 using AngleSharp.Html.Parser;
 using PnP.Core.Modernization.Entities;
-
 using PnP.Core.Modernization.Functions;
 using PnP.Core.Modernization.Telemetry;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
 
 namespace PnP.Core.Modernization.Transform
 {

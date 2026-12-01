@@ -1,12 +1,11 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
-
-using PnP.Core.Modernization.Entities;
-using PnP.Core.Modernization.Pages;
-using PnP.Core.Modernization.Transform;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using PnP.Core.Modernization.Entities;
+using PnP.Core.Modernization.Pages;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Tests.Transform.CommonTests
 {

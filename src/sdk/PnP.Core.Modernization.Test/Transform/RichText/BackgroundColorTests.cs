@@ -1,3 +1,4 @@
+using System;
 using AngleSharp;
 using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
@@ -7,7 +8,6 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using PnP.Core.Modernization.Telemetry;
 using PnP.Core.Modernization.Transform;
-using System;
 
 namespace PnP.Core.Modernization.Test.Transform.RichText
 {

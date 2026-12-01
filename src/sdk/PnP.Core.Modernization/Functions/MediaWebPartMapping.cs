@@ -1,11 +1,11 @@
-using AngleSharp.Html.Parser;
-using Newtonsoft.Json.Linq;
-using PnP.Core.Modernization.Telemetry;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using AngleSharp.Html.Parser;
+using Newtonsoft.Json.Linq;
+using PnP.Core.Modernization.Telemetry;
 
 namespace PnP.Core.Modernization.Functions
 {

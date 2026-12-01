@@ -1,14 +1,14 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PnP.Core.Modernization.Cache;
-using PnP.Core.Modernization.Entities;
-using PnP.Core.Modernization.Functions;
-using PnP.Core.Modernization.Transform;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text.Json;
 using System.Xml.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PnP.Core.Modernization.Cache;
+using PnP.Core.Modernization.Entities;
+using PnP.Core.Modernization.Functions;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Test.Transform.Functions
 {

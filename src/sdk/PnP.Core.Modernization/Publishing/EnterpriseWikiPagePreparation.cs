@@ -1,9 +1,9 @@
-using PnP.Core.Modernization.Cache;
-using PnP.Core.Provisioning.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
+using PnP.Core.Modernization.Cache;
+using PnP.Core.Provisioning.Utilities;
 
 namespace PnP.Core.Modernization.Publishing
 {

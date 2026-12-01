@@ -1,7 +1,7 @@
-﻿using PnP.Core.Modernization.Transform;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Telemetry
 {

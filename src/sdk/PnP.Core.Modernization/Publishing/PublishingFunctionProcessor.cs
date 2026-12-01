@@ -1,13 +1,12 @@
-
-using PnP.Core.Modernization.Functions;
-using PnP.Core.Modernization.Telemetry;
-using PnP.Core.Modernization.Transform;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using PnP.Core.Modernization.Functions;
+using PnP.Core.Modernization.Telemetry;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Publishing
 {

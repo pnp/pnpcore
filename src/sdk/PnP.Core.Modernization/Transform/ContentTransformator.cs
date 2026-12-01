@@ -1,15 +1,13 @@
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using PnP.Core.Modernization.Cache;
-using PnP.Core.Modernization.Entities;
-
-using PnP.Core.Modernization.Functions;
-using PnP.Core.Modernization.Telemetry;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using PnP.Core.Modernization.Cache;
+using PnP.Core.Modernization.Entities;
+using PnP.Core.Modernization.Functions;
+using PnP.Core.Modernization.Telemetry;
 
 namespace PnP.Core.Modernization.Transform
 {

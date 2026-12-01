@@ -1,5 +1,3 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PnP.Core.Modernization.Transform;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,6 +5,8 @@ using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Web;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Test.Transform.RichText
 {

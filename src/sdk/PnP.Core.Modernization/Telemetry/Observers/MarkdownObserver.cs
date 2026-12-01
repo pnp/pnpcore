@@ -1,10 +1,9 @@
-﻿using PnP.Core.Modernization.Entities;
-
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using PnP.Core.Modernization.Entities;
 
 namespace PnP.Core.Modernization.Telemetry.Observers
 {

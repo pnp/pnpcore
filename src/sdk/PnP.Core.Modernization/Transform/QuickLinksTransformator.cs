@@ -1,10 +1,10 @@
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using PnP.Core.Modernization.Telemetry;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Web;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using PnP.Core.Modernization.Telemetry;
 
 namespace PnP.Core.Modernization.Transform
 {

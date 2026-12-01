@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 
-
 namespace PnP.Core.Modernization.Transform
 {
     /// <summary>

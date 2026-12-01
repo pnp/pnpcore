@@ -1,6 +1,6 @@
-using PnP.Core.Modernization.Transform;
 using System.Collections.Generic;
 using System.Linq;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Publishing
 {

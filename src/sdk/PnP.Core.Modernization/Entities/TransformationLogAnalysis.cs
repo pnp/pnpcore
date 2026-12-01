@@ -1,6 +1,6 @@
-﻿using PnP.Core.Modernization.Telemetry;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using PnP.Core.Modernization.Telemetry;
 
 namespace PnP.Core.Modernization.Entities
 {

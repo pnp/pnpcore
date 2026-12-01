@@ -1,15 +1,15 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PnP.Core.Modernization.Utilities;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.SqlServer.Server;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PnP.Core.Modernization.Cache;
 using PnP.Core.Modernization.Publishing;
 using PnP.Core.Modernization.Telemetry.Observers;
 using PnP.Core.Modernization.Transform;
-using Microsoft.SqlServer.Server;
+using PnP.Core.Modernization.Utilities;
 
 namespace PnP.Core.Modernization.Tests.Transform.Mapping
 {

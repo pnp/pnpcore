@@ -1,16 +1,14 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
-using Newtonsoft.Json.Linq;
-
-using PnP.Core.Modernization.Cache;
-using PnP.Core.Modernization.Telemetry;
-using PnP.Core.Modernization.Telemetry.Observers;
-
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Net.Http;
 using System.Threading.Tasks;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Newtonsoft.Json.Linq;
+using PnP.Core.Modernization.Cache;
+using PnP.Core.Modernization.Telemetry;
+using PnP.Core.Modernization.Telemetry.Observers;
 
 namespace PnP.Core.Modernization.Tests.Transform
 {

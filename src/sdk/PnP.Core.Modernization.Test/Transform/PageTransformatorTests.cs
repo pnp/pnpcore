@@ -1,13 +1,13 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Net.Http;
+using System.Threading.Tasks;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using PnP.Core.Modernization.Cache;
 using PnP.Core.Modernization.Telemetry;
 using PnP.Core.Modernization.Transform;
-using System;
-using System.Linq;
-using System.Net.Http;
-using System.Linq.Expressions;
-using System.Threading.Tasks;
 
 namespace PnP.Core.Modernization.Tests.Transform
 {

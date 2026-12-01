@@ -1,5 +1,5 @@
-﻿using PnP.Core.Modernization.Entities;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
+using PnP.Core.Modernization.Entities;
 
 namespace PnP.Core.Modernization.Transform
 {

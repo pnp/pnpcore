@@ -1,7 +1,7 @@
+using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PnP.Core.Modernization.Services;
 using PnP.Core.Modernization.Transform;
-using System;
 
 namespace PnP.Core.Modernization.Tests.Transform
 {

@@ -1,12 +1,11 @@
-﻿using PnP.Core.Modernization;
-using PnP.Core.Modernization.Entities;
-using PnP.Core.Modernization.Pages;
-using PnP.Core.Modernization.Transform;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-
+using PnP.Core.Modernization;
+using PnP.Core.Modernization.Entities;
+using PnP.Core.Modernization.Pages;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization
 {

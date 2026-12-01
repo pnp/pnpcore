@@ -1,9 +1,9 @@
 ﻿using System;
-using System.Text;
 using System.Collections.Generic;
+using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PnP.Core.Modernization.Transform;
 using PnP.Core.Modernization.Telemetry.Observers;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Tests.Transform.CommonTests
 {

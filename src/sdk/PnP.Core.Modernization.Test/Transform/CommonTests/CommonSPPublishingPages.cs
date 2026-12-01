@@ -1,12 +1,12 @@
 ﻿using System;
-using System.Text;
 using System.Collections.Generic;
+using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PnP.Core.Modernization.Pages;
 using PnP.Core.Modernization.Publishing;
+using PnP.Core.Modernization.Telemetry;
 using PnP.Core.Modernization.Telemetry.Observers;
 using static PnP.Core.Modernization.Tests.TestCommon;
-using PnP.Core.Modernization.Pages;
-using PnP.Core.Modernization.Telemetry;
 
 namespace PnP.Core.Modernization.Tests.Transform.CommonTests
 {

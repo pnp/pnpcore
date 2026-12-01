@@ -1,17 +1,15 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PnP.Core.Auth;
-using PnP.Core.Modernization.Publishing;
-using PnP.Core.Modernization.Telemetry;
-using PnP.Core.Modernization.Telemetry.Observers;
-using PnP.Core.Modernization.Transform;
-
-
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PnP.Core.Auth;
+using PnP.Core.Modernization.Publishing;
+using PnP.Core.Modernization.Telemetry;
+using PnP.Core.Modernization.Telemetry.Observers;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Tests
 {

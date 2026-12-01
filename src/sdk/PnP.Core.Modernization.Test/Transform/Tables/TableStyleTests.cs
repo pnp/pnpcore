@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using AngleSharp;
 using AngleSharp.Css.Dom;
 using AngleSharp.Html.Parser;
@@ -5,8 +7,6 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using PnP.Core.Modernization.Telemetry;
 using PnP.Core.Modernization.Transform;
-using System;
-using System.Linq;
 
 namespace PnP.Core.Modernization.Tests.Transform.Tables
 {

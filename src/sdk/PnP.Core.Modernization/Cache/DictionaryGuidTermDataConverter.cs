@@ -1,8 +1,8 @@
-﻿using PnP.Core.Modernization.Entities;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using PnP.Core.Modernization.Entities;
 
 namespace PnP.Core.Modernization.Cache
 {

@@ -1,6 +1,13 @@
-﻿using Microsoft.Extensions.Caching.Distributed;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using Microsoft.Extensions.Caching.Distributed;
 using PnP.Core.Modernization.Entities;
-
 using PnP.Core.Modernization.Publishing;
 using PnP.Core.Modernization.Services.Core.CSOM;
 using PnP.Core.Modernization.Telemetry;
@@ -10,15 +17,6 @@ using PnP.Core.Provisioning;
 using PnP.Core.Provisioning.BaseTemplates;
 using PnP.Core.Provisioning.Model;
 using PageLayout = PnP.Core.Modernization.Publishing.PageLayout;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-
 
 namespace PnP.Core.Modernization.Cache
 {

@@ -1,10 +1,10 @@
-﻿using Microsoft.ApplicationInsights;
+﻿using System;
+using System.Collections.Generic;
+using System.Net;
+using Microsoft.ApplicationInsights;
 using Microsoft.ApplicationInsights.Extensibility;
 using PnP.Core.Modernization.Cache;
 using PnP.Core.Modernization.Transform;
-using System;
-using System.Collections.Generic;
-using System.Net;
 
 namespace PnP.Core.Modernization.Telemetry
 {

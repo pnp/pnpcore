@@ -1,14 +1,14 @@
-﻿using AngleSharp.Dom;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using Newtonsoft.Json;
 using PnP.Core.Modernization.Cache;
 using PnP.Core.Modernization.Functions;
 using PnP.Core.Modernization.Telemetry;
 using PnP.Core.Modernization.Transform;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 
 namespace PnP.Core.Modernization.Publishing
 {

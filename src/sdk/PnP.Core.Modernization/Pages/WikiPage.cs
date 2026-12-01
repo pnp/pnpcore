@@ -1,11 +1,11 @@
-﻿using AngleSharp.Dom;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
 using PnP.Core.Modernization.Entities;
 using PnP.Core.Modernization.Telemetry;
 using PnP.Core.Modernization.Transform;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace PnP.Core.Modernization.Pages
 {

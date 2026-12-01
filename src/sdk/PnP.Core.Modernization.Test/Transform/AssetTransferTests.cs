@@ -1,10 +1,10 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PnP.Core.Modernization.Transform;
-using PnP.Core.Modernization.Cache;
-using System;
+﻿using System;
 using System.Net;
 using System.Net.Http;
 using System.Text;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PnP.Core.Modernization.Cache;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Tests.Transform
 {

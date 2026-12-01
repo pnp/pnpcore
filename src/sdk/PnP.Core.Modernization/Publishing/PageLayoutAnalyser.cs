@@ -1,10 +1,4 @@
-﻿using AngleSharp.Dom;
-using AngleSharp.Html.Parser;
-
-using PnP.Core.Modernization.Publishing.Layouts;
-using PnP.Core.Modernization.Telemetry;
-using PnP.Core.Modernization.Transform;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -12,6 +6,11 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Web;
 using System.Xml.Serialization;
+using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
+using PnP.Core.Modernization.Publishing.Layouts;
+using PnP.Core.Modernization.Telemetry;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Publishing
 {

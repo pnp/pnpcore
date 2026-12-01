@@ -1,14 +1,13 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
-
-using PnP.Core.Modernization.Entities;
-using PnP.Core.Modernization.Publishing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Schema;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using PnP.Core.Modernization.Entities;
+using PnP.Core.Modernization.Publishing;
 using PageLayout = PnP.Core.Modernization.Publishing.PageLayout;
 
 namespace PnP.Core.Modernization.Tests.Transform.Publishing

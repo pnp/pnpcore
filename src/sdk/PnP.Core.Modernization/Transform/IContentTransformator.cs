@@ -1,5 +1,5 @@
-﻿using PnP.Core.Modernization.Entities;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using PnP.Core.Modernization.Entities;
 
 namespace PnP.Core.Modernization.Transform
 {

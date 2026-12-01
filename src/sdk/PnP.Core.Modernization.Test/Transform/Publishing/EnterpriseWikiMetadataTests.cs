@@ -1,15 +1,12 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
-using PnP.Core.Modernization.Publishing;
-using PnP.Core.Modernization.Extensions;
-
-
-
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Net.Http;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using PnP.Core.Modernization.Extensions;
+using PnP.Core.Modernization.Publishing;
 
 namespace PnP.Core.Modernization.Tests.Transform.Publishing
 {

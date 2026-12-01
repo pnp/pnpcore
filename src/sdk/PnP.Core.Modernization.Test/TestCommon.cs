@@ -1,13 +1,12 @@
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PnP.Core.Auth;
-
-using PnP.Core.Modernization.Services;
 using System;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml.Linq;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PnP.Core.Auth;
+using PnP.Core.Modernization.Services;
 
 namespace PnP.Core.Modernization.Tests
 {

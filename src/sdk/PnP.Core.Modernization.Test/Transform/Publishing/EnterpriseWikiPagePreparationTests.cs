@@ -7,7 +7,6 @@ using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PnP.Core;
 using PnP.Core.Modernization.Publishing;
-
 using BuiltInContentTypeId = PnP.Core.Provisioning.BuiltInContentTypeId;
 
 namespace PnP.Core.Modernization.Tests.Transform.Publishing

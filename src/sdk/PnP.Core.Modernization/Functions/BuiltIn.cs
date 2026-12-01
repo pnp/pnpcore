@@ -1,18 +1,17 @@
-﻿using AngleSharp;
-using AngleSharp.Html.Parser;
-using AngleSharp.Io;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using PnP.Core.Modernization.Telemetry;
-using PnP.Core.Modernization.Transform;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Web;
 using System.Xml.Linq;
-
+using AngleSharp;
+using AngleSharp.Html.Parser;
+using AngleSharp.Io;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using PnP.Core.Modernization.Telemetry;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Functions
 {

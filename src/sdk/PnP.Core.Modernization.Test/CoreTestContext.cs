@@ -1,7 +1,3 @@
-using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Options;
-
-
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -16,6 +12,8 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 
 namespace PnP.Core.Modernization.Tests
 {
@@ -66,12 +64,12 @@ namespace PnP.Core.Modernization.Tests
             {
                 var path = request.RequestUri.AbsolutePath;
                 var item = new Dictionary<string, object>
-                    {
-                        ["odata.type"] = "SP.Data.PagesItem",
-                        ["odata.id"] = request.RequestUri.GetLeftPart(UriPartial.Path),
-                        ["Id"] = id,
-                        ["ParentList"] = new { Id = listId }
-                    };
+                {
+                    ["odata.type"] = "SP.Data.PagesItem",
+                    ["odata.id"] = request.RequestUri.GetLeftPart(UriPartial.Path),
+                    ["Id"] = id,
+                    ["ParentList"] = new { Id = listId }
+                };
                 if (path.EndsWith($"/items({id})", StringComparison.OrdinalIgnoreCase))
                     return Json(item);
                 if (path.EndsWith("/items", StringComparison.OrdinalIgnoreCase))

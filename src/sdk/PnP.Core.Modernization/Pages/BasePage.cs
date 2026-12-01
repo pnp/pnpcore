@@ -1,12 +1,4 @@
-﻿using AngleSharp.Dom;
-using AngleSharp.Css.Parser;
-using AngleSharp.Html.Dom;
-using AngleSharp.Html.Parser;
-using PnP.Core.Modernization.Entities;
-
-using PnP.Core.Modernization.Telemetry;
-using PnP.Core.Modernization.Transform;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -16,6 +8,13 @@ using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.XPath;
+using AngleSharp.Css.Parser;
+using AngleSharp.Dom;
+using AngleSharp.Html.Dom;
+using AngleSharp.Html.Parser;
+using PnP.Core.Modernization.Entities;
+using PnP.Core.Modernization.Telemetry;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Pages
 {

@@ -1,14 +1,13 @@
-﻿
-using PnP.Core.Modernization.Cache;
-using PnP.Core.Modernization.Entities;
-using PnP.Core.Modernization.Telemetry;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
+using PnP.Core.Modernization.Cache;
+using PnP.Core.Modernization.Entities;
+using PnP.Core.Modernization.Telemetry;
 
 namespace PnP.Core.Modernization.Transform
 {

@@ -1,7 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PnP.Core.Modernization.Publishing;
 using Moq;
-
+using PnP.Core.Modernization.Publishing;
 
 namespace PnP.Core.Modernization.Tests.Transform.Publishing
 {

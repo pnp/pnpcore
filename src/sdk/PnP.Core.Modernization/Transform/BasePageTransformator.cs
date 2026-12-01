@@ -1,20 +1,17 @@
-﻿using AngleSharp.Html.Parser;
-using Newtonsoft.Json;
-
-using PnP.Core.Modernization.Cache;
-using PnP.Core.Modernization.Entities;
-
-using PnP.Core.Modernization.Functions;
-using PnP.Core.Modernization.Telemetry;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Xml.Serialization;
 using System.Xml.Linq;
-
-using System.IO;
+using System.Xml.Serialization;
+using AngleSharp.Html.Parser;
+using Newtonsoft.Json;
+using PnP.Core.Modernization.Cache;
+using PnP.Core.Modernization.Entities;
+using PnP.Core.Modernization.Functions;
+using PnP.Core.Modernization.Telemetry;
 using PnP.Core.Provisioning.Utilities;
 
 namespace PnP.Core.Modernization.Transform
