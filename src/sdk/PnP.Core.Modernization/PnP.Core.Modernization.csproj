@@ -3,10 +3,12 @@
     <TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <LangVersion>10.0</LangVersion>
     <RootNamespace>PnP.Core.Modernization</RootNamespace>
-    <AssemblyName>PnP.Core.Modernization</AssemblyName>
+    <AssemblyName>PnP.Core.Transformation</AssemblyName>
+    <PackageId>PnP.Core.Transformation</PackageId>
     <Version>1.19.0</Version>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <Description>The SharePoint Online page modernization engine for PnP Core SDK.</Description>
+    <PackageReleaseNotes>This package contains the PnP Framework modernization engine ported to PnP Core. It replaces the retired experimental Transformation framework and is not API-compatible with its 1.15.x packages. C# namespaces remain PnP.Core.Modernization.</PackageReleaseNotes>
     <Authors>PnP</Authors>
     <Company>PnP</Company>
     <Copyright>PnP 2025</Copyright>

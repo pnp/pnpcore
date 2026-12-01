@@ -1,4 +1,16 @@
-# PnP Core Modernization
+# PnP Core Transformation
+
+`PnP.Core.Transformation` is the SharePoint Online page modernization package.
+It contains `PnP.Core.Transformation.dll`; its C# namespaces remain
+`PnP.Core.Modernization`.
+
+This package replaces the retired experimental `PnP.Core.Transformation`
+framework. It is not an API-compatible upgrade from the old `1.15.x` packages
+and does not implement their source-provider and transformation-executor APIs.
+Applications using that framework or `PnP.Core.Transformation.SharePoint` must
+adapt to the modernization APIs rather than only update their package reference.
+Custom functions compiled against `PnP.Core.Modernization.dll` must be rebuilt
+against the renamed assembly.
 
 This is the migration-first port of the PnP Framework page modernization engine.
 The source and test fixtures were imported from
