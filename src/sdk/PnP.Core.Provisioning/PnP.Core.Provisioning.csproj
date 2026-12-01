@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>netstandard2.0;net10.0;net11.0</TargetFrameworks>
 		<LangVersion>10.0</LangVersion>
 		<RootNamespace>PnP.Core.Provisioning</RootNamespace>
 		<AssemblyName>PnP.Core.Provisioning</AssemblyName>
@@ -58,7 +58,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.0-*">
+		<PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.100-*">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
@@ -78,16 +78,12 @@
 		<PackageReference Include="System.IO.Packaging" Version="4.7.0" />
 	</ItemGroup>
 
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
-		<PackageReference Include="System.IO.Packaging" Version="8.0.1" />
-	</ItemGroup>
-
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net9.0' ">
-		<PackageReference Include="System.IO.Packaging" Version="9.0.0" />
-	</ItemGroup>
-
 	<ItemGroup Condition=" '$(TargetFramework)' == 'net10.0' ">
 		<PackageReference Include="System.IO.Packaging" Version="10.0.0" />
+	</ItemGroup>
+
+	<ItemGroup Condition=" '$(TargetFramework)' == 'net11.0' ">
+		<PackageReference Include="System.IO.Packaging" Version="11.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -115,11 +111,11 @@
 		  The provisioning XML schemas ship as embedded resources: each XMLPnPSchemaV*Serializer loads its
 		  own .xsd by manifest resource name to validate templates. The resource name is derived from the
 		  root namespace plus the folder path, e.g.
-		    PnP.Core.Provisioning.Providers.Xml.ProvisioningSchema-2022-09.xsd
+		    PnP.Core.Provisioning.Providers.Xml.ProvisioningSchema-2026-09.xsd
 		  so moving these files means updating the corresponding serializer.
 
 		  The matching .cs files are generated from these schemas with the .NET Framework xsd tool:
-		    xsd.exe ProvisioningSchema-2022-09.xsd /c /l:CS /n:PnP.Core.Provisioning.Providers.Xml.V202209
+		    xsd.exe ProvisioningSchema-2026-09.xsd /c /l:CS /n:PnP.Core.Provisioning.Providers.Xml.V202609
 		  See Providers\Xml\readme.md and migration doc 04-schema-and-serializers.md.
 		-->
 		<EmbeddedResource Include="Providers\Xml\ProvisioningSchema-2019-03.xsd" />
@@ -127,6 +123,7 @@
 		<EmbeddedResource Include="Providers\Xml\ProvisioningSchema-2020-02.xsd" />
 		<EmbeddedResource Include="Providers\Xml\ProvisioningSchema-2021-03.xsd" />
 		<EmbeddedResource Include="Providers\Xml\ProvisioningSchema-2022-09.xsd" />
+		<EmbeddedResource Include="Providers\Xml\ProvisioningSchema-2026-09.xsd" />
 	</ItemGroup>
 
 	<ItemGroup>

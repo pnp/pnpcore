@@ -10,10 +10,22 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- Added support for .NET 11 #1925 [gautamdsheth - Gautam Sheth]
+- Added page filter for template extraction #1926 [Magnus-K-work - Magnus-K-work]
+- Added new provisioning schema - added flexible layout support #1883 [adam-it - Adam Wójcik]
+- Added SetViewXml API for list views #1826 [Guflly - Guflly]
+
 ### Changed
 
 - Allowed setting web part inside of a full width section #1882 [adam-it - Adam Wójcik]
 - Removed application insights #1915 [adam-it - Adam Wójcik]
+- Updated EndBug/add-and-commit to a commit hash in docfx workflow #1938 [Lil-Clanky - Marnix de Jong]
+- Added support for modern header footer #1859 [czullu - Christian Zuellig] [nicolaor - Rene Nicolao]
+- Dropped support for .NET 8/9 #1925 [gautamdsheth - Gautam Sheth]
+- Added explanation why a model consolidated away inside a batch cannot be used #1922 [svermaak - svermaak]
+- Fixed list item add/update for long, float and decimal values #1914 [turquoise-turtle - turquoise-turtle]
+- Added HTML entity preservation when extracting and saving page web parts #1932 [bcameron1231 - Beau Cameron]
+- Fixec issue while changing of field properties #1934 [gszdev - gszdev]
 
 ## [1.19]
 
