@@ -1,14 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.0;net10.0;net11.0</TargetFrameworks>
     <LangVersion>10.0</LangVersion>
     <RootNamespace>PnP.Core.Modernization</RootNamespace>
-    <AssemblyName>PnP.Core.Transformation</AssemblyName>
-    <PackageId>PnP.Core.Transformation</PackageId>
+    <AssemblyName>PnP.Core.Modernization</AssemblyName>
     <Version>1.19.0</Version>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
-    <Description>The SharePoint Online page modernization engine for PnP Core SDK.</Description>
-    <PackageReleaseNotes>This package contains the PnP Framework modernization engine ported to PnP Core. It replaces the retired experimental Transformation framework and is not API-compatible with its 1.15.x packages. C# namespaces remain PnP.Core.Modernization.</PackageReleaseNotes>
+    <Description>Convert classic SharePoint Online wiki, web part, blog, publishing, and Enterprise Wiki pages into modern pages using PnP Core SDK. Includes content and web part conversion, page layout mappings, and metadata preservation.</Description>
     <Authors>PnP</Authors>
     <Company>PnP</Company>
     <Copyright>PnP 2025</Copyright>

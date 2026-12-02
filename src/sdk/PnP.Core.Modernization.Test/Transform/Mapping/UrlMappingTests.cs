@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,6 +18,8 @@ namespace PnP.Core.Modernization.Tests.Transform.Mapping
     [TestCategory("Integration")]
     public class UrlMappingTests
     {
+        public TestContext TestContext { get; set; }
+
         [TestMethod]
         public void UrlMappingFileLoadTest()
         {
@@ -35,18 +38,20 @@ namespace PnP.Core.Modernization.Tests.Transform.Mapping
         }
 
         [TestMethod]
+        [TestCategory("Manual")]
+        [Ignore("Run manually with Hot-Off-The-Press pages in the News folder of SPOPublishingSite and a configured SPOTargetSiteUrl; overwrites targets and requires URL/report inspection.")]
         public void PublishingPageUrlTest()
         {
-            using (var targetClientContext = TestCommon.CreateClientContext("https://capadevtest.sharepoint.com/sites/PnPSauceModern"))
+            Directory.CreateDirectory(TestContext.ResultsDirectory);
+            using (var targetClientContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPOTargetSiteUrl")))
             {
-                using (var sourceClientContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPODevSiteUrl")))
+                using (var sourceClientContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPOPublishingSite")))
                 {
                     var pageTransformator = new PublishingPageTransformator(sourceClientContext, targetClientContext);
-                    pageTransformator.RegisterObserver(new MarkdownObserver(folder: "c:\\temp", includeVerbose: true));
-                    //using var reportContext = PnP.Framework.PnPCoreSdk.Instance.GetPnPContext(targetClientContext);
-                    //pageTransformator.RegisterObserver(new MarkdownToSharePointObserver(reportContext.Web, includeVerbose: true));
+                    pageTransformator.RegisterObserver(new MarkdownObserver(folder: TestContext.ResultsDirectory, includeVerbose: true));
 
                     var pages = sourceClientContext.Web.GetPagesFromList("Pages", folder: "News", pageNameStartsWith: "Hot-Off-The-Press");
+                    pages.FailTestIfZero();
 
                     foreach (IListItem page in pages)
                     {
@@ -64,6 +69,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Mapping
                         pti.MappingProperties["UseCommunityScriptEditor"] = "true";
 
                         var result = pageTransformator.Transform(pti);
+                        Assert.IsFalse(string.IsNullOrEmpty(result));
                     }
 
                     pageTransformator.FlushObservers();

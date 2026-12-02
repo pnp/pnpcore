@@ -1,194 +1,134 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PnP.Core.Modernization.Cache;
+using System;
+using System.IO;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PnP.Core.Modernization.Publishing;
 using PnP.Core.Modernization.Telemetry.Observers;
+using PnP.Core.Modernization.Transform;
 
 namespace PnP.Core.Modernization.Tests.Transform.Publishing
 {
     [TestClass]
-    [TestCategory("Integration")]
+    [TestCategory("Manual")]
     public class PublishingPageTests
     {
-        #region Test initialization
-        [ClassInitialize()]
-        public static void ClassInit(TestContext context)
-        {
-            //using (var cc = TestCommon.CreateClientContext())
-            //{
-            //    // Clean all migrated pages before next run
-            //    var pages = cc.Web.GetPages("Migrated_");
-
-            //    foreach (var page in pages.ToList())
-            //    {
-            //        page.DeleteObject();
-            //    }
-
-            //    cc.ExecuteQueryRetry();
-            //}
-        }
-
-        [ClassCleanup()]
-        public static void ClassCleanup()
-        {
-
-        }
-
-        #endregion
-
-
+        public TestContext TestContext { get; set; }
 
         [TestMethod]
+        [Ignore("Run manually after configuring SPOPublishingSite/SPOTargetSiteUrl and the volvo fixtures/mappings; overwrites and publishes target pages as news.")]
         public void BasicPublishingPageTest()
         {
-            using (var targetClientContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPOTargetSiteUrl")))
+            Directory.CreateDirectory(TestContext.ResultsDirectory);
+            var mappingPath = Path.Combine(AppContext.BaseDirectory, "Transform", "Publishing", "custompagelayoutmapping.xml");
+            var mapping = new PageLayoutManager().LoadPageLayoutMappingFile(mappingPath);
+
+            using (var targetContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPOTargetSiteUrl")))
+            using (var sourceContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPOPublishingSite")))
             {
-                //https://bertonline.sharepoint.com/sites/modernizationtestportal
-                using (var sourceClientContext = TestCommon.CreateClientContext("https://bertonline.sharepoint.com/sites/devportal/en-us"))
-                {
-                    //"C:\github\sp-dev-modernization\Tools\SharePoint.Modernization\PnP.Core.Modernization.Tests\Transform\Publishing\custompagelayoutmapping.xml"
-                    //"C:\temp\mappingtest.xml"
-                    //@"C:\github\sp-dev-modernization\Tools\SharePoint.Modernization\PnP.Core.Modernization.Tests\Transform\Publishing\webpartmapping.xml"
-                    //var pageTransformator = new PublishingPageTransformator(sourceClientContext, targetClientContext, @"C:\github\sp-dev-modernization\Tools\SharePoint.Modernization\PnP.Core.Modernization.Tests\Transform\Publishing\webpartmapping.xml", @"C:\github\sp-dev-modernization\Tools\SharePoint.Modernization\PnP.Core.Modernization.Tests\Transform\Publishing\custompagelayoutmapping.xml");
-                    var pageTransformator = new PublishingPageTransformator(sourceClientContext, targetClientContext , @"D:\github\pnpframework\src\lib\PnP.Core.Modernization.Test\Transform\Publishing\custompagelayoutmapping.xml");
-                    pageTransformator.RegisterObserver(new MarkdownObserver(folder: "d:\\temp", includeVerbose:true));
-                    //using var reportContext = PnP.Framework.PnPCoreSdk.Instance.GetPnPContext(targetClientContext);
-                    //pageTransformator.RegisterObserver(new MarkdownToSharePointObserver(reportContext.Web, includeVerbose: true));
+                var transformator = new PublishingPageTransformator(
+                    sourceContext, targetContext, BasePageTransformator.LoadDefaultWebPartMapping(), mapping);
+                transformator.RegisterObserver(new MarkdownObserver(folder: TestContext.ResultsDirectory, includeVerbose: true));
 
-                    var pages = sourceClientContext.Web.GetPagesFromList("Pages", "volvo");
-                    //var pages = sourceClientContext.Web.GetPagesFromList("Pages", folder:"News");
-
-                    foreach (IListItem page in pages)
-                    {
-                        PublishingPageTransformationInformation pti = new PublishingPageTransformationInformation(page)
-                        {
-                            // If target page exists, then overwrite it
-                            Overwrite = true,
-
-                            // Don't log test runs
-                            SkipTelemetry = true,  
-
-                            KeepPageCreationModificationInformation = true,
-                            
-                            PostAsNews = true,
-
-                            TermMappingFile = @"D:\github\pnpframework\src\lib\PnP.Core.Modernization.Test\Transform\Mapping\termmapping_sample2.csv",
-
-                            UrlMappingFile = @"D:\github\pnpframework\src\lib\PnP.Core.Modernization.Test\Transform\Mapping\urlmapping_sample.csv",
-
-                            UserMappingFile = @"D:\github\pnpframework\src\lib\PnP.Core.Modernization.Test\Transform\Mapping\usermapping_sample2.csv",
-
-                            DisablePageComments = true,
-
-                            PublishCreatedPage = true,
-
-                            //RemoveEmptySectionsAndColumns = false,
-
-                            // Configure the page header, empty value means ClientSidePageHeaderType.None
-                            //PageHeader = new ClientSidePageHeader(cc, ClientSidePageHeaderType.None, null),
-
-                            // Replace embedded images and iframes with a placeholder and add respective images and video web parts at the bottom of the page
-                            // HandleWikiImagesAndVideos = false,
-
-                            // Callout to your custom code to allow for title overriding
-                            //PageTitleOverride = titleOverride,
-
-                            // Callout to your custom layout handler
-                            //LayoutTransformatorOverride = layoutOverride,
-
-                            // Callout to your custom content transformator...in case you fully want replace the model
-                            //ContentTransformatorOverride = contentOverride,
-                        };
-
-                        pti.MappingProperties["SummaryLinksToQuickLinks"] = "true";
-                        pti.MappingProperties["UseCommunityScriptEditor"] = "true";
-
-                        var result = pageTransformator.Transform(pti);
-                    }
-
-                    pageTransformator.FlushObservers();
-                }
-            }
-        }
-
-        [TestMethod]
-        public void PageLayout_AnalyzeByPages_Test()
-        {
-            //https://bertonline.sharepoint.com/sites/modernizationtestportal
-            using (var sourceClientContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPODevSiteUrl")))
-            {
-                var pages = sourceClientContext.Web.GetPagesFromList("Pages");
-                var analyzer = new PageLayoutAnalyser(sourceClientContext);
+                var pages = sourceContext.Web.GetPagesFromList("Pages", "volvo");
+                pages.FailTestIfZero();
 
                 foreach (IListItem page in pages)
                 {
-                    analyzer.AnalysePageLayoutFromPublishingPage(page);    
+                    var information = new PublishingPageTransformationInformation(page)
+                    {
+                        Overwrite = true,
+                        SkipTelemetry = true,
+                        KeepPageCreationModificationInformation = true,
+                        PostAsNews = true,
+                        TermMappingFile = Path.Combine(AppContext.BaseDirectory, "Transform", "Mapping", "termmapping_sample2.csv"),
+                        UrlMappingFile = Path.Combine(AppContext.BaseDirectory, "Transform", "Mapping", "urlmapping_sample.csv"),
+                        UserMappingFile = Path.Combine(AppContext.BaseDirectory, "Transform", "Mapping", "usermapping_sample2.csv"),
+                        DisablePageComments = true,
+                        PublishCreatedPage = true
+                    };
+
+                    information.MappingProperties["SummaryLinksToQuickLinks"] = "true";
+                    information.MappingProperties["UseCommunityScriptEditor"] = "true";
+
+                    Assert.IsFalse(string.IsNullOrEmpty(transformator.Transform(information)));
                 }
 
-                analyzer.GenerateMappingFile("c:\\temp", "mappingtest.xml");
+                transformator.FlushObservers();
             }
         }
 
         [TestMethod]
+        [Ignore("Run manually after configuring SPOPublishingSite with publishing fixtures; inspect the generated mappingtest.xml in the test results directory.")]
+        public void PageLayout_AnalyzeByPages_Test()
+        {
+            Directory.CreateDirectory(TestContext.ResultsDirectory);
+            using (var sourceContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPOPublishingSite")))
+            {
+                var pages = sourceContext.Web.GetPagesFromList("Pages");
+                pages.FailTestIfZero();
+                var analyzer = new PageLayoutAnalyser(sourceContext);
+
+                foreach (IListItem page in pages)
+                {
+                    analyzer.AnalysePageLayoutFromPublishingPage(page);
+                }
+
+                var mappingPath = analyzer.GenerateMappingFile(TestContext.ResultsDirectory, "mappingtest.xml");
+                Assert.IsTrue(File.Exists(mappingPath));
+            }
+        }
+
+        [TestMethod]
+        [Ignore("Run manually after configuring SPOPublishingSite; inspect the generated mappingalltest.xml in the test results directory.")]
         public void PageLayout_AnalyseAll_Test()
         {
-            //https://bertonline.sharepoint.com/sites/modernizationtestportal
-            using (var sourceClientContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPODevSiteUrl")))
+            Directory.CreateDirectory(TestContext.ResultsDirectory);
+            using (var sourceContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPOPublishingSite")))
             {
-                
-                var analyzer = new PageLayoutAnalyser(sourceClientContext);
-                analyzer.AnalyseAll();                
+                var analyzer = new PageLayoutAnalyser(sourceContext);
+                analyzer.AnalyseAll();
 
-                analyzer.GenerateMappingFile("c:\\temp", "mappingalltest.xml");
+                var mappingPath = analyzer.GenerateMappingFile(TestContext.ResultsDirectory, "mappingalltest.xml");
+                Assert.IsTrue(File.Exists(mappingPath));
             }
         }
 
         [TestMethod]
+        [Ignore("Run manually with D88_specs fixtures in SPOPublishingSite, SPOTargetSiteUrl, and a matching Transform/Publishing/contosomapping.xml; overwrites and publishes target pages as news.")]
         public void PageTransformationDemoTest()
         {
-            using (var targetClientContext = TestCommon.CreateClientContext("https://bertonline.sharepoint.com/sites/pagetransformationdemotarget"))
+            Directory.CreateDirectory(TestContext.ResultsDirectory);
+            var mappingPath = Path.Combine(AppContext.BaseDirectory, "Transform", "Publishing", "contosomapping.xml");
+            var mapping = new PageLayoutManager().LoadPageLayoutMappingFile(mappingPath);
+
+            using (var targetContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPOTargetSiteUrl")))
+            using (var sourceContext = TestCommon.CreateClientContext(TestCommon.AppSetting("SPOPublishingSite")))
             {
-                //https://bertonline.sharepoint.com/sites/modernizationtestportal
-                using (var sourceClientContext = TestCommon.CreateClientContext("https://bertonline.sharepoint.com/sites/pagetransformationdemoportal"))
+                var transformator = new PublishingPageTransformator(
+                    sourceContext, targetContext, BasePageTransformator.LoadDefaultWebPartMapping(), mapping);
+                transformator.RegisterObserver(new MarkdownObserver(folder: TestContext.ResultsDirectory, includeVerbose: true));
+
+                var pages = sourceContext.Web.GetPagesFromList("Pages", "D88_specs");
+                pages.FailTestIfZero();
+
+                foreach (IListItem page in pages)
                 {
-                    //"C:\github\sp-dev-modernization\Tools\SharePoint.Modernization\PnP.Core.Modernization.Tests\Transform\Publishing\custompagelayoutmapping.xml"
-                    //"C:\temp\mappingtest.xml"
-                    //@"C:\github\sp-dev-modernization\Tools\SharePoint.Modernization\PnP.Core.Modernization.Tests\Transform\Publishing\webpartmapping.xml"
-                    //var pageTransformator = new PublishingPageTransformator(sourceClientContext, targetClientContext, @"C:\github\sp-dev-modernization\Tools\SharePoint.Modernization\PnP.Core.Modernization.Tests\Transform\Publishing\webpartmapping.xml", @"C:\github\sp-dev-modernization\Tools\SharePoint.Modernization\PnP.Core.Modernization.Tests\Transform\Publishing\custompagelayoutmapping.xml");
-                    var pageTransformator = new PublishingPageTransformator(sourceClientContext, targetClientContext, @"E:\CAB2021\contosomapping.xml");
-                    pageTransformator.RegisterObserver(new MarkdownObserver(folder: "E:\\CAB2021", includeVerbose: true));
-                    //using var reportContext = PnP.Framework.PnPCoreSdk.Instance.GetPnPContext(targetClientContext);
-                    //pageTransformator.RegisterObserver(new MarkdownToSharePointObserver(reportContext.Web, includeVerbose: true));
-
-                    var pages = sourceClientContext.Web.GetPagesFromList("Pages", "D88_specs");
-                    //var pages = sourceClientContext.Web.GetPagesFromList("Pages", folder:"News");
-
-                    foreach (IListItem page in pages)
+                    var information = new PublishingPageTransformationInformation(page)
                     {
-                        PublishingPageTransformationInformation pti = new PublishingPageTransformationInformation(page)
-                        {
-                            // If target page exists, then overwrite it
-                            Overwrite = true,
+                        Overwrite = true,
+                        SkipTelemetry = true,
+                        KeepPageCreationModificationInformation = true,
+                        PostAsNews = true,
+                        PublishCreatedPage = true
+                    };
 
-                            // Don't log test runs
-                            SkipTelemetry = true,
+                    information.MappingProperties["SummaryLinksToQuickLinks"] = "true";
+                    information.MappingProperties["UseCommunityScriptEditor"] = "true";
 
-                            KeepPageCreationModificationInformation = true,
-
-                            PostAsNews = true,
-
-                            PublishCreatedPage = true,
-                        };
-
-                        pti.MappingProperties["SummaryLinksToQuickLinks"] = "true";
-                        pti.MappingProperties["UseCommunityScriptEditor"] = "true";
-
-                        var result = pageTransformator.Transform(pti);
-                    }
-
-                    pageTransformator.FlushObservers();
+                    Assert.IsFalse(string.IsNullOrEmpty(transformator.Transform(information)));
                 }
+
+                transformator.FlushObservers();
             }
         }
-
     }
 }

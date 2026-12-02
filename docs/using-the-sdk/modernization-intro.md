@@ -1,8 +1,8 @@
 # Modernizing classic pages
 
-The `PnP.Core.Transformation` package converts classic SharePoint Online pages into modern pages. It supports wiki pages, web part pages, blog posts, publishing pages, and Enterprise Wiki pages. Mappings describe how to turn their content and web parts into modern sections and controls.
+The `PnP.Core.Modernization` package converts classic SharePoint Online pages into modern pages. It supports wiki pages, web part pages, blog posts, publishing pages, and Enterprise Wiki pages. Mappings describe how to turn their content and web parts into modern sections and controls.
 
-The package contains `PnP.Core.Transformation.dll` and uses the `PnP.Core.Modernization` namespaces. It replaces the retired experimental `PnP.Core.Transformation` framework, but is not API-compatible with its `1.15.x` packages or the old `PnP.Core.Transformation.SharePoint` provider.
+Only SharePoint Online sources and destinations are supported. For on-premises SharePoint sources, use the legacy [PnP Framework](https://github.com/pnp/pnpframework) page modernization engine instead.
 
 Use this package to transform existing classic content. To create or edit modern pages directly, use the [pages API](pages-intro.md).
 

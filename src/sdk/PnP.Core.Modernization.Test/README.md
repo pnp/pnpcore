@@ -10,13 +10,29 @@ dotnet test src\sdk\PnP.Core.Modernization.Test\PnP.Core.Modernization.Test.cspr
 | --- | --- |
 | `Offline` | Transformation tests, Core-interface mocks, and HTTP fixtures; selected by default and in CI. |
 | `Integration` | SharePoint Online scenarios using `TestCommon`/`App.config` for fixture URLs and certificate authentication. |
-| `Manual` | HTML file-output exercise requiring a local file path. |
+| `Manual` | Fixture-dependent transformations, layout analysis, and file-output exercises requiring manual setup or inspection. |
 | `Live` | Opt-in page transformation and SharePoint reporting smoke tests. |
 
 `offline.runsettings` selects only `Offline` tests when no filter is supplied.
 Use `--filter TestCategory=Integration`, `Manual`, or `Live` to select another
 category after configuring its fixtures. Some integration tests require manual
 inspection and report `Assert.Inconclusive`.
+
+## Manual scenarios
+
+The fixture-driven bullet, detection, header, rich-text, table, web-part, and
+publishing scenarios use `[Ignore]` with their setup requirements. To run one,
+configure the test sites and certificate authentication, prepare the named
+fixtures, temporarily remove that method's `[Ignore]`, and select it with a
+test-name filter. These scenarios can overwrite and publish pages; use test
+sites and inspect the resulting content and reports.
+
+Publishing mappings are loaded from `Transform\Publishing` and `Transform\Mapping`
+under the test output directory, where the project copies the fixture files.
+Reports and generated layout mappings go to `TestContext.ResultsDirectory`.
+The historical `PageTransformationDemoTest` additionally requires a locally
+supplied `Transform\Publishing\contosomapping.xml` matching its `D88_specs`
+fixtures; add it before building the test project.
 
 ## Live tests
 

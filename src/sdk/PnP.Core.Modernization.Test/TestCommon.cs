@@ -96,10 +96,6 @@ namespace PnP.Core.Modernization.Tests
 
     public enum SPPlatformVersion
     {
-        SP2010,
-        SP2013,
-        SP2016,
-        SP2019,
         SPO
     }
 
