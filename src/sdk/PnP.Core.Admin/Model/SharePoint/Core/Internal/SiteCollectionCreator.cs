@@ -290,6 +290,7 @@ namespace PnP.Core.Admin.Model.SharePoint
             {
                 MaxStatusChecks = creationOptions.MaxStatusChecks,
                 WaitAfterStatusCheck = creationOptions.WaitAfterStatusCheck,
+                AdministrativeUnitId = siteToCreate.AdministrativeUnitId,
             };
 
             return await context.GetMicrosoft365Admin().CreateGroupAsync(newGroup, groupCreationOptions).ConfigureAwait(false);

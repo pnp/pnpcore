@@ -1,4 +1,4 @@
-# Site Collections
+﻿# Site Collections
 
 The Core SDK Admin library provides SharePoint Admin security related APIs for enumerating, creating, updating and deleting site collections.
 
@@ -146,6 +146,30 @@ using (var newSiteContext = await context.GetSiteCollectionManager().CreateSiteC
 ```
 
 So depending on what `Options` object you pass into the `CreateSiteCollection` method a different type of site collection will be created. The constructors of the respective `Options` classes will ensure you're providing the minimally needed information needed to create the site collection, additional input can always be provided via the other `Options` class attributes.
+
+### Creating a group connected team site in an administrative unit
+
+A group connected team site is created by first creating its Microsoft 365 group via Microsoft Graph. Setting the `AdministrativeUnitId` property on `TeamSiteOptions` creates that group inside the given [Entra ID administrative unit](https://learn.microsoft.com/entra/identity/role-based-access-control/administrative-units) rather than at the root of the directory:
+
+```csharp
+var teamSiteToCreate = new TeamSiteOptions("mynewsite", "My new site")
+{
+    Description = "My site description",
+    Owners = new string[] { "ann@contoso.onmicrosoft.com" },
+    AdministrativeUnitId = Guid.Parse("4ec4b4dc-a83e-4a01-9b09-ff4b77b0d80d")
+};
+
+using (var newSiteContext = await context.GetSiteCollectionManager().CreateSiteCollectionAsync(teamSiteToCreate))
+{
+    // Do work on the created site collection via the newSiteContext
+};
+```
+
+> [!Important]
+> Next to the permissions needed to create a Microsoft 365 group the caller needs the `AdministrativeUnit.Read.All` permission, plus a **Groups Administrator** or **User Administrator** role assigned either tenant wide or at the scope of the target administrative unit. Creating the group through the administrative unit is the only route available to an administrator whose role is scoped to a single administrative unit, since such an administrator cannot create groups at the root of the directory.
+
+> [!Note]
+> `AdministrativeUnitId` only applies to `TeamSiteOptions`. The other site collection types do not create a Microsoft 365 group, and group connecting an existing site via `ConnectSiteToGroupOptions` runs through a SharePoint endpoint that does not accept an administrative unit.
 
 ### Controlling the site collection creation behavior
 
