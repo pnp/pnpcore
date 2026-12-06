@@ -35,8 +35,10 @@ namespace PnP.Core.Admin.Model.SharePoint
 
         /// <summary>
         /// Id of the Entra ID administrative unit to create the team site's Microsoft 365 group in, if any.
-        /// Next to the AdministrativeUnit.Read.All permission the caller needs a Groups Administrator or
-        /// User Administrator role, assigned either tenant wide or at the scope of this administrative unit.
+        /// Requires the AdministrativeUnit.Read.All permission next to the permissions needed to create a
+        /// Microsoft 365 group. When using delegated permissions the signed in user additionally needs a
+        /// Groups Administrator or User Administrator role, either tenant wide or scoped to this
+        /// administrative unit.
         /// </summary>
         public Guid? AdministrativeUnitId { get; set; }
 
