@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - Added page filter for template extraction #1926 [Magnus-K-work - Magnus-K-work]
 - Added new provisioning schema - added flexible layout support #1883 [adam-it - Adam Wójcik]
 - Added SetViewXml API for list views #1826 [Guflly - Guflly]
+- Migrated SharePoint page modernization to PnP Core #1936 [YifengMao - YifengMao]
 
 ### Changed
 
