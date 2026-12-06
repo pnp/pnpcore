@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class HtmlTransformator | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class HtmlTransformator | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      <meta name="description" content="Transforms the received Html in html that can be displayed and maintained in the modern client side text part">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/new/dev/apiSpec/new?filename=PnP_Core_Modernization_Transform_HtmlTransformator.md&amp;value=---%0Auid%3A%20PnP.Core.Modernization.Transform.HtmlTransformator%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PnP.Core.Modernization.Transform.HtmlTransformator">
+
+
+
+  <h1 id="PnP_Core_Modernization_Transform_HtmlTransformator" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator" class="text-break">
+Class HtmlTransformator  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">PnP</span>.<a class="xref" href="PnP.Core.html">Core</a>.<a class="xref" href="PnP.Core.Modernization.html">Modernization</a>.<a class="xref" href="PnP.Core.Modernization.Transform.html">Transform</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PnP.Core.Modernization.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Transforms the received Html in html that can be displayed and maintained in the modern client side text part</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class HtmlTransformator : BaseTransform, IHtmlTransformator</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html">BaseTransform</a></div>
+      <div><span class="xref">HtmlTransformator</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="PnP.Core.Modernization.Transform.IHtmlTransformator.html">IHtmlTransformator</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_RegisteredLogObservers">BaseTransform.RegisteredLogObservers</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_RegisterObserver_PnP_Core_Modernization_Telemetry_ILogObserver_">BaseTransform.RegisterObserver(ILogObserver)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_FlushObservers">BaseTransform.FlushObservers()</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_FlushSpecificObserver__1">BaseTransform.FlushSpecificObserver&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogError_System_String_System_String_System_Exception_System_Boolean_System_Boolean_">BaseTransform.LogError(string, string, Exception, bool, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogInfo_System_String_System_String_PnP_Core_Modernization_Telemetry_LogEntrySignificance_">BaseTransform.LogInfo(string, string, LogEntrySignificance)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogWarning_System_String_System_String_">BaseTransform.LogWarning(string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogDebug_System_String_System_String_">BaseTransform.LogDebug(string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_Log_PnP_Core_Modernization_Telemetry_LogEntry_PnP_Core_Modernization_Telemetry_LogLevel_">BaseTransform.Log(LogEntry, LogLevel)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_SetPageId_System_String_">BaseTransform.SetPageId(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_GetExactVersion_PnP_Core_Services_PnPContext_">BaseTransform.GetExactVersion(PnPContext)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_GetVersion_PnP_Core_Services_PnPContext_">BaseTransform.GetVersion(PnPContext)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="PnP.Core.Modernization.Cache.Extensions.html#PnP_Core_Modernization_Cache_Extensions_ToByteArray_System_Object_">Extensions.ToByteArray(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator__ctor_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.#ctor*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator__ctor_System_Collections_Generic_IList_PnP_Core_Modernization_Telemetry_ILogObserver__" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.#ctor(System.Collections.Generic.IList{PnP.Core.Modernization.Telemetry.ILogObserver})">
+  HtmlTransformator(IList&lt;ILogObserver&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Default constructor</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlTransformator(IList&lt;ILogObserver&gt; logObservers = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>logObservers</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="PnP.Core.Modernization.Telemetry.ILogObserver.html">ILogObserver</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_CleanHtmlNodes_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.CleanHtmlNodes*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_CleanHtmlNodes_AngleSharp_Html_Dom_IHtmlDocument_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.CleanHtmlNodes(AngleSharp.Html.Dom.IHtmlDocument)">
+  CleanHtmlNodes(IHtmlDocument)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L171"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void CleanHtmlNodes(IHtmlDocument document)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>document</code> <span class="xref">IHtmlDocument</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_CleanStyles_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.CleanStyles*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_CleanStyles_AngleSharp_Html_Dom_IHtmlDocument_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.CleanStyles(AngleSharp.Html.Dom.IHtmlDocument)">
+  CleanStyles(IHtmlDocument)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L186"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void CleanStyles(IHtmlDocument document)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>document</code> <span class="xref">IHtmlDocument</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_ColorCodeToBackgroundColorName_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.ColorCodeToBackgroundColorName*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_ColorCodeToBackgroundColorName_System_Int32_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.ColorCodeToBackgroundColorName(System.Int32)">
+  ColorCodeToBackgroundColorName(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L1494"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Translated SharePoint Wiki background color number (ms-rtebackcolor-5 means number 5 is used) to RTE compatible color name</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ColorCodeToBackgroundColorName(int colorCode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>colorCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Used color number</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>RTE color string</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_ColorCodeToForegroundColorName_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.ColorCodeToForegroundColorName*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_ColorCodeToForegroundColorName_System_Int32_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.ColorCodeToForegroundColorName(System.Int32)">
+  ColorCodeToForegroundColorName(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L1401"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Translated SharePoint Wiki foreground color number (ms-rteforecolor-2 means number 2 is used) to RTE compatible color name</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ColorCodeToForegroundColorName(int colorCode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>colorCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Used color number</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>RTE color string</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_DropBRs_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.DropBRs*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_DropBRs_AngleSharp_Html_Dom_IHtmlDocument_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.DropBRs(AngleSharp.Html.Dom.IHtmlDocument)">
+  DropBRs(IHtmlDocument)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L655"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void DropBRs(IHtmlDocument document)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>document</code> <span class="xref">IHtmlDocument</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_FontCodeToName_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.FontCodeToName*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_FontCodeToName_System_Int32_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.FontCodeToName(System.Int32)">
+  FontCodeToName(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L1354"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Translates SharePoint wiki font size (e.g. ms-rtefontsize-3 means font size 3) to RTE font size name</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string FontCodeToName(int fontCode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fontCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Wiki font size code</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>RTE font size name</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_ImageIFramePlaceHolders_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.ImageIFramePlaceHolders*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_ImageIFramePlaceHolders_AngleSharp_Html_Dom_IHtmlDocument_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.ImageIFramePlaceHolders(AngleSharp.Html.Dom.IHtmlDocument)">
+  ImageIFramePlaceHolders(IHtmlDocument)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L452"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void ImageIFramePlaceHolders(IHtmlDocument document)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>document</code> <span class="xref">IHtmlDocument</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_IsEmptyParagraph_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.IsEmptyParagraph*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_IsEmptyParagraph_System_String_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.IsEmptyParagraph(System.String)">
+  IsEmptyParagraph(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns true is the passed html is &quot;empty&quot;</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsEmptyParagraph(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Html to verify</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if considered empty, false otherwise</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_TableStyleCodeToName_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.TableStyleCodeToName*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_TableStyleCodeToName_System_Int32_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.TableStyleCodeToName(System.Int32)">
+  TableStyleCodeToName(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L1298"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Map wiki table style to a RTE compatible style</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string TableStyleCodeToName(int tableStyleCode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tableStyleCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Code used for the wiki table style</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>RTE compatible table style</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PnP_Core_Modernization_Transform_HtmlTransformator_TableStyleCodeToName_System_Int32__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Filled-header, banded, and bordered-header styles emphasize the first row.
+Transformation uses a neutral grid for headerless tables, preserving banded fills as native cell backgrounds.</p>
+</div>
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_ThemeCodeToForegroundColorName_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.ThemeCodeToForegroundColorName*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_ThemeCodeToForegroundColorName_System_Int32_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.ThemeCodeToForegroundColorName(System.Int32)">
+  ThemeCodeToForegroundColorName(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L1455"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Translated SharePoint Wiki foreground theme color number (e.g. ms-rteThemeForeColor-6-1) to RTE compatible color name</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ThemeCodeToForegroundColorName(int themeCode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>themeCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Theme color code</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>RTE color string</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_Transform_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.Transform*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_Transform_System_String_System_Boolean_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.Transform(System.String,System.Boolean)">
+  Transform(string, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Transforms the passed html to be usable by the client side text part</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Transform(string text, bool usePlaceHolder)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Html to be transformed</p>
+</dd>
+    <dt><code>usePlaceHolder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Insert placeholders for images and iframe tags</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Html that can be used and edited via the client side text part</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PnP_Core_Modernization_Transform_HtmlTransformator_Transform_System_String_System_Boolean__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Source fragment destinations are retained, with heading IDs placed on content spans because modern rendering
+generates its own heading IDs. Those generated IDs can collide with source IDs. The modern text editor can
+discard custom IDs on a subsequent edit/save; preserving them here does not prevent that editor behavior.
+Ordered lists retain their inline or HTML type marker style (decimal by default) at every nesting level,
+using native RTE list markup instead of the modern renderer's implicit alphabetic nested markers.</p>
+</div>
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_TransformBlockQuotes_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.TransformBlockQuotes*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_TransformBlockQuotes_AngleSharp_Dom_IHtmlCollection_AngleSharp_Dom_IElement__AngleSharp_Html_Dom_IHtmlDocument_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.TransformBlockQuotes(AngleSharp.Dom.IHtmlCollection{AngleSharp.Dom.IElement},AngleSharp.Html.Dom.IHtmlDocument)">
+  TransformBlockQuotes(IHtmlCollection&lt;IElement&gt;, IHtmlDocument)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L490"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void TransformBlockQuotes(IHtmlCollection&lt;IElement&gt; blockQuotes, IHtmlDocument document)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>blockQuotes</code> <span class="xref">IHtmlCollection</span>&lt;<span class="xref">IElement</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>document</code> <span class="xref">IHtmlDocument</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_TransformElements_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.TransformElements*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_TransformElements_AngleSharp_Dom_IHtmlCollection_AngleSharp_Dom_IElement__AngleSharp_Html_Dom_IHtmlDocument_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.TransformElements(AngleSharp.Dom.IHtmlCollection{AngleSharp.Dom.IElement},AngleSharp.Html.Dom.IHtmlDocument)">
+  TransformElements(IHtmlCollection&lt;IElement&gt;, IHtmlDocument)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L726"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void TransformElements(IHtmlCollection&lt;IElement&gt; elementsToTransform, IHtmlDocument document)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>elementsToTransform</code> <span class="xref">IHtmlCollection</span>&lt;<span class="xref">IElement</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>document</code> <span class="xref">IHtmlDocument</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_TransformHeadings_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.TransformHeadings*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_TransformHeadings_AngleSharp_Html_Dom_IHtmlDocument_System_Int32_System_Int32_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.TransformHeadings(AngleSharp.Html.Dom.IHtmlDocument,System.Int32,System.Int32)">
+  TransformHeadings(IHtmlDocument, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L667"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void TransformHeadings(IHtmlDocument document, int from, int to)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>document</code> <span class="xref">IHtmlDocument</span></dt>
+    <dd></dd>
+    <dt><code>from</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>to</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_HtmlTransformator_TransformTables_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.TransformTables*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_HtmlTransformator_TransformTables_AngleSharp_Dom_IHtmlCollection_AngleSharp_Dom_IElement__AngleSharp_Html_Dom_IHtmlDocument_" data-uid="PnP.Core.Modernization.Transform.HtmlTransformator.TransformTables(AngleSharp.Dom.IHtmlCollection{AngleSharp.Dom.IElement},AngleSharp.Html.Dom.IHtmlDocument)">
+  TransformTables(IHtmlCollection&lt;IElement&gt;, IHtmlDocument)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L305"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Preserves table spans and relative column sizing in native canvas RTE markup that fits the canvas.
+Absolute table widths become responsive widths because RTE does not retain overflow constraints.
+Tables without explicit sizing, spans, or cell backgrounds retain the legacy wrapper.
+Nested tables remain in their owning cells for canvas RTE to render and edit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void TransformTables(IHtmlCollection&lt;IElement&gt; tables, IHtmlDocument document)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tables</code> <span class="xref">IHtmlCollection</span>&lt;<span class="xref">IElement</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>document</code> <span class="xref">IHtmlDocument</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/HtmlTransformator.cs/#L20" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

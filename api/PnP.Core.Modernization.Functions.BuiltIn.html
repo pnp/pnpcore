@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class BuiltIn | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class BuiltIn | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      <meta name="description" content="Set of native, builtin, functions">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/new/dev/apiSpec/new?filename=PnP_Core_Modernization_Functions_BuiltIn.md&amp;value=---%0Auid%3A%20PnP.Core.Modernization.Functions.BuiltIn%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PnP.Core.Modernization.Functions.BuiltIn">
+
+
+
+  <h1 id="PnP_Core_Modernization_Functions_BuiltIn" data-uid="PnP.Core.Modernization.Functions.BuiltIn" class="text-break">
+Class BuiltIn  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">PnP</span>.<a class="xref" href="PnP.Core.html">Core</a>.<a class="xref" href="PnP.Core.Modernization.html">Modernization</a>.<a class="xref" href="PnP.Core.Modernization.Functions.html">Functions</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PnP.Core.Modernization.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Set of native, builtin, functions</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class BuiltIn : FunctionsBase</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html">BaseTransform</a></div>
+      <div><a class="xref" href="PnP.Core.Modernization.Functions.FunctionsBase.html">FunctionsBase</a></div>
+      <div><span class="xref">BuiltIn</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Functions.FunctionsBase.html#PnP_Core_Modernization_Functions_FunctionsBase_clientContext">FunctionsBase.clientContext</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Functions.FunctionsBase.html#PnP_Core_Modernization_Functions_FunctionsBase_EncodeWebPartMappingJson_Newtonsoft_Json_Linq_JObject_">FunctionsBase.EncodeWebPartMappingJson(JObject)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Functions.FunctionsBase.html#PnP_Core_Modernization_Functions_FunctionsBase_IsHttpUrl_System_Uri_">FunctionsBase.IsHttpUrl(Uri)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_RegisteredLogObservers">BaseTransform.RegisteredLogObservers</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_RegisterObserver_PnP_Core_Modernization_Telemetry_ILogObserver_">BaseTransform.RegisterObserver(ILogObserver)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_FlushObservers">BaseTransform.FlushObservers()</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_FlushSpecificObserver__1">BaseTransform.FlushSpecificObserver&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogError_System_String_System_String_System_Exception_System_Boolean_System_Boolean_">BaseTransform.LogError(string, string, Exception, bool, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogInfo_System_String_System_String_PnP_Core_Modernization_Telemetry_LogEntrySignificance_">BaseTransform.LogInfo(string, string, LogEntrySignificance)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogWarning_System_String_System_String_">BaseTransform.LogWarning(string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogDebug_System_String_System_String_">BaseTransform.LogDebug(string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_Log_PnP_Core_Modernization_Telemetry_LogEntry_PnP_Core_Modernization_Telemetry_LogLevel_">BaseTransform.Log(LogEntry, LogLevel)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_SetPageId_System_String_">BaseTransform.SetPageId(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_GetExactVersion_PnP_Core_Services_PnPContext_">BaseTransform.GetExactVersion(PnPContext)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_GetVersion_PnP_Core_Services_PnPContext_">BaseTransform.GetVersion(PnPContext)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="PnP.Core.Modernization.Cache.Extensions.html#PnP_Core_Modernization_Cache_Extensions_ToByteArray_System_Object_">Extensions.ToByteArray(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn__ctor_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.#ctor*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn__ctor_PnP_Core_Modernization_Transform_BaseTransformationInformation_PnP_Core_Services_PnPContext_PnP_Core_Services_PnPContext_PnP_Core_Model_SharePoint_IPage_System_Collections_Generic_IList_PnP_Core_Modernization_Telemetry_ILogObserver__" data-uid="PnP.Core.Modernization.Functions.BuiltIn.#ctor(PnP.Core.Modernization.Transform.BaseTransformationInformation,PnP.Core.Services.PnPContext,PnP.Core.Services.PnPContext,PnP.Core.Model.SharePoint.IPage,System.Collections.Generic.IList{PnP.Core.Modernization.Telemetry.ILogObserver})">
+  BuiltIn(BaseTransformationInformation, PnPContext, PnPContext, IPage, IList&lt;ILogObserver&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instantiates the base builtin function library</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BuiltIn(BaseTransformationInformation baseTransformationInformation, PnPContext pageClientContext, PnPContext sourceClientContext = null, IPage clientSidePage = null, IList&lt;ILogObserver&gt; logObservers = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>baseTransformationInformation</code> <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransformationInformation.html">BaseTransformationInformation</a></dt>
+    <dd><p>Page transformation information</p>
+</dd>
+    <dt><code>pageClientContext</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>ClientContext object for the site holding the page being transformed</p>
+</dd>
+    <dt><code>sourceClientContext</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>The ClientContext for the source</p>
+</dd>
+    <dt><code>clientSidePage</code> <a class="xref" href="PnP.Core.Model.SharePoint.IPage.html">IPage</a></dt>
+    <dd><p>Reference to the client side page</p>
+</dd>
+    <dt><code>logObservers</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="PnP.Core.Modernization.Telemetry.ILogObserver.html">ILogObserver</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_Concatenate_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.Concatenate*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_Concatenate_System_String_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.Concatenate(System.String,System.String)">
+  Concatenate(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L186"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Concatenate(string string1, string string2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>string1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>string2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ConcatenateWithPipeDelimiter_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ConcatenateWithPipeDelimiter*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ConcatenateWithPipeDelimiter_System_String_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ConcatenateWithPipeDelimiter(System.String,System.String)">
+  ConcatenateWithPipeDelimiter(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L224"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ConcatenateWithPipeDelimiter(string string1, string string2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>string1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>string2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ConcatenateWithSemiColonDelimiter_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ConcatenateWithSemiColonDelimiter*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ConcatenateWithSemiColonDelimiter_System_String_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ConcatenateWithSemiColonDelimiter(System.String,System.String)">
+  ConcatenateWithSemiColonDelimiter(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L205"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ConcatenateWithSemiColonDelimiter(string string1, string string2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>string1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>string2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ContainsScript_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContainsScript*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ContainsScript_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContainsScript(System.String)">
+  ContainsScript(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L370"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if the provided html contains JavaScript</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ContainsScript(string content)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>content</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Html content to check</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True is the html contains script, false otherwise</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ContentByQuerySelector_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentByQuerySelector*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ContentByQuerySelector_System_String_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentByQuerySelector(System.String,System.String)">
+  ContentByQuerySelector(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1522"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ContentByQuerySelector(string listGuid, string listName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>listGuid</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>listName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ContentByQueryToHighlightedContentProperties_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentByQueryToHighlightedContentProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ContentByQueryToHighlightedContentProperties_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_Int32_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentByQueryToHighlightedContentProperties(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String)">
+  ContentByQueryToHighlightedContentProperties(string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, int, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1441"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maps content by query web part data into a properties collection for the contentrollup (= Highlighted Content) web part</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; ContentByQueryToHighlightedContentProperties(string webUrl, string listGuid, string listName, string serverTemplate, string contentTypeBeginsWithId, string filterField1, string filter1ChainingOperator, string filterField1Value, string filterOperator1, string filterField2, string filter2ChainingOperator, string filterField2Value, string filterOperator2, string filterField3, string filterField3Value, string filterOperator3, string sortBy, string sortByDirection, string groupBy, string groupByDirection, string itemLimit, int displayColumns, string dataMappings)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>webUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>listGuid</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>listName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>serverTemplate</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>contentTypeBeginsWithId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filterField1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filter1ChainingOperator</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filterField1Value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filterOperator1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filterField2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filter2ChainingOperator</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filterField2Value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filterOperator2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filterField3</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filterField3Value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>filterOperator3</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>sortBy</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>sortByDirection</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>groupBy</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>groupByDirection</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>itemLimit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>displayColumns</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>dataMappings</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>A properties collection and supporting serverProcessedContent nodes for the content rollup (= Highlighted Content) web part</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ContentBySearchToHighlightedContentProperties_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentBySearchToHighlightedContentProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ContentBySearchToHighlightedContentProperties_System_String_System_String_System_Int32_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentBySearchToHighlightedContentProperties(System.String,System.String,System.Int32,System.String)">
+  ContentBySearchToHighlightedContentProperties(string, string, int, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1380"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maps content by search web part data into a properties collection and supporting serverProcessedContent nodes for the content rollup (= Highlighted Content) web part</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; ContentBySearchToHighlightedContentProperties(string dataProviderJson, string selectedPropertiesJson, int resultsPerPage, string renderTemplateId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>dataProviderJson</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>selectedPropertiesJson</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>resultsPerPage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>renderTemplateId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>A properties collection and supporting serverProcessedContent nodes for the content rollup (= Highlighted Content) web part</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ContentEmbedCrossSiteCheck_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentEmbedCrossSiteCheck*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ContentEmbedCrossSiteCheck_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentEmbedCrossSiteCheck(System.String)">
+  ContentEmbedCrossSiteCheck(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1261"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Throws an exception when link to .aspx file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ContentEmbedCrossSiteCheck(string contentLink)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>contentLink</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Link value if set</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Unused variable</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ContentEmbedSelectorContentLink_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentEmbedSelectorContentLink*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ContentEmbedSelectorContentLink_System_String_System_String_System_String_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentEmbedSelectorContentLink(System.String,System.String,System.String,System.String)">
+  ContentEmbedSelectorContentLink(string, string, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1194"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ContentEmbedSelectorContentLink(string contentLink, string embeddedContent, string fileContent, string useCommunityScriptEditor)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>contentLink</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>embeddedContent</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>fileContent</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>useCommunityScriptEditor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ContentEmbedSelectorSourceType_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentEmbedSelectorSourceType*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ContentEmbedSelectorSourceType_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ContentEmbedSelectorSourceType(System.String)">
+  ContentEmbedSelectorSourceType(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1131"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ContentEmbedSelectorSourceType(string sourceType)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sourceType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_DocumentEmbedLookup_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.DocumentEmbedLookup*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_DocumentEmbedLookup_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.DocumentEmbedLookup(System.String)">
+  DocumentEmbedLookup(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L912"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; DocumentEmbedLookup(string serverRelativeUrl)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>serverRelativeUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ExtractWebpartProperties_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ExtractWebpartProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ExtractWebpartProperties_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ExtractWebpartProperties(System.String)">
+  ExtractWebpartProperties(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L892"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Extracts the client side web part properties so they can be reused</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ExtractWebpartProperties(string clientSideWebPartHtml)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>clientSideWebPartHtml</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Html defining the client side web part hosted on a classic page</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Client side web part properties ready for reuse</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_HtmlEncode_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.HtmlEncode*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_HtmlEncode_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.HtmlEncode(System.String)">
+  HtmlEncode(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L69"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Html encodes a string</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string HtmlEncode(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Text to html encode</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Html encoded string</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_HtmlEncodeForJson_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.HtmlEncodeForJson*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_HtmlEncodeForJson_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.HtmlEncodeForJson(System.String)">
+  HtmlEncodeForJson(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Html encodes string for inclusion in JSON</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string HtmlEncodeForJson(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Text to html encode</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Html encoded string for inclusion in JSON</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ImageAnchorUrlRewrite_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ImageAnchorUrlRewrite*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ImageAnchorUrlRewrite_System_String_System_String_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ImageAnchorUrlRewrite(System.String,System.String,System.String)">
+  ImageAnchorUrlRewrite(string, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L856"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rewrite the image anchor tag url</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ImageAnchorUrlRewrite(string anchor, string originalImageUrl, string newImageUrl)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>anchor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Original anchor tag fetched from the source image</p>
+</dd>
+    <dt><code>originalImageUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Original image url</p>
+</dd>
+    <dt><code>newImageUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>New image url</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The url after url rewrite. If the anchor and original image url were the same then the anchor will be set to the new image url</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ImageLookup_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ImageLookup*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ImageLookup_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ImageLookup(System.String)">
+  ImageLookup(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L714"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Does return image properties based on given server relative image path</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; ImageLookup(string serverRelativeImagePath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>serverRelativeImagePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Server relative path of the image</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>A set of image properties</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_JsonEncode_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.JsonEncode*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_JsonEncode_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.JsonEncode(System.String)">
+  JsonEncode(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Escapes text for use inside a JSON string without adding surrounding quotes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string JsonEncode(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Text to escape</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>JSON string content safe for the subsequent HTML decoding step</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ListAddServerRelativeUrl_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListAddServerRelativeUrl*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ListAddServerRelativeUrl_System_Guid_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListAddServerRelativeUrl(System.Guid)">
+  ListAddServerRelativeUrl(Guid)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L530"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Function that returns the server relative url of the given list</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ListAddServerRelativeUrl(Guid listId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>listId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>Id of the list</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Server relative url of the list</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ListAddWebRelativeUrl_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListAddWebRelativeUrl*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ListAddWebRelativeUrl_System_Guid_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListAddWebRelativeUrl(System.Guid)">
+  ListAddWebRelativeUrl(Guid)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L553"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Function that returns the web relative url of the given list</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ListAddWebRelativeUrl(Guid listId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>listId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>Id of the list</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Web relative url of the list</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ListCrossSiteCheck_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListCrossSiteCheck*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ListCrossSiteCheck_System_Guid_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListCrossSiteCheck(System.Guid)">
+  ListCrossSiteCheck(Guid)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L481"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the cross site collection save list id.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ListCrossSiteCheck(Guid listId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>listId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>Id of the list</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Cross site collection safe list id</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ListDetectUsedView_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListDetectUsedView*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ListDetectUsedView_System_Guid_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListDetectUsedView(System.Guid,System.String)">
+  ListDetectUsedView(Guid, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L623"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tries to find the id of the view used to configure the web part</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ListDetectUsedView(Guid listId, string xmlDefinition)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>listId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>Id of the list</p>
+</dd>
+    <dt><code>xmlDefinition</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Webpart view definition</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Id of the detected view if found or otherwise the id of the default list view</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ListHideToolBar_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListHideToolBar*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ListHideToolBar_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListHideToolBar(System.String)">
+  ListHideToolBar(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L586"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if an XSLTListView web part has a hidden toolbar</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ListHideToolBar(string xmlDefinition)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>xmlDefinition</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>XmlDefinition attribute of the XSLTListViewWebPart</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Boolean indicating if the toolbar should be hidden</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ListSelectorListLibrary_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListSelectorListLibrary*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ListSelectorListLibrary_System_Guid_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ListSelectorListLibrary(System.Guid,System.String)">
+  ListSelectorListLibrary(Guid, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L407"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selector that returns the base type of the list as input for selecting the correct mapping</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ListSelectorListLibrary(Guid listId, string viewXml)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>listId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>Id of the list</p>
+</dd>
+    <dt><code>viewXml</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Mapping to be used for the given list</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_LoadContentFromFile_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.LoadContentFromFile*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_LoadContentFromFile_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.LoadContentFromFile(System.String)">
+  LoadContentFromFile(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1288"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads contents of a file as a string.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string LoadContentFromFile(string contentLink)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>contentLink</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Server relative url to the file to load</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Text content of the file. Return empty string if file was not found</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_LookupPerson_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.LookupPerson*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_LookupPerson_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.LookupPerson(System.String)">
+  LookupPerson(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1744"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Looks up a person from the UserInfo list and returns the needed details</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; LookupPerson(string person)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>person</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>User account to lookup (in i:0#.f|membership|joe@contoso.onmicrosoft.com format)</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>Information about the found user, or empty person properties when the account is null or empty</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_MediaToFileProperties_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.MediaToFileProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_MediaToFileProperties_System_String_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.MediaToFileProperties(System.String,System.String)">
+  MediaToFileProperties(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1014"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string MediaToFileProperties(string resolvedMediaSource, string transferredMediaSource)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>resolvedMediaSource</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>transferredMediaSource</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_PageViewerToEmbedProperties_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.PageViewerToEmbedProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_PageViewerToEmbedProperties_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.PageViewerToEmbedProperties(System.String)">
+  PageViewerToEmbedProperties(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1147"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string PageViewerToEmbedProperties(string contentLink)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>contentLink</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_PictureLibrarySlideshowToImageGalleryProperties_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.PictureLibrarySlideshowToImageGalleryProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_PictureLibrarySlideshowToImageGalleryProperties_System_Guid_System_String_System_Int32_System_Boolean_System_Guid_System_String_System_String_System_Int32_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.PictureLibrarySlideshowToImageGalleryProperties(System.Guid,System.String,System.Int32,System.Boolean,System.Guid,System.String,System.String,System.Int32)">
+  PictureLibrarySlideshowToImageGalleryProperties(Guid, string, int, bool, Guid, string, string, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1028"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string PictureLibrarySlideshowToImageGalleryProperties(Guid libraryGuid, string layout, int speed, bool showToolbar, Guid viewGuid, string mode, string title, int chromeType)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>libraryGuid</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd></dd>
+    <dt><code>layout</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>speed</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>showToolbar</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>viewGuid</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd></dd>
+    <dt><code>mode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>title</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>chromeType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ResolveMediaConfiguration_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ResolveMediaConfiguration*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ResolveMediaConfiguration_System_String_System_String_System_String_System_Boolean_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ResolveMediaConfiguration(System.String,System.String,System.String,System.Boolean)">
+  ResolveMediaConfiguration(string, string, string, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L997"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; ResolveMediaConfiguration(string mediaSource, string embedCode, string videoSetSource, bool configureFromContext)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mediaSource</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>embedCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>videoSetSource</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>configureFromContext</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ReturnCrossSiteRelativePath_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ReturnCrossSiteRelativePath*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ReturnCrossSiteRelativePath_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ReturnCrossSiteRelativePath(System.String)">
+  ReturnCrossSiteRelativePath(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L809"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copy the asset to target site in cross site transformation</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ReturnCrossSiteRelativePath(string imageLink)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>imageLink</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ReturnFalse_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ReturnFalse*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ReturnFalse" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ReturnFalse">
+  ReturnFalse()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L132"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Return false</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ReturnFalse()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>False</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ReturnFileName_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ReturnFileName*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ReturnFileName_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ReturnFileName(System.String)">
+  ReturnFileName(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L167"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the filename of the given path</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ReturnFileName(string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>File name</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ReturnServerRelativePath_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ReturnServerRelativePath*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ReturnServerRelativePath_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ReturnServerRelativePath(System.String)">
+  ReturnServerRelativePath(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L145"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Transforms the incoming path into a server relative path</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ReturnServerRelativePath(string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Path to transform</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Server relative path</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ReturnTrue_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ReturnTrue*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ReturnTrue" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ReturnTrue">
+  ReturnTrue()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L120"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Return true</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ReturnTrue()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>True</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_ScriptEditorSelector_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ScriptEditorSelector*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_ScriptEditorSelector_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.ScriptEditorSelector(System.String)">
+  ScriptEditorSelector(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1699"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses the UseCommunityScriptEditor mapping property provided via the PageTransformationInformation instance to determine the mapping</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ScriptEditorSelector(string useCommunityScriptEditor)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>useCommunityScriptEditor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The UseCommunityScriptEditor mapping property provided via the PageTransformationInformation instance</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Whether to transform via the community script editor web part</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_StaticString_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.StaticString*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_StaticString_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.StaticString(System.String)">
+  StaticString(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L247"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns an the (static) string provided as input</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string StaticString(string staticString)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>staticString</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>String provided as input</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_SummaryLinkSelector_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.SummaryLinkSelector*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_SummaryLinkSelector_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.SummaryLinkSelector(System.String)">
+  SummaryLinkSelector(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1566"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses the SummaryLinksToQuickLinks mapping property provided via the PageTransformationInformation instance to determine the mapping</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SummaryLinkSelector(string useQuickLinks)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>useQuickLinks</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The SummaryLinksToQuickLinks mapping property provided via the PageTransformationInformation instance</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Whether to transform via the QuickLinks web part or via Text</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_SummaryLinksToQuickLinksProperties_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.SummaryLinksToQuickLinksProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_SummaryLinksToQuickLinksProperties_System_String_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.SummaryLinksToQuickLinksProperties(System.String,System.String)">
+  SummaryLinksToQuickLinksProperties(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1632"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maps summarylinks web part data into a properties collection and supporting serverProcessedContent nodes for the quicklinks web part</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; SummaryLinksToQuickLinksProperties(string text, string quickLinksJsonProperties = &quot;&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Original wiki html content</p>
+</dd>
+    <dt><code>quickLinksJsonProperties</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>Properties collection for the quicklinks web part</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_TextCleanUpSummaryLinks_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.TextCleanUpSummaryLinks*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_TextCleanUpSummaryLinks_System_String_System_Int32_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.TextCleanUpSummaryLinks(System.String,System.Int32,System.String)">
+  TextCleanUpSummaryLinks(string, int, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1591"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rewrites summarylinks web part html to be compliant with the html supported by the client side text part</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TextCleanUpSummaryLinks(string text, int chromeType, string title)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Original wiki html content</p>
+</dd>
+    <dt><code>chromeType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Specifies the kind of border that surrounds the webpart, see PartChromeType for a complete list of possible values</p>
+</dd>
+    <dt><code>title</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Webpart title</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Html compliant with client side text part</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_TextCleanup_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.TextCleanup*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_TextCleanup_System_String_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.TextCleanup(System.String,System.String)">
+  TextCleanup(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L293"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Wiki html rewrite to work in RTE, preserving foreground and background colors from the source web's classic theme.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TextCleanup(string text, string usePlaceHolders)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Wiki html to rewrite</p>
+</dd>
+    <dt><code>usePlaceHolders</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Html that's compatible with RTE</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_TextSelector_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.TextSelector*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_TextSelector_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.TextSelector(System.String)">
+  TextSelector(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L263"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Selector to allow to embed a spacer instead of an empty text</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TextSelector(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Text to evaluate</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Text if text needs to be inserted, Spacer if text was empty and you want a spacer</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_UserDocumentsToHighlightedContentProperties_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.UserDocumentsToHighlightedContentProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_UserDocumentsToHighlightedContentProperties" data-uid="PnP.Core.Modernization.Functions.BuiltIn.UserDocumentsToHighlightedContentProperties">
+  UserDocumentsToHighlightedContentProperties()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1350"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maps the user documents web part data into a properties collection and supporting serverProcessedContent nodes for the content rollup (= Highlighted Content) web part</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; UserDocumentsToHighlightedContentProperties()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>A properties collection and supporting serverProcessedContent nodes for the content rollup (= Highlighted Content) web part</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Functions_BuiltIn_UserExistsSelector_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.UserExistsSelector*"></a>
+
+  <h3 id="PnP_Core_Modernization_Functions_BuiltIn_UserExistsSelector_System_String_" data-uid="PnP.Core.Modernization.Functions.BuiltIn.UserExistsSelector(System.String)">
+  UserExistsSelector(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L1724"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if the passed value is a user or not</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string UserExistsSelector(string person)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>person</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Account of the user</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Indication if user is valid or not</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Functions/BuiltIn.cs/#L21" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

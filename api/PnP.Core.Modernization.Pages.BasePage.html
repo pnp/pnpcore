@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class BasePage | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class BasePage | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      <meta name="description" content="Base class for the page analyzers">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/new/dev/apiSpec/new?filename=PnP_Core_Modernization_Pages_BasePage.md&amp;value=---%0Auid%3A%20PnP.Core.Modernization.Pages.BasePage%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PnP.Core.Modernization.Pages.BasePage">
+
+
+
+  <h1 id="PnP_Core_Modernization_Pages_BasePage" data-uid="PnP.Core.Modernization.Pages.BasePage" class="text-break">
+Class BasePage  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Pages/BasePage.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">PnP</span>.<a class="xref" href="PnP.Core.html">Core</a>.<a class="xref" href="PnP.Core.Modernization.html">Modernization</a>.<a class="xref" href="PnP.Core.Modernization.Pages.html">Pages</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PnP.Core.Modernization.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Base class for the page analyzers</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class BasePage : BaseTransform</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html">BaseTransform</a></div>
+      <div><span class="xref">BasePage</span></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="PnP.Core.Modernization.Pages.PublishingPage.html">PublishingPage</a></div>
+      <div><a class="xref" href="PnP.Core.Modernization.Pages.WebPartPage.html">WebPartPage</a></div>
+      <div><a class="xref" href="PnP.Core.Modernization.Pages.WikiPage.html">WikiPage</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_RegisteredLogObservers">BaseTransform.RegisteredLogObservers</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_RegisterObserver_PnP_Core_Modernization_Telemetry_ILogObserver_">BaseTransform.RegisterObserver(ILogObserver)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_FlushObservers">BaseTransform.FlushObservers()</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_FlushSpecificObserver__1">BaseTransform.FlushSpecificObserver&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogError_System_String_System_String_System_Exception_System_Boolean_System_Boolean_">BaseTransform.LogError(string, string, Exception, bool, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogInfo_System_String_System_String_PnP_Core_Modernization_Telemetry_LogEntrySignificance_">BaseTransform.LogInfo(string, string, LogEntrySignificance)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogWarning_System_String_System_String_">BaseTransform.LogWarning(string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogDebug_System_String_System_String_">BaseTransform.LogDebug(string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_Log_PnP_Core_Modernization_Telemetry_LogEntry_PnP_Core_Modernization_Telemetry_LogLevel_">BaseTransform.Log(LogEntry, LogLevel)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_SetPageId_System_String_">BaseTransform.SetPageId(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_GetExactVersion_PnP_Core_Services_PnPContext_">BaseTransform.GetExactVersion(PnPContext)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_GetVersion_PnP_Core_Services_PnPContext_">BaseTransform.GetVersion(PnPContext)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="PnP.Core.Modernization.Cache.Extensions.html#PnP_Core_Modernization_Cache_Extensions_ToByteArray_System_Object_">Extensions.ToByteArray(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Pages_BasePage__ctor_" data-uid="PnP.Core.Modernization.Pages.BasePage.#ctor*"></a>
+
+  <h3 id="PnP_Core_Modernization_Pages_BasePage__ctor_PnP_Core_Model_SharePoint_IListItem_PnP_Core_Model_SharePoint_IFile_PnP_Core_Modernization_PageTransformation_System_Collections_Generic_IList_PnP_Core_Modernization_Telemetry_ILogObserver__" data-uid="PnP.Core.Modernization.Pages.BasePage.#ctor(PnP.Core.Model.SharePoint.IListItem,PnP.Core.Model.SharePoint.IFile,PnP.Core.Modernization.PageTransformation,System.Collections.Generic.IList{PnP.Core.Modernization.Telemetry.ILogObserver})">
+  BasePage(IListItem, IFile, PageTransformation, IList&lt;ILogObserver&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Pages/BasePage.cs/#L56"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Constructs the base page class instance</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BasePage(IListItem page, IFile pageFile, PageTransformation pageTransformation, IList&lt;ILogObserver&gt; logObservers = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>page</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>page ListItem</p>
+</dd>
+    <dt><code>pageFile</code> <a class="xref" href="PnP.Core.Model.SharePoint.IFile.html">IFile</a></dt>
+    <dd><p>page File</p>
+</dd>
+    <dt><code>pageTransformation</code> <a class="xref" href="PnP.Core.Modernization.PageTransformation.html">PageTransformation</a></dt>
+    <dd><p>page transformation model to use for extraction or transformation</p>
+</dd>
+    <dt><code>logObservers</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="PnP.Core.Modernization.Telemetry.ILogObserver.html">ILogObserver</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="PnP_Core_Modernization_Pages_BasePage_cc" data-uid="PnP.Core.Modernization.Pages.BasePage.cc">
+  cc
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Pages/BasePage.cs/#L45"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PnPContext cc</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="PnP_Core_Modernization_Pages_BasePage_page" data-uid="PnP.Core.Modernization.Pages.BasePage.page">
+  page
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Pages/BasePage.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IListItem page</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="PnP_Core_Modernization_Pages_BasePage_pageFile" data-uid="PnP.Core.Modernization.Pages.BasePage.pageFile">
+  pageFile
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Pages/BasePage.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IFile pageFile</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Model.SharePoint.IFile.html">IFile</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="PnP_Core_Modernization_Pages_BasePage_pageTransformation" data-uid="PnP.Core.Modernization.Pages.BasePage.pageTransformation">
+  pageTransformation
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Pages/BasePage.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageTransformation pageTransformation</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.PageTransformation.html">PageTransformation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Pages_BasePage_GetType_" data-uid="PnP.Core.Modernization.Pages.BasePage.GetType*"></a>
+
+  <h3 id="PnP_Core_Modernization_Pages_BasePage_GetType_System_String_" data-uid="PnP.Core.Modernization.Pages.BasePage.GetType(System.String)">
+  GetType(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Pages/BasePage.cs/#L94"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the type of the web part</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetType(string webPartXml)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>webPartXml</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Web part xml to analyze</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Type of the web part as fully qualified name</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Pages_BasePage_GetTypeFromProperties_" data-uid="PnP.Core.Modernization.Pages.BasePage.GetTypeFromProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Pages_BasePage_GetTypeFromProperties_System_Collections_Generic_Dictionary_System_String_System_Object__System_Boolean_" data-uid="PnP.Core.Modernization.Pages.BasePage.GetTypeFromProperties(System.Collections.Generic.Dictionary{System.String,System.Object},System.Boolean)">
+  GetTypeFromProperties(Dictionary&lt;string, object&gt;, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Pages/BasePage.cs/#L391"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the type of the web part by detecting it from the available properties</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetTypeFromProperties(Dictionary&lt;string, object&gt; properties, bool isLegacy = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>properties</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Web part properties to analyze</p>
+</dd>
+    <dt><code>isLegacy</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>If true tries additional webpart types used in legacy versions</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Type of the web part as fully qualified name</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Pages_BasePage_Properties_" data-uid="PnP.Core.Modernization.Pages.BasePage.Properties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Pages_BasePage_Properties_System_Collections_Generic_Dictionary_System_String_System_Object__System_String_System_String_" data-uid="PnP.Core.Modernization.Pages.BasePage.Properties(System.Collections.Generic.Dictionary{System.String,System.Object},System.String,System.String)">
+  Properties(Dictionary&lt;string, object&gt;, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Pages/BasePage.cs/#L536"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks the PageTransformation XML data to know which properties need to be kept for the given web part and collects their values</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; Properties(Dictionary&lt;string, object&gt; properties, string webPartType, string webPartXml)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>properties</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Properties collection retrieved when we loaded the web part</p>
+</dd>
+    <dt><code>webPartType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Type of the web part</p>
+</dd>
+    <dt><code>webPartXml</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Web part XML</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>Collection of the requested property/value pairs</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Pages/BasePage.cs/#L25" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

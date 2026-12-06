@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Modernizing classic pages | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Modernizing classic pages | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/blob/dev/docs/using-the-sdk/modernization-intro.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="modernizing-classic-pages">Modernizing classic pages</h1>
+
+<p>The <code>PnP.Core.Modernization</code> package converts classic SharePoint Online pages into modern pages. It supports wiki pages, web part pages, blog posts, publishing pages, and Enterprise Wiki pages. Mappings describe how to turn their content and web parts into modern sections and controls.</p>
+<p>Only SharePoint Online sources and destinations are supported. For on-premises SharePoint sources, use the legacy <a href="https://github.com/pnp/pnpframework">PnP Framework</a> page modernization engine instead.</p>
+<p>Use this package to transform existing classic content. To create or edit modern pages directly, use the <a href="pages-intro.html">pages API</a>.</p>
+<p>Modernization works with authenticated <code>PnPContext</code> instances created through <code>PnPContextFactory</code>, as explained in the <a href="readme.html">overview article</a>. The examples below use these namespaces:</p>
+<pre><code class="lang-csharp">using System;
+using PnP.Core.Modernization.Publishing;
+using PnP.Core.Modernization.Telemetry.Observers;
+using PnP.Core.Modernization.Transform;
+using ModernizationWeb = PnP.Core.Modernization.WebExtensions;
+</code></pre>
+<p>Choose the transformator and configuration object for your source:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Transformator</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wiki pages, web part pages, blog posts</td>
+<td><code>PageTransformator</code></td>
+<td><code>PageTransformationInformation</code></td>
+</tr>
+<tr>
+<td>Publishing and Enterprise Wiki pages</td>
+<td><code>PublishingPageTransformator</code></td>
+<td><code>PublishingPageTransformationInformation</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both configuration objects take the source page's <code>IListItem</code>. Calling <code>Transform</code> creates the modern page and returns its URL.</p>
+<h2 id="transforming-wiki-and-web-part-pages">Transforming wiki and web part pages</h2>
+<p>This example transforms pages whose names start with <code>Classic</code> in the site's Site Pages library. Each result gets a new name and is saved as a draft in the same site.</p>
+<pre><code class="lang-csharp">using (var context = await pnpContextFactory.CreateAsync(&quot;SiteToWorkWith&quot;))
+{
+    var transformator = new PageTransformator(
+        context, BasePageTransformator.LoadDefaultWebPartMapping());
+    transformator.RegisterObserver(new ConsoleObserver());
+
+    foreach (var sourcePage in ModernizationWeb.GetPages(context.Web, &quot;Classic&quot;))
+    {
+        var information = new PageTransformationInformation(sourcePage)
+        {
+            TargetPageName = $&quot;Modern-{sourcePage.Id}.aspx&quot;,
+            Overwrite = false,
+            PublishCreatedPage = false
+        };
+
+        string modernPageUrl = transformator.Transform(information);
+        Console.WriteLine(modernPageUrl);
+    }
+}
+</code></pre>
+<p><code>ModernizationWeb.GetPages</code> loads classic source items, rather than the modern <code>IPage</code> objects returned by <code>context.Web.GetPages</code>. For web part pages in another library, use <code>ModernizationWeb.GetPagesFromList(context.Web, &quot;SiteAssets&quot;)</code>. For blog posts, use <code>ModernizationWeb.GetBlogsFromList(context.Web, &quot;Posts&quot;)</code> with the same <code>PageTransformator</code>.</p>
+<p>To write wiki or web part pages to another site, pass a destination context to the constructor:</p>
+<pre><code class="lang-csharp">var transformator = new PageTransformator(
+    sourceContext, targetContext, BasePageTransformator.LoadDefaultWebPartMapping());
+</code></pre>
+<h2 id="transforming-publishing-pages">Transforming publishing pages</h2>
+<p><code>PublishingPageTransformator</code> uses page layout mappings to turn publishing fields into modern content. This example reads articles from the source site's Pages library and creates modern pages in the destination site's Site Pages library.</p>
+<pre><code class="lang-csharp">using (var sourceContext = await pnpContextFactory.CreateAsync(&quot;PublishingSite&quot;))
+using (var targetContext = await pnpContextFactory.CreateAsync(&quot;ModernSite&quot;))
+{
+    var transformator = new PublishingPageTransformator(
+        sourceContext, targetContext,
+        BasePageTransformator.LoadDefaultWebPartMapping(), null);
+    transformator.RegisterObserver(new ConsoleObserver());
+
+    foreach (var sourcePage in ModernizationWeb.GetPagesFromList(
+        sourceContext.Web, &quot;Pages&quot;, &quot;Article&quot;))
+    {
+        var information = new PublishingPageTransformationInformation(sourcePage)
+        {
+            TargetPageName = $&quot;Modern-{sourcePage.Id}.aspx&quot;,
+            Overwrite = false,
+            PublishCreatedPage = false
+        };
+
+        string modernPageUrl = transformator.Transform(information);
+        Console.WriteLine(modernPageUrl);
+    }
+}
+</code></pre>
+<p>The final constructor argument is an optional custom page layout mapping model. Passing <code>null</code> uses the built-in layout mappings. To transform publishing pages within the same web, use <code>PublishingPageTransformator.CreateInPlace</code> as shown below.</p>
+<h3 id="enterprise-wiki-pages">Enterprise Wiki pages</h3>
+<p>Transform Enterprise Wiki pages within their existing web. Set <code>EnableEnterpriseWikiCapabilities</code> to preserve category and rating metadata and prepare the corresponding Site Pages library columns using the existing site definitions.</p>
+<pre><code class="lang-csharp">using (var context = await pnpContextFactory.CreateAsync(&quot;EnterpriseWiki&quot;))
+{
+    var transformator = PublishingPageTransformator.CreateInPlace(
+        context, BasePageTransformator.LoadDefaultWebPartMapping(), null);
+    transformator.RegisterObserver(new ConsoleObserver());
+
+    foreach (var sourcePage in ModernizationWeb.GetPagesFromList(
+        context.Web, &quot;Pages&quot;, &quot;Handbook&quot;))
+    {
+        var information = new PublishingPageTransformationInformation(sourcePage)
+        {
+            TargetPageName = $&quot;Modern-{sourcePage.Id}.aspx&quot;,
+            EnableEnterpriseWikiCapabilities = true,
+            IncludeEnterpriseWikiSidebar = true,
+            Overwrite = false,
+            PublishCreatedPage = false
+        };
+
+        string modernPageUrl = transformator.Transform(information);
+        Console.WriteLine(modernPageUrl);
+    }
+}
+</code></pre>
+<p>The web needs the Site Pages feature enabled and the native category and rating site columns, including the category term set. <code>IncludeEnterpriseWikiSidebar</code> adds the category and rating control to the modern page; set it to <code>false</code> when the site does not support the modern Enterprise Wiki sidebar renderer. The metadata is still copied when the sidebar is disabled.</p>
+<h2 id="configuring-the-result">Configuring the result</h2>
+<p>Both transformation information classes expose these options:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TargetPageName</code></td>
+<td>Name of the modern page, including <code>.aspx</code>.</td>
+</tr>
+<tr>
+<td><code>Overwrite</code></td>
+<td>Replace an existing target page. Defaults to <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>PublishCreatedPage</code></td>
+<td>Publish the result. Defaults to <code>true</code>; set to <code>false</code> to save a draft.</td>
+</tr>
+<tr>
+<td><code>KeepPageSpecificPermissions</code></td>
+<td>Copy the source page's unique permissions. Defaults to <code>true</code>.</td>
+</tr>
+<tr>
+<td><code>KeepPageCreationModificationInformation</code></td>
+<td>Preserve the source page's creation and modification information. Defaults to <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>PostAsNews</code></td>
+<td>Create the result as a news post. Defaults to <code>false</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>For wiki and web part pages, set <code>PageTransformationInformation.CopyPageMetadata</code> to <code>true</code> to copy additional page metadata. Publishing metadata is configured through the page layout mappings.</p>
+<h2 id="customizing-mappings">Customizing mappings</h2>
+<p><code>BasePageTransformator.LoadDefaultWebPartMapping()</code> loads the embedded web part mapping model. Web part mappings select the modern controls and their properties; publishing page layout mappings also define how source fields supply content and metadata.</p>
+<p>To use custom XML mappings, pass their paths to the transformator:</p>
+<pre><code class="lang-csharp">var transformator = new PublishingPageTransformator(
+    sourceContext, targetContext,
+    @&quot;C:\Mappings\webpartmapping.xml&quot;,
+    @&quot;C:\Mappings\pagelayoutmapping.xml&quot;);
+</code></pre>
+<p>Custom publishing layout mappings are merged with the built-in mappings. Transformation information also accepts <code>UrlMappingFile</code>, <code>UserMappingFile</code>, and <code>TermMappingFile</code> for URL, user, and taxonomy mappings. Mapping between term sets requires Microsoft Graph term-store read permissions.</p>
+<h2 id="reading-transformation-reports">Reading transformation reports</h2>
+<p>Register log observers before calling <code>Transform</code> to capture progress, warnings, and errors. The examples use <code>ConsoleObserver</code> for console output. <code>MarkdownObserver</code> writes a local Markdown report, while <code>MarkdownToSharePointObserver</code> saves a report page in SharePoint.</p>
+<p>With a transformator and transformation information configured, save a SharePoint report as follows:</p>
+<pre><code class="lang-csharp">var observer = new MarkdownToSharePointObserver(
+    targetContext.Web, folderName: &quot;Transformation-Reports&quot;);
+transformator.RegisterObserver(observer);
+
+transformator.Transform(information);
+
+string reportPage = await observer.FlushAsync();
+</code></pre>
+<p><code>FlushAsync</code> saves the accumulated report and returns its name relative to Site Pages. Keep the report context alive until the report has been saved. Review warnings and errors as well as the generated pages: an individual component or metadata field can fail without stopping the whole transformation.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/docs/using-the-sdk/modernization-intro.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

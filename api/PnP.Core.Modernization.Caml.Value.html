@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Value | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Value | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      <meta name="description" content="Defines a CAML value. This class has no constructors available.To instanciate a new value use public static methods.">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/new/dev/apiSpec/new?filename=PnP_Core_Modernization_Caml_Value.md&amp;value=---%0Auid%3A%20PnP.Core.Modernization.Caml.Value%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PnP.Core.Modernization.Caml.Value">
+
+
+
+  <h1 id="PnP_Core_Modernization_Caml_Value" data-uid="PnP.Core.Modernization.Caml.Value" class="text-break">
+Class Value  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">PnP</span>.<a class="xref" href="PnP.Core.html">Core</a>.<a class="xref" href="PnP.Core.Modernization.html">Modernization</a>.<a class="xref" href="PnP.Core.Modernization.Caml.html">Caml</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PnP.Core.Modernization.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Defines a CAML value. This class has no constructors available.To instanciate a
+new value use public static methods.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class Value</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">Value</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="PnP.Core.Modernization.Cache.Extensions.html#PnP_Core_Modernization_Cache_Extensions_ToByteArray_System_Object_">Extensions.ToByteArray(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Caml_Value__ctor_" data-uid="PnP.Core.Modernization.Caml.Value.#ctor*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value__ctor_PnP_Core_Modernization_Caml_ValueType_" data-uid="PnP.Core.Modernization.Caml.Value.#ctor(PnP.Core.Modernization.Caml.ValueType)">
+  Value(ValueType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Value(ValueType type)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value__ctor_" data-uid="PnP.Core.Modernization.Caml.Value.#ctor*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value__ctor_PnP_Core_Modernization_Caml_ValueType_System_Nullable_System_Boolean__" data-uid="PnP.Core.Modernization.Caml.Value.#ctor(PnP.Core.Modernization.Caml.ValueType,System.Nullable{System.Boolean})">
+  Value(ValueType, bool?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Value(ValueType type, bool? includeTimeValue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd></dd>
+    <dt><code>includeTimeValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_IncludeTimeValue_" data-uid="PnP.Core.Modernization.Caml.Value.IncludeTimeValue*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_IncludeTimeValue" data-uid="PnP.Core.Modernization.Caml.Value.IncludeTimeValue">
+  IncludeTimeValue
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Specifies to build DateTime queries based on time as well as date. If you do not set
+this attribute, the time portion of queries that involve date and time are ignored.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool? IncludeTimeValue { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_Type_" data-uid="PnP.Core.Modernization.Caml.Value.Type*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_Type" data-uid="PnP.Core.Modernization.Caml.Value.Type">
+  Type
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Specifies the data type for the value contained by this element.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueType Type { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_GetCamlValue_" data-uid="PnP.Core.Modernization.Caml.Value.GetCamlValue*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_GetCamlValue" data-uid="PnP.Core.Modernization.Caml.Value.GetCamlValue">
+  GetCamlValue()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract string GetCamlValue()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_ListProperties_" data-uid="PnP.Core.Modernization.Caml.Value.ListProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_ListProperties_PnP_Core_Modernization_Caml_ValueType_System_Collections_Generic_IEnumerable_PnP_Core_Modernization_Caml_ListPropertyValueItem__" data-uid="PnP.Core.Modernization.Caml.Value.ListProperties(PnP.Core.Modernization.Caml.ValueType,System.Collections.Generic.IEnumerable{PnP.Core.Modernization.Caml.ListPropertyValueItem})">
+  ListProperties(ValueType, IEnumerable&lt;ListPropertyValueItem&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L198"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Value of a specified column in the List of Lists table.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value ListProperties(ValueType type, IEnumerable&lt;ListPropertyValueItem&gt; listProperties)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Specifies the data type for the value contained by this element.</p>
+</dd>
+    <dt><code>listProperties</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="PnP.Core.Modernization.Caml.ListPropertyValueItem.html">ListPropertyValueItem</a>&gt;</dt>
+    <dd><p>List of properties.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing a list of lists table.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_ListProperties_" data-uid="PnP.Core.Modernization.Caml.Value.ListProperties*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_ListProperties_PnP_Core_Modernization_Caml_ValueType_System_Nullable_System_Boolean__System_Collections_Generic_IEnumerable_PnP_Core_Modernization_Caml_ListPropertyValueItem__" data-uid="PnP.Core.Modernization.Caml.Value.ListProperties(PnP.Core.Modernization.Caml.ValueType,System.Nullable{System.Boolean},System.Collections.Generic.IEnumerable{PnP.Core.Modernization.Caml.ListPropertyValueItem})">
+  ListProperties(ValueType, bool?, IEnumerable&lt;ListPropertyValueItem&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L215"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Value of a specified column in the List of Lists table.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value ListProperties(ValueType type, bool? includeTimeValue, IEnumerable&lt;ListPropertyValueItem&gt; listProperties)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Specifies the data type for the value contained by this element.</p>
+</dd>
+    <dt><code>includeTimeValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd><p>Specifies to build DateTime queries based on time as well as date. If you set this to null
+the time portion of queries that involve date and time are ignored.</p>
+</dd>
+    <dt><code>listProperties</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="PnP.Core.Modernization.Caml.ListPropertyValueItem.html">ListPropertyValueItem</a>&gt;</dt>
+    <dd><p>List of properties.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing a list of lists table.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_Month_" data-uid="PnP.Core.Modernization.Caml.Value.Month*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_Month" data-uid="PnP.Core.Modernization.Caml.Value.Month">
+  Month()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Value representing the current month.</p>
+<p>Can be used in together with <a class="xref" href="PnP.Core.Modernization.Caml.Operator.html#PnP_Core_Modernization_Caml_Operator_DateRangesOverlap_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_">DateRangesOverlap(FieldReference, ValueType, object)</a> operator
+to retrieve from a calendar all instances of a recurring event that occur within a month.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value Month()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing the current month.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_Month_" data-uid="PnP.Core.Modernization.Caml.Value.Month*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_Month_System_Boolean_" data-uid="PnP.Core.Modernization.Caml.Value.Month(System.Boolean)">
+  Month(bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L93"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Can be used in together with <a class="xref" href="PnP.Core.Modernization.Caml.Operator.html#PnP_Core_Modernization_Caml_Operator_DateRangesOverlap_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_">DateRangesOverlap(FieldReference, ValueType, object)</a> operator
+to retrieve from a calendar all instances of a recurring event that occur within a month.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value Month(bool includeTimeValue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>includeTimeValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if is to be included the time part; otherwise, false</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing the current month.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_Now_" data-uid="PnP.Core.Modernization.Caml.Value.Now*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_Now" data-uid="PnP.Core.Modernization.Caml.Value.Now">
+  Now()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Value representng the current date and time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value Now()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representng the current date and time.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_Now_" data-uid="PnP.Core.Modernization.Caml.Value.Now*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_Now_System_Boolean_" data-uid="PnP.Core.Modernization.Caml.Value.Now(System.Boolean)">
+  Now(bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Value representing the current date and time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value Now(bool includeTimeValue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>includeTimeValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if is to be included the time part; otherwise, false</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representng the current date and time.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_ObjectValue_" data-uid="PnP.Core.Modernization.Caml.Value.ObjectValue*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_ObjectValue_PnP_Core_Modernization_Caml_ValueType_System_Nullable_System_Boolean__System_Object_" data-uid="PnP.Core.Modernization.Caml.Value.ObjectValue(PnP.Core.Modernization.Caml.ValueType,System.Nullable{System.Boolean},System.Object)">
+  ObjectValue(ValueType, bool?, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L177"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Can be used to represent any <code class="paramref">type</code> of value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value ObjectValue(ValueType type, bool? includeTimeValue, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Specifies the data type for the value contained by this element.</p>
+</dd>
+    <dt><code>includeTimeValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd><p>Specifies to build DateTime queries based on time as well as date. If you set this to null
+the time portion of queries that involve date and time are ignored.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the FieldRef element is compared</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing any object value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PnP_Core_Modernization_Caml_Value_ObjectValue_PnP_Core_Modernization_Caml_ValueType_System_Nullable_System_Boolean__System_Object__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>PnP.Core.Modernization.Caml uses ToString() on top of <code class="paramref">value</code> to build the final CAML query.</p>
+</div>
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_ObjectValue_" data-uid="PnP.Core.Modernization.Caml.Value.ObjectValue*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_ObjectValue_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Value.ObjectValue(PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  ObjectValue(ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L159"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Can be used to represent any <code class="paramref">type</code> of value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value ObjectValue(ValueType type, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Specifies the data type for the value contained by this element.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the FieldRef element is compared</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing any object value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PnP_Core_Modernization_Caml_Value_ObjectValue_PnP_Core_Modernization_Caml_ValueType_System_Object__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>PnP.Core.Modernization.Caml uses ToString() on top of <code class="paramref">value</code> to build the final CAML query.</p>
+</div>
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_Today_" data-uid="PnP.Core.Modernization.Caml.Value.Today*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_Today" data-uid="PnP.Core.Modernization.Caml.Value.Today">
+  Today()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Value representing the current day.</p>
+<p>Renders the current date in the format that is relative to the server's local time zone. For servers in
+the United States, the format is MM/DD/YYYY (for example, 1/21/2001).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value Today()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing the current day.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_Today_" data-uid="PnP.Core.Modernization.Caml.Value.Today*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_Today_System_Boolean_" data-uid="PnP.Core.Modernization.Caml.Value.Today(System.Boolean)">
+  Today(bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L131"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Value representing the current day.</p>
+<p>Renders the current date in the format that is relative to the server's local time zone. For servers in
+the United States, the format is MM/DD/YYYY (for example, 1/21/2001).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value Today(bool includeTimeValue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>includeTimeValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if is to be included the time part; otherwise, false</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing the current day.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_Today_" data-uid="PnP.Core.Modernization.Caml.Value.Today*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_Today_System_Boolean_System_Int32_" data-uid="PnP.Core.Modernization.Caml.Value.Today(System.Boolean,System.Int32)">
+  Today(bool, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L145"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Value representing the current day.</p>
+<p>Renders the current date in the format that is relative to the server's local time zone. For servers in
+the United States, the format is MM/DD/YYYY (for example, 1/21/2001).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value Today(bool includeTimeValue, int offset)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>includeTimeValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if is to be included the time part; otherwise, false</p>
+</dd>
+    <dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Adds or subtracts the number of days that are specified by the positive or negative integer value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing the current day.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_Today_" data-uid="PnP.Core.Modernization.Caml.Value.Today*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_Today_System_Int32_" data-uid="PnP.Core.Modernization.Caml.Value.Today(System.Int32)">
+  Today(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L118"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Value representing the current day.</p>
+<p>Renders the current date in the format that is relative to the server's local time zone. For servers in
+the United States, the format is MM/DD/YYYY (for example, 1/21/2001).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value Today(int offset)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Adds or subtracts the number of days that are specified by the positive or negative integer value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing the current day.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Value_UserId_" data-uid="PnP.Core.Modernization.Caml.Value.UserId*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Value_UserId" data-uid="PnP.Core.Modernization.Caml.Value.UserId">
+  UserId()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L187"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Contains the value if the unique ID number of the currently authenticated user of a site, as
+defined in the UserInfo table of the content database.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Value UserId()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value representing the currently authenticated user unique ID number.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Value.cs/#L11" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

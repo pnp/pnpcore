@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CacheManager | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CacheManager | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      <meta name="description" content="Caching manager, singleton Important: don&#39;t cache SharePoint Client objects as these are tied to a specific client context and hence will fail when there&#39;s context switching!">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/new/dev/apiSpec/new?filename=PnP_Core_Modernization_Cache_CacheManager.md&amp;value=---%0Auid%3A%20PnP.Core.Modernization.Cache.CacheManager%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PnP.Core.Modernization.Cache.CacheManager">
+
+
+
+  <h1 id="PnP_Core_Modernization_Cache_CacheManager" data-uid="PnP.Core.Modernization.Cache.CacheManager" class="text-break">
+Class CacheManager  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">PnP</span>.<a class="xref" href="PnP.Core.html">Core</a>.<a class="xref" href="PnP.Core.Modernization.html">Modernization</a>.<a class="xref" href="PnP.Core.Modernization.Cache.html">Cache</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PnP.Core.Modernization.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Caching manager, singleton
+Important: don't cache SharePoint Client objects as these are tied to a specific client context and hence will fail when there's context switching!</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class CacheManager</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">CacheManager</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="PnP.Core.Modernization.Cache.Extensions.html#PnP_Core_Modernization_Cache_Extensions_ToByteArray_System_Object_">Extensions.ToByteArray(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_Instance_" data-uid="PnP.Core.Modernization.Cache.CacheManager.Instance*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_Instance" data-uid="PnP.Core.Modernization.Cache.CacheManager.Instance">
+  Instance
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the single cachemanager instance, singleton pattern</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static CacheManager Instance { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Cache.CacheManager.html">CacheManager</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_Store_" data-uid="PnP.Core.Modernization.Cache.CacheManager.Store*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_Store" data-uid="PnP.Core.Modernization.Cache.CacheManager.Store">
+  Store
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L89"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IDistributedCache Store { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.caching.distributed.idistributedcache">IDistributedCache</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_StoreOptions_" data-uid="PnP.Core.Modernization.Cache.CacheManager.StoreOptions*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_StoreOptions" data-uid="PnP.Core.Modernization.Cache.CacheManager.StoreOptions">
+  StoreOptions
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICacheOptions StoreOptions { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Cache.ICacheOptions.html">ICacheOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_AddAssetTransferredEntity_" data-uid="PnP.Core.Modernization.Cache.CacheManager.AddAssetTransferredEntity*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_AddAssetTransferredEntity_PnP_Core_Modernization_Entities_AssetTransferredEntity_" data-uid="PnP.Core.Modernization.Cache.CacheManager.AddAssetTransferredEntity(PnP.Core.Modernization.Entities.AssetTransferredEntity)">
+  AddAssetTransferredEntity(AssetTransferredEntity)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L198"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddAssetTransferredEntity(AssetTransferredEntity asset)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>asset</code> <a class="xref" href="PnP.Core.Modernization.Entities.AssetTransferredEntity.html">AssetTransferredEntity</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_AddMappedUser_" data-uid="PnP.Core.Modernization.Cache.CacheManager.AddMappedUser*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_AddMappedUser_System_String_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.AddMappedUser(System.String,System.String)">
+  AddMappedUser(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L853"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a user to the dictionary of mapped users</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddMappedUser(string principal, string user)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>principal</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Principal to map</p>
+</dd>
+    <dt><code>user</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>mapped user</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_ClearAllCaches_" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearAllCaches*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_ClearAllCaches" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearAllCaches">
+  ClearAllCaches()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L802"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clear all the caches</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearAllCaches()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_ClearBaseTemplate_" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearBaseTemplate*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_ClearBaseTemplate" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearBaseTemplate">
+  ClearBaseTemplate()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L322"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clear base template cache</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearBaseTemplate()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_ClearClientSideComponents_" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearClientSideComponents*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_ClearClientSideComponents" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearClientSideComponents">
+  ClearClientSideComponents()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L278"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clear the clientside component cache</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearClientSideComponents()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_ClearFieldsToCopy_" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearFieldsToCopy*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_ClearFieldsToCopy" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearFieldsToCopy">
+  ClearFieldsToCopy()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L463"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clear the fields to copy cache</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearFieldsToCopy()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_ClearGeneratedPageLayoutMappings_" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearGeneratedPageLayoutMappings*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_ClearGeneratedPageLayoutMappings" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearGeneratedPageLayoutMappings">
+  ClearGeneratedPageLayoutMappings()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L830"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clears the cache of generated page layout mappings</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearGeneratedPageLayoutMappings()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_ClearSharePointVersions_" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearSharePointVersions*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_ClearSharePointVersions" data-uid="PnP.Core.Modernization.Cache.CacheManager.ClearSharePointVersions">
+  ClearSharePointVersions()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L822"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clears Cached SharePoint versions</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearSharePointVersions()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetAADTenantId_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetAADTenantId*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetAADTenantId_System_Uri_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetAADTenantId(System.Uri)">
+  GetAADTenantId(Uri)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L161"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the used AzureAD tenant id</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Guid GetAADTenantId(Uri site)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>site</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uri">Uri</a></dt>
+    <dd><p>Url of the site</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>Azure AD tenant id</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetAssetsTransferred_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetAssetsTransferred*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetAssetsTransferred" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetAssetsTransferred">
+  GetAssetsTransferred()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L193"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;AssetTransferredEntity&gt; GetAssetsTransferred()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Entities.AssetTransferredEntity.html">AssetTransferredEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetBaseTemplate_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetBaseTemplate*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetBaseTemplate_PnP_Core_Model_SharePoint_IWeb_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetBaseTemplate(PnP.Core.Model.SharePoint.IWeb)">
+  GetBaseTemplate(IWeb)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L291"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the base template that will be used to filter out &quot;OOB&quot; fields</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ProvisioningTemplate GetBaseTemplate(IWeb web)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>web to operate against</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">ProvisioningTemplate</span></dt>
+    <dd><p>Provisioning template of the base template of STS#0</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetBlogListName_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetBlogListName*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetBlogListName_PnP_Core_Services_PnPContext_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetBlogListName(PnP.Core.Services.PnPContext)">
+  GetBlogListName(PnPContext)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L633"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get translation for the blog list name</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetBlogListName(PnPContext context)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>Context of the site</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Translated name of the blog list</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetContentTypeId_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetContentTypeId*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetContentTypeId_PnP_Core_Model_SharePoint_IList_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetContentTypeId(PnP.Core.Model.SharePoint.IList,System.String)">
+  GetContentTypeId(IList, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1161"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the ID of a contenttype</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetContentTypeId(IList pagesLibrary, string contentTypeName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pagesLibrary</code> <a class="xref" href="PnP.Core.Model.SharePoint.IList.html">IList</a></dt>
+    <dd><p>Pages library holding the content type</p>
+</dd>
+    <dt><code>contentTypeName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Name of the content type</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>ID of the content type</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetEnsuredUser_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetEnsuredUser*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetEnsuredUser_PnP_Core_Services_PnPContext_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetEnsuredUser(PnP.Core.Services.PnPContext,System.String)">
+  GetEnsuredUser(PnPContext, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L869"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Run and cache the output value of EnsureUser for a given user</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResolvedUser GetEnsuredUser(PnPContext context, string userValue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>ClientContext to operate on</p>
+</dd>
+    <dt><code>userValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>User name of user to ensure</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Entities.ResolvedUser.html">ResolvedUser</a></dt>
+    <dd><p>ResolvedUser instance holding information about the ensured user</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetExactSharePointVersion_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetExactSharePointVersion*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetExactSharePointVersion_System_Uri_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetExactSharePointVersion(System.Uri)">
+  GetExactSharePointVersion(Uri)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L130"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the exact SharePoint version from cache</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetExactSharePointVersion(Uri site)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>site</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uri">Uri</a></dt>
+    <dd><p>Site to get the exact version for</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Exact version from cache</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetFieldsToCopy_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetFieldsToCopy*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetFieldsToCopy_PnP_Core_Model_SharePoint_IWeb_PnP_Core_Model_SharePoint_IList_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetFieldsToCopy(PnP.Core.Model.SharePoint.IWeb,PnP.Core.Model.SharePoint.IList,System.String)">
+  GetFieldsToCopy(IWeb, IList, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L334"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the list of fields that need to be copied from cache. If cache is empty the list will be calculated</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;FieldData&gt; GetFieldsToCopy(IWeb web, IList sourceLibrary, string pageType)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to operate against</p>
+</dd>
+    <dt><code>sourceLibrary</code> <a class="xref" href="PnP.Core.Model.SharePoint.IList.html">IList</a></dt>
+    <dd><p>Pages library instance</p>
+</dd>
+    <dt><code>pageType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Type of page</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Cache.FieldData.html">FieldData</a>&gt;</dt>
+    <dd><p>List of fields that need to be copied</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetLastUsedTransformator_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetLastUsedTransformator*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetLastUsedTransformator" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetLastUsedTransformator">
+  GetLastUsedTransformator()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1338"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the last used page transformator instance</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BasePageTransformator GetLastUsedTransformator()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Transform.BasePageTransformator.html">BasePageTransformator</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetMappedUsers_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetMappedUsers*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetMappedUsers" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetMappedUsers">
+  GetMappedUsers()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L842"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Mapped users</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; GetMappedUsers()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>A dictionary of mapped users</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetPageLayoutMapping_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetPageLayoutMapping*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetPageLayoutMapping_PnP_Core_Model_SharePoint_IListItem_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetPageLayoutMapping(PnP.Core.Model.SharePoint.IListItem)">
+  GetPageLayoutMapping(IListItem)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L772"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Generate pagelayout mapping file for given publishing page</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageLayout GetPageLayoutMapping(IListItem page)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>page</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>Publishing page</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Publishing.PageLayout.html">PageLayout</a></dt>
+    <dd><p>Page layout mapping model</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetPublishingContentTypeField_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetPublishingContentTypeField*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetPublishingContentTypeField_PnP_Core_Model_SharePoint_IList_System_String_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetPublishingContentTypeField(PnP.Core.Model.SharePoint.IList,System.String,System.String)">
+  GetPublishingContentTypeField(IList, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L400"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get field information of a content type field</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FieldData GetPublishingContentTypeField(IList pagesLibrary, string contentTypeId, string fieldName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pagesLibrary</code> <a class="xref" href="PnP.Core.Model.SharePoint.IList.html">IList</a></dt>
+    <dd><p>Pages library list</p>
+</dd>
+    <dt><code>contentTypeId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>ID of the content type</p>
+</dd>
+    <dt><code>fieldName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Name of the field to get information from</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Cache.FieldData.html">FieldData</a></dt>
+    <dd><p>FieldData object holding field information</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetPublishingPagesLibraryName_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetPublishingPagesLibraryName*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetPublishingPagesLibraryName_PnP_Core_Services_PnPContext_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetPublishingPagesLibraryName(PnP.Core.Services.PnPContext)">
+  GetPublishingPagesLibraryName(PnPContext)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L552"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get translation for the publishing pages library</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetPublishingPagesLibraryName(PnPContext context)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>Context of the site</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Translated name of the pages library</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetResourceString_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetResourceString*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetResourceString_PnP_Core_Services_PnPContext_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetResourceString(PnP.Core.Services.PnPContext,System.String)">
+  GetResourceString(PnPContext, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L692"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the translated value for a resource string</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetResourceString(PnPContext context, string resource)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>Context of the site</p>
+</dd>
+    <dt><code>resource</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Key of the resource (e.g. $Resources:core,ScriptEditorWebPartDescription;)</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Translated string</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetSharePointVersion_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetSharePointVersion*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetSharePointVersion_System_Uri_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetSharePointVersion(System.Uri)">
+  GetSharePointVersion(Uri)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the cached SharePoint version for a given site</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SPVersion GetSharePointVersion(Uri site)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>site</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uri">Uri</a></dt>
+    <dd><p>Site to get the SharePoint version for</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Transform.SPVersion.html">SPVersion</a></dt>
+    <dd><p>Found SharePoint version or &quot;Unknown&quot; if not found in cache</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetTermFromId_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetTermFromId*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetTermFromId_PnP_Core_Services_PnPContext_System_Guid_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetTermFromId(PnP.Core.Services.PnPContext,System.Guid)">
+  GetTermFromId(PnPContext, Guid)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1204"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Return information for the given term</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetTermFromId(PnPContext context, Guid termId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>ClientContext object to operate on</p>
+</dd>
+    <dt><code>termId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>Id of the term to lookup</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Term label</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetTermMapping_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetTermMapping*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetTermMapping_System_String_System_Collections_Generic_IList_PnP_Core_Modernization_Telemetry_ILogObserver__" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetTermMapping(System.String,System.Collections.Generic.IList{PnP.Core.Modernization.Telemetry.ILogObserver})">
+  GetTermMapping(string, IList&lt;ILogObserver&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1397"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a cached list of mapped items</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;TermMapping&gt; GetTermMapping(string mappingFile, IList&lt;ILogObserver&gt; logObservers = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mappingFile</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>logObservers</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="PnP.Core.Modernization.Telemetry.ILogObserver.html">ILogObserver</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Entities.TermMapping.html">TermMapping</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetTransformTermCacheTermById_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetTransformTermCacheTermById*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetTransformTermCacheTermById_PnP_Core_Services_PnPContext_System_Guid_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetTransformTermCacheTermById(PnP.Core.Services.PnPContext,System.Guid)">
+  GetTransformTermCacheTermById(PnPContext, Guid)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1269"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get Term from Term Cache</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TermData GetTransformTermCacheTermById(PnPContext context, Guid termId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd></dd>
+    <dt><code>termId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Entities.TermData.html">TermData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetTransformTermCacheTermByName_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetTransformTermCacheTermByName*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetTransformTermCacheTermByName_PnP_Core_Services_PnPContext_System_String_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetTransformTermCacheTermByName(PnP.Core.Services.PnPContext,System.String,System.String)">
+  GetTransformTermCacheTermByName(PnPContext, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1288"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Search Cached term by name</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;TermData&gt; GetTransformTermCacheTermByName(PnPContext context, string termLabel = &quot;&quot;, string termPath = &quot;&quot;)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd></dd>
+    <dt><code>termLabel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>termPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Entities.TermData.html">TermData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetTransformTermCacheTermsByTermSet_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetTransformTermCacheTermsByTermSet*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetTransformTermCacheTermsByTermSet_PnP_Core_Services_PnPContext_System_Guid_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetTransformTermCacheTermsByTermSet(PnP.Core.Services.PnPContext,System.Guid)">
+  GetTransformTermCacheTermsByTermSet(PnPContext, Guid)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1307"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get Term by Term Set Id</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;Guid, TermData&gt; GetTransformTermCacheTermsByTermSet(PnPContext context, Guid termSetId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd></dd>
+    <dt><code>termSetId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a>, <a class="xref" href="PnP.Core.Modernization.Entities.TermData.html">TermData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetUrlMapping_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetUrlMapping*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetUrlMapping_System_String_System_Collections_Generic_IList_PnP_Core_Modernization_Telemetry_ILogObserver__" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetUrlMapping(System.String,System.Collections.Generic.IList{PnP.Core.Modernization.Telemetry.ILogObserver})">
+  GetUrlMapping(string, IList&lt;ILogObserver&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1351"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a list of url mappings</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;UrlMapping&gt; GetUrlMapping(string urlMappingFile, IList&lt;ILogObserver&gt; logObservers = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>urlMappingFile</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>File with url mappings</p>
+</dd>
+    <dt><code>logObservers</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="PnP.Core.Modernization.Telemetry.ILogObserver.html">ILogObserver</a>&gt;</dt>
+    <dd><p>Attached list of log observers</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Entities.UrlMapping.html">UrlMapping</a>&gt;</dt>
+    <dd><p>List of url mappings</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetUserFromUserList_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetUserFromUserList*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetUserFromUserList_PnP_Core_Services_PnPContext_System_Int32_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetUserFromUserList(PnP.Core.Services.PnPContext,System.Int32)">
+  GetUserFromUserList(PnPContext, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1056"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Lookup a user from the site's user list based upon the user's id</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public UserEntity GetUserFromUserList(PnPContext context, int userListId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>Context of the web holding the user list</p>
+</dd>
+    <dt><code>userListId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Id of the user to fetch</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Entities.UserEntity.html">UserEntity</a></dt>
+    <dd><p>A UserEntity instance holding information about the user</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetUserFromUserList_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetUserFromUserList*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetUserFromUserList_PnP_Core_Services_PnPContext_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetUserFromUserList(PnP.Core.Services.PnPContext,System.String)">
+  GetUserFromUserList(PnPContext, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L942"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Lookup a user from the site's user list based upon the user's upn</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public UserEntity GetUserFromUserList(PnPContext context, string userUpn)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>Context of the web holding the user list</p>
+</dd>
+    <dt><code>userUpn</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Upn of the user to fetch</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Entities.UserEntity.html">UserEntity</a></dt>
+    <dd><p>A UserEntity instance holding information about the user</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_GetUserMapping_" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetUserMapping*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_GetUserMapping_System_String_System_Collections_Generic_IList_PnP_Core_Modernization_Telemetry_ILogObserver__" data-uid="PnP.Core.Modernization.Cache.CacheManager.GetUserMapping(System.String,System.Collections.Generic.IList{PnP.Core.Modernization.Telemetry.ILogObserver})">
+  GetUserMapping(string, IList&lt;ILogObserver&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1374"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the list of user mappings, if first time file will be laoded</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;UserMappingEntity&gt; GetUserMapping(string userMappingFile, IList&lt;ILogObserver&gt; logObservers = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>userMappingFile</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>File with the user mappings</p>
+</dd>
+    <dt><code>logObservers</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="PnP.Core.Modernization.Telemetry.ILogObserver.html">ILogObserver</a>&gt;</dt>
+    <dd><p>Attached list of log observers</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Entities.UserMappingEntity.html">UserMappingEntity</a>&gt;</dt>
+    <dd><p>List of user mappings</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_IsBlogWeb_" data-uid="PnP.Core.Modernization.Cache.CacheManager.IsBlogWeb*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_IsBlogWeb_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.IsBlogWeb(System.String)">
+  IsBlogWeb(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L528"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if this is blog web</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsBlogWeb(string webUrl)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>webUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Web url to check</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if blog, false otherwise</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_IsPublishingWeb_" data-uid="PnP.Core.Modernization.Cache.CacheManager.IsPublishingWeb*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_IsPublishingWeb_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.IsPublishingWeb(System.String)">
+  IsPublishingWeb(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L506"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if this is publishing web</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsPublishingWeb(string webUrl)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>webUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Web url to check</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if publishing, false otherwise</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_SetAADTenantId_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetAADTenantId*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_SetAADTenantId_System_Guid_System_Uri_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetAADTenantId(System.Guid,System.Uri)">
+  SetAADTenantId(Guid, Uri)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L180"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the Azure AD tenant Id in cache</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetAADTenantId(Guid tenantId, Uri site)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tenantId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>Tenant Id</p>
+</dd>
+    <dt><code>site</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uri">Uri</a></dt>
+    <dd><p>Site url</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_SetBlogWeb_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetBlogWeb*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_SetBlogWeb_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetBlogWeb(System.String)">
+  SetBlogWeb(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L491"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Marks this web as a blog web</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetBlogWeb(string webUrl)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>webUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Url of the web</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_SetExactSharePointVersion_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetExactSharePointVersion*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_SetExactSharePointVersion_System_Uri_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetExactSharePointVersion(System.Uri,System.String)">
+  SetExactSharePointVersion(Uri, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L146"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds exact SharePoint version for a given site to cache</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetExactSharePointVersion(Uri site, string version)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>site</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uri">Uri</a></dt>
+    <dd><p>Site to add the SharePoint version for to cache</p>
+</dd>
+    <dt><code>version</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Version to add</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_SetLastUsedTransformator_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetLastUsedTransformator*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_SetLastUsedTransformator_PnP_Core_Modernization_Transform_BasePageTransformator_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetLastUsedTransformator(PnP.Core.Modernization.Transform.BasePageTransformator)">
+  SetLastUsedTransformator(BasePageTransformator)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1329"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Caches the last used page transformator instance, needed to postpone log writing when transforming multiple pages</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetLastUsedTransformator(BasePageTransformator transformator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transformator</code> <a class="xref" href="PnP.Core.Modernization.Transform.BasePageTransformator.html">BasePageTransformator</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_SetPublishingWeb_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetPublishingWeb*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_SetPublishingWeb_System_String_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetPublishingWeb(System.String)">
+  SetPublishingWeb(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L476"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Marks this web as a publishing web</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetPublishingWeb(string webUrl)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>webUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Url of the web</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_SetSharePointVersion_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetSharePointVersion*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_SetSharePointVersion_System_Uri_PnP_Core_Modernization_Transform_SPVersion_" data-uid="PnP.Core.Modernization.Cache.CacheManager.SetSharePointVersion(System.Uri,PnP.Core.Modernization.Transform.SPVersion)">
+  SetSharePointVersion(Uri, SPVersion)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L115"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the SharePoint version in cache</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetSharePointVersion(Uri site, SPVersion version)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>site</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uri">Uri</a></dt>
+    <dd><p>Site to the set the SharePoint version for</p>
+</dd>
+    <dt><code>version</code> <a class="xref" href="PnP.Core.Modernization.Transform.SPVersion.html">SPVersion</a></dt>
+    <dd><p>SharePoint version of the site</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Cache_CacheManager_StoreTermSetTerms_" data-uid="PnP.Core.Modernization.Cache.CacheManager.StoreTermSetTerms*"></a>
+
+  <h3 id="PnP_Core_Modernization_Cache_CacheManager_StoreTermSetTerms_PnP_Core_Services_PnPContext_System_Guid_System_Guid_System_Boolean_System_Boolean_" data-uid="PnP.Core.Modernization.Cache.CacheManager.StoreTermSetTerms(PnP.Core.Services.PnPContext,System.Guid,System.Guid,System.Boolean,System.Boolean)">
+  StoreTermSetTerms(PnPContext, Guid, Guid, bool, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L1240"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get Term Path by ID</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void StoreTermSetTerms(PnPContext context, Guid termSetId, Guid sourceSspId, bool isSP2010, bool isSourceTerm)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd></dd>
+    <dt><code>termSetId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd></dd>
+    <dt><code>sourceSspId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd></dd>
+    <dt><code>isSP2010</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>isSourceTerm</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Cache/CacheManager.cs/#L27" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

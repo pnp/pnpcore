@@ -9449,6 +9449,2694 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.AddOn.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.AddOn.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.AddOn",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.AngleSharpExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.AngleSharpExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.AngleSharpExtensions",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.AngleSharpExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for AngleSharp</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.BaseWebPart.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.BaseWebPart.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.BaseWebPart",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Cache.CacheManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Cache.CacheManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Cache.CacheManager",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Cache.CacheManager.yml\" sourcestartlinenumber=\"1\">Caching manager, singleton\nImportant: don't cache SharePoint Client objects as these are tied to a specific client context and hence will fail when there's context switching!</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Cache.CacheOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Cache.CacheOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Cache.CacheOptions",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Cache.CacheOptions.yml\" sourcestartlinenumber=\"1\">MemoryDistributedCache options class</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Cache.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Cache.Extensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Cache.Extensions",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Cache.Extensions.yml\" sourcestartlinenumber=\"1\">Extensions methods to make it easier to work with the distributed cache</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Cache.FieldData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Cache.FieldData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Cache.FieldData",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Cache.FieldData.yml\" sourcestartlinenumber=\"1\">Field data used to transfer information about a field</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Cache.ICacheOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Cache.ICacheOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Cache.ICacheOptions",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Cache.ICacheOptions.yml\" sourcestartlinenumber=\"1\">Interface to be implemented by each cache options implementation</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Cache.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Cache.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Cache",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.FieldReference.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.FieldReference.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.FieldReference",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.FieldReference.yml\" sourcestartlinenumber=\"1\">Represents a reference to a field within a query.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.FieldReferenceFunctionType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.FieldReferenceFunctionType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.FieldReferenceFunctionType",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.FieldReferenceFunctionType.yml\" sourcestartlinenumber=\"1\">Specifies the function that is applied to a totals column or a calculated column.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.ListPropertyValueItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.ListPropertyValueItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.ListPropertyValueItem",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.ListPropertyValueItem.yml\" sourcestartlinenumber=\"1\">Represents an item to be used by ListProperty value.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.LogicalJoin.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.LogicalJoin.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.LogicalJoin",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.LogicalJoin.yml\" sourcestartlinenumber=\"1\">Defines a CAML logical join. This class has no constructors available. To instanciate a\nnew logical join use public static methods.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.LogicalJoinType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.LogicalJoinType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.LogicalJoinType",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.LogicalJoinType.yml\" sourcestartlinenumber=\"1\">Specifies logical join types.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.MembershipType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.MembershipType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.MembershipType",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.MembershipType.yml\" sourcestartlinenumber=\"1\">Defines membership types used by Membership operator.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.Operator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.Operator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.Operator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.Operator.yml\" sourcestartlinenumber=\"1\">Defines a CAML operator. This is an abstract class. To instanciate an operator use public static methods.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.OperatorType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.OperatorType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.OperatorType",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.OperatorType.yml\" sourcestartlinenumber=\"1\">Specifies operator types.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.OrderByFieldOrder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.OrderByFieldOrder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.OrderByFieldOrder",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.OrderByFieldOrder.yml\" sourcestartlinenumber=\"1\">Specifies the order of query result.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.Query.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.Query.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.Query",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.Query.yml\" sourcestartlinenumber=\"1\">Class which represents a CAML query.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.Statement.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.Statement.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.Statement",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.Statement.yml\" sourcestartlinenumber=\"1\">Defines a CAML statement. It can be a <xref href=\"PnP.Core.Modernization.Caml.LogicalJoin\" data-throw-if-not-resolved=\"false\"></xref> or a <xref href=\"PnP.Core.Modernization.Caml.Operator\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.Value.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.Value.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.Value",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.Value.yml\" sourcestartlinenumber=\"1\">Defines a CAML value. This class has no constructors available.To instanciate a\nnew value use public static methods.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.ValueType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.ValueType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml.ValueType",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Caml.ValueType.yml\" sourcestartlinenumber=\"1\">Specifies types of reference for a field in a list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Caml.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Caml.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Caml",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.ClientSideText.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.ClientSideText.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.ClientSideText",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.ClientSideWebPart.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.ClientSideWebPart.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.ClientSideWebPart",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.ClientSideWebPartType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.ClientSideWebPartType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.ClientSideWebPartType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Constants.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Constants.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Constants",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Constants.yml\" sourcestartlinenumber=\"1\">Constants used</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.AssetTransferredEntity.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.AssetTransferredEntity.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.AssetTransferredEntity",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.AssetTransferredEntity.yml\" sourcestartlinenumber=\"1\">Model for asset transfer status for references</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.AudienceEntity.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.AudienceEntity.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.AudienceEntity",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.AudienceEntity.yml\" sourcestartlinenumber=\"1\">Holds information about the defined audiences (used by modernization scanner)</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.ListItemPermission.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.ListItemPermission.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.ListItemPermission",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.ListItemPermission.yml\" sourcestartlinenumber=\"1\">Class used to temporarily hold list item level permissions that need to be re-applied</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.ResolvedUser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.ResolvedUser.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.ResolvedUser",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.ResolvedUser.yml\" sourcestartlinenumber=\"1\">Class used to cache a user that was resolved via EnsureUser</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.TermData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.TermData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.TermData",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.TermMapping.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.TermMapping.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.TermMapping",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.TransformationLogAnalysis.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.TransformationLogAnalysis.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.TransformationLogAnalysis",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.TransformationLogAnalysis.yml\" sourcestartlinenumber=\"1\">Transformation analysis report</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.UrlMapping.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.UrlMapping.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.UrlMapping",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.UrlMapping.yml\" sourcestartlinenumber=\"1\">Url map entry</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.UserEntity.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.UserEntity.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.UserEntity",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.UserEntity.yml\" sourcestartlinenumber=\"1\">Class to hold information about a given user</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.UserMappingEntity.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.UserMappingEntity.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.UserMappingEntity",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.UserMappingEntity.yml\" sourcestartlinenumber=\"1\">Class to hold a mapping between a user in the source site and a user in the target site</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.WebPartEntity.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.WebPartEntity.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.WebPartEntity",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.WebPartEntity.yml\" sourcestartlinenumber=\"1\">Entity to describe a web part on a wiki or webpart page</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.WebServiceWebPartEntity.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.WebServiceWebPartEntity.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.WebServiceWebPartEntity",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.WebServiceWebPartEntity.yml\" sourcestartlinenumber=\"1\">Entity to describe a web part on a wiki or webpart page called from web services</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.WebServiceWebPartProperties.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.WebServiceWebPartProperties.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities.WebServiceWebPartProperties",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Entities.WebServiceWebPartProperties.yml\" sourcestartlinenumber=\"1\">Entity to describe a web part on a wiki or webpart page called from web services</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Entities.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Entities.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Entities",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Extensions.FileFolderExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Extensions.FileFolderExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Extensions.FileFolderExtensions",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Extensions.FileFolderExtensions.yml\" sourcestartlinenumber=\"1\">File-content helpers for SharePoint Online modernization.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Extensions.StringExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Extensions.StringExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Extensions.StringExtensions",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Extensions.StringExtensions.yml\" sourcestartlinenumber=\"1\">Class holding extension methods on the System.string class</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Extensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Extensions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.BaseFunctionDocumentationAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.BaseFunctionDocumentationAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.BaseFunctionDocumentationAttribute",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.BaseFunctionDocumentationAttribute.yml\" sourcestartlinenumber=\"1\">Base attribute to document a function or selector</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.BaseFunctionProcessor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.BaseFunctionProcessor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.BaseFunctionProcessor",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.BaseFunctionProcessor.yml\" sourcestartlinenumber=\"1\">Base class for function processors</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.BuiltIn.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.BuiltIn.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.BuiltIn",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.BuiltIn.yml\" sourcestartlinenumber=\"1\">Set of native, builtin, functions</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.FunctionDocumentationAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.FunctionDocumentationAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.FunctionDocumentationAttribute",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.FunctionDocumentationAttribute.yml\" sourcestartlinenumber=\"1\">Function documentation attribute class</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.FunctionProcessor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.FunctionProcessor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.FunctionProcessor",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.FunctionProcessor.yml\" sourcestartlinenumber=\"1\">Class that executes functions and selectors defined in the mapping</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.FunctionsBase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.FunctionsBase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.FunctionsBase",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.FunctionsBase.yml\" sourcestartlinenumber=\"1\">Base class for all function libraries</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.InputDocumentationAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.InputDocumentationAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.InputDocumentationAttribute",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.InputDocumentationAttribute.yml\" sourcestartlinenumber=\"1\">Input parameter documentation attribute</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.MediaWebpartConfigurationException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.MediaWebpartConfigurationException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.MediaWebpartConfigurationException",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.MediaWebpartConfigurationException.yml\" sourcestartlinenumber=\"1\">Exception class thrown when a SharePoint resource (e.g. file) is not available</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.NotAvailableAtTargetException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.NotAvailableAtTargetException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.NotAvailableAtTargetException",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.NotAvailableAtTargetException.yml\" sourcestartlinenumber=\"1\">Exception class thrown when a SharePoint object (e.g. list) is not available at the target site</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.OutputDocumentationAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.OutputDocumentationAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.OutputDocumentationAttribute",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.OutputDocumentationAttribute.yml\" sourcestartlinenumber=\"1\">Output parameter documentation attribute</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.ParameterDocumentationAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.ParameterDocumentationAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.ParameterDocumentationAttribute",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.ParameterDocumentationAttribute.yml\" sourcestartlinenumber=\"1\">Base parameter to document a function/selector parameter</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.SelectorDocumentationAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.SelectorDocumentationAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.SelectorDocumentationAttribute",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.SelectorDocumentationAttribute.yml\" sourcestartlinenumber=\"1\">Selector documentation attribute class</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.XmlComparer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.XmlComparer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.XmlComparer",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.XmlComparer.yml\" sourcestartlinenumber=\"1\">Loosely compares XML documents for equality:</p>\n<ul><li>Order of siblings in an element is ignored.</li><li>Text nodes are the only node in at the bottom of the tree so sibling text nodes are merged for comparison.</li><li>The prefix used for a namespace is ignored.</li><li>Comments are ignored.</li></ul>\n<p sourcefile=\"api/PnP.Core.Modernization.Functions.XmlComparer.yml\" sourcestartlinenumber=\"5\">This type of comparison is useful when comparing the XML documents used as messages, configuration, etc. in various specifications.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.XmlEqualityResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.XmlEqualityResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions.XmlEqualityResult",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Functions.XmlEqualityResult.yml\" sourcestartlinenumber=\"1\">The result of an equiality comparison with <xref href=\"PnP.Core.Modernization.Functions.XmlComparer\" data-throw-if-not-resolved=\"false\"></xref></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Functions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Functions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Functions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.KQL.KQLElement.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.KQL.KQLElement.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.KQL.KQLElement",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.KQL.KQLElement.yml\" sourcestartlinenumber=\"1\">Element in KQL query</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.KQL.KQLFilterType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.KQL.KQLFilterType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.KQL.KQLFilterType",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.KQL.KQLFilterType.yml\" sourcestartlinenumber=\"1\">KQL filter types</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.KQL.KQLParser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.KQL.KQLParser.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.KQL.KQLParser",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.KQL.KQLParser.yml\" sourcestartlinenumber=\"1\">Class to parse KQL queries</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.KQL.KQLPropertyOperator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.KQL.KQLPropertyOperator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.KQL.KQLPropertyOperator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.KQL.KQLPropertyOperator.yml\" sourcestartlinenumber=\"1\">Operators on KQL property filters</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.KQL.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.KQL.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.KQL",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.ListItemExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.ListItemExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.ListItemExtensions",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.ListItemExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for the ListItem object</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Mapping.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Mapping.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Mapping",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Mappings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Mappings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Mappings",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.PageTransformation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.PageTransformation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.PageTransformation",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Pages.BasePage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Pages.BasePage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Pages.BasePage",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Pages.BasePage.yml\" sourcestartlinenumber=\"1\">Base class for the page analyzers</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Pages.PageLayout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Pages.PageLayout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Pages.PageLayout",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Pages.PageLayout.yml\" sourcestartlinenumber=\"1\">Possible layouts used by wiki or webpart pages</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Pages.PublishingPage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Pages.PublishingPage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Pages.PublishingPage",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Pages.PublishingPage.yml\" sourcestartlinenumber=\"1\">Analyzes a publishing page</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Pages.WebPartPage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Pages.WebPartPage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Pages.WebPartPage",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Pages.WebPartPage.yml\" sourcestartlinenumber=\"1\">Analyzes a web part page</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Pages.WikiPage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Pages.WikiPage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Pages.WikiPage",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Pages.WikiPage.yml\" sourcestartlinenumber=\"1\">Analyzes a wiki page</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Pages.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Pages.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Pages",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Property.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Property.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Property",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.PropertyType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.PropertyType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.PropertyType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.AddOn.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.AddOn.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.AddOn",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.BackgroundEmphasis.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.BackgroundEmphasis.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.BackgroundEmphasis",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.FixedWebPart.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.FixedWebPart.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.FixedWebPart",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.FixedWebPartProperty.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.FixedWebPartProperty.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.FixedWebPartProperty",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.Header.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.Header.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.Header",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.HeaderAlignment.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.HeaderAlignment.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.HeaderAlignment",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.HeaderField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.HeaderField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.HeaderField",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.HeaderFieldHeaderProperty.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.HeaderFieldHeaderProperty.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.HeaderFieldHeaderProperty",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.HeaderType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.HeaderType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.HeaderType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.MetaData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.MetaData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.MetaData",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.MetaDataField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.MetaDataField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.MetaDataField",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PageLayout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PageLayout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PageLayout",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PageLayoutAnalyser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PageLayoutAnalyser.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PageLayoutAnalyser",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PageLayoutManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PageLayoutManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PageLayoutManager",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Publishing.PageLayoutManager.yml\" sourcestartlinenumber=\"1\">Class used to manage SharePoint Publishing page layouts</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PageLayoutPageHeader.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PageLayoutPageHeader.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PageLayoutPageHeader",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PageLayoutPageLayoutTemplate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PageLayoutPageLayoutTemplate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PageLayoutPageLayoutTemplate",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PublishingBuiltIn.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PublishingBuiltIn.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PublishingBuiltIn",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PublishingFunctionProcessor.FieldType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PublishingFunctionProcessor.FieldType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PublishingFunctionProcessor.FieldType",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Publishing.PublishingFunctionProcessor.FieldType.yml\" sourcestartlinenumber=\"1\">Field types</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PublishingFunctionProcessor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PublishingFunctionProcessor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PublishingFunctionProcessor",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Publishing.PublishingFunctionProcessor.yml\" sourcestartlinenumber=\"1\">Function processor for publishing page transformation</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PublishingLayoutTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PublishingLayoutTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PublishingLayoutTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Publishing.PublishingLayoutTransformator.yml\" sourcestartlinenumber=\"1\">Specific layout transformator for the 'AutoDetect' layout option for publishing pages</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PublishingMetadataTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PublishingMetadataTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PublishingMetadataTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Publishing.PublishingMetadataTransformator.yml\" sourcestartlinenumber=\"1\">Class responsible for handling the metadata copying of publishing pages</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PublishingPageHeaderTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PublishingPageHeaderTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PublishingPageHeaderTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Publishing.PublishingPageHeaderTransformator.yml\" sourcestartlinenumber=\"1\">Class that will handle the configuration of the modern page header when transforming publishing pages</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PublishingPageTransformation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PublishingPageTransformation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PublishingPageTransformation",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PublishingPageTransformationInformation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PublishingPageTransformationInformation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PublishingPageTransformationInformation",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Publishing.PublishingPageTransformationInformation.yml\" sourcestartlinenumber=\"1\">Information used to configure the publishing page transformation process</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.PublishingPageTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.PublishingPageTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.PublishingPageTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Publishing.PublishingPageTransformator.yml\" sourcestartlinenumber=\"1\">Transforms a classic publishing page into a modern client side page</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.Section.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.Section.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.Section",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.SectionEmphasis.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.SectionEmphasis.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.SectionEmphasis",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.WebPartField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.WebPartField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.WebPartField",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.WebPartOccurrence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.WebPartOccurrence.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.WebPartOccurrence",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.WebPartProperty.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.WebPartProperty.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.WebPartProperty",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.WebPartProperyType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.WebPartProperyType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.WebPartProperyType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.WebPartZone.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.WebPartZone.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing.WebPartZone",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Publishing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Publishing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Publishing",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.SiteExtensionsModernization.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.SiteExtensionsModernization.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.SiteExtensionsModernization",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.SiteExtensionsModernization.yml\" sourcestartlinenumber=\"1\">SharePoint Online modernization extensions for Core sites.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.ILogObserver.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.ILogObserver.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.ILogObserver",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Telemetry.ILogObserver.yml\" sourcestartlinenumber=\"1\">Interface that needs to be implemented by any logger</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.LogEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.LogEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.LogEntry",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Telemetry.LogEntry.yml\" sourcestartlinenumber=\"1\">Defines an entry to log</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.LogEntrySignificance.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.LogEntrySignificance.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.LogEntrySignificance",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Telemetry.LogEntrySignificance.yml\" sourcestartlinenumber=\"1\">Specfies to the loggers that a specific entry has significance.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.LogHelpers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.LogHelpers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.LogHelpers",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Telemetry.LogHelpers.yml\" sourcestartlinenumber=\"1\">Class with extension methods that are used to help with logging</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.LogLevel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.LogLevel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.LogLevel",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Telemetry.LogLevel.yml\" sourcestartlinenumber=\"1\">Availabe logging levels</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.LogStrings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.LogStrings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.LogStrings",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Telemetry.LogStrings.yml\" sourcestartlinenumber=\"1\">Class holding strings used in log messages</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.Observers.ConsoleObserver.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.Observers.ConsoleObserver.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.Observers.ConsoleObserver",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Telemetry.Observers.ConsoleObserver.yml\" sourcestartlinenumber=\"1\">Logger that logs to the console output</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.Observers.MarkdownObserver.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.Observers.MarkdownObserver.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.Observers.MarkdownObserver",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Telemetry.Observers.MarkdownObserver.yml\" sourcestartlinenumber=\"1\">Markdown observer intended for end-user output</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.Observers.MarkdownToSharePointObserver.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.Observers.MarkdownToSharePointObserver.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.Observers.MarkdownToSharePointObserver",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Telemetry.Observers.MarkdownToSharePointObserver.yml\" sourcestartlinenumber=\"1\">Writes a Markdown report page to a folder (default = Transformation-Reports) inside the Site Pages library.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.Observers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.Observers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.Observers",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.PageTelemetry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.PageTelemetry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry.PageTelemetry",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Telemetry.PageTelemetry.yml\" sourcestartlinenumber=\"1\">Class handling telemetry</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Telemetry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Telemetry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Telemetry",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.AssetTransfer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.AssetTransfer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.AssetTransfer",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.AssetTransfer.yml\" sourcestartlinenumber=\"1\">Class for operations for transferring the assets over to the target site collection</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.BasePageTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.BasePageTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.BasePageTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.BasePageTransformator.yml\" sourcestartlinenumber=\"1\">Base page transformator class that contains logic that applies for all page transformations</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.BaseTransform.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.BaseTransform.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.BaseTransform",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.BaseTransform.yml\" sourcestartlinenumber=\"1\">Base logging implementation</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.BaseTransformationInformation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.BaseTransformationInformation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.BaseTransformationInformation",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.BaseTransformationInformation.yml\" sourcestartlinenumber=\"1\">Information used to configure the page transformation process which applies to all types of page transformations</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ButtonLayoutOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ButtonLayoutOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ButtonLayoutOptions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ButtonTreatment.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ButtonTreatment.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ButtonTreatment",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ContentAlignment.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ContentAlignment.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ContentAlignment",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ContentByQuery.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ContentByQuery.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ContentByQuery",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ContentByQuerySearchTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ContentByQuerySearchTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ContentByQuerySearchTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.ContentByQuerySearchTransformator.yml\" sourcestartlinenumber=\"1\">Class used to generate contentrollup (=highlighted content) web part properties coming from either a content by query or content by search web part</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ContentByQuerySearchTransformatorResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ContentByQuerySearchTransformatorResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ContentByQuerySearchTransformatorResult",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ContentBySearch.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ContentBySearch.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ContentBySearch",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ContentLocation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ContentLocation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ContentLocation",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ContentRollupLayout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ContentRollupLayout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ContentRollupLayout",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ContentRollupWebPartProperties.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ContentRollupWebPartProperties.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ContentRollupWebPartProperties",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ContentTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ContentTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ContentTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.ContentTransformator.yml\" sourcestartlinenumber=\"1\">Transforms content from &quot;classic&quot; page to modern client side page</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ContentType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ContentType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ContentType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.DocumentType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.DocumentType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.DocumentType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.FilterChainingOperator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.FilterChainingOperator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.FilterChainingOperator",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.FilterFieldQueryOperator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.FilterFieldQueryOperator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.FilterFieldQueryOperator",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.FilterOperator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.FilterOperator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.FilterOperator",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.FilterType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.FilterType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.FilterType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.GuidSet.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.GuidSet.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.GuidSet",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.HtmlTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.HtmlTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.HtmlTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.HtmlTransformator.yml\" sourcestartlinenumber=\"1\">Transforms the received Html in html that can be displayed and maintained in the modern client side text part</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.IContentTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.IContentTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.IContentTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.IContentTransformator.yml\" sourcestartlinenumber=\"1\">Interface implemented by all content transformators</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.IHtmlTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.IHtmlTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.IHtmlTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.IHtmlTransformator.yml\" sourcestartlinenumber=\"1\">Interface implemented by all html transformators</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ILayoutTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ILayoutTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ILayoutTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.ILayoutTransformator.yml\" sourcestartlinenumber=\"1\">Interface implemented by all layout transformators</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.IconPositionType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.IconPositionType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.IconPositionType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.IconSize.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.IconSize.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.IconSize",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ImageFit.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ImageFit.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ImageFit",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.LayoutTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.LayoutTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.LayoutTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.LayoutTransformator.yml\" sourcestartlinenumber=\"1\">Transforms the layout of a classic wiki/webpart page into a modern client side page using sections and columns</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.LinesOfText.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.LinesOfText.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.LinesOfText",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ListLayoutOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ListLayoutOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ListLayoutOptions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ManagedPropertiesRefinerOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ManagedPropertiesRefinerOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ManagedPropertiesRefinerOptions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.ModernizationCenterInformation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.ModernizationCenterInformation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.ModernizationCenterInformation",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.ModernizationCenterInformation.yml\" sourcestartlinenumber=\"1\">This class defines the page transformation configuration for when there's a ModernizationCenter hooked up</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.PageDoesNotExistInWebException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.PageDoesNotExistInWebException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.PageDoesNotExistInWebException",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.PageDoesNotExistInWebException.yml\" sourcestartlinenumber=\"1\">Exception class thrown when a probed page does not exist in the web. Derives from\n<xref href=\"System.ArgumentException\" data-throw-if-not-resolved=\"false\"></xref> so that existing handlers catching <xref href=\"System.ArgumentException\" data-throw-if-not-resolved=\"false\"></xref>\nkeep observing the previous behavior.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.PageTransformationInformation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.PageTransformationInformation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.PageTransformationInformation",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.PageTransformationInformation.yml\" sourcestartlinenumber=\"1\">Information used to configure the wiki and web part page transformation process</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.PageTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.PageTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.PageTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.PageTransformator.yml\" sourcestartlinenumber=\"1\">Transforms a classic wiki/webpart page into a modern client side page</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.QuickLink.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.QuickLink.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.QuickLink",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.QuickLinkCustomizedImageInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.QuickLinkCustomizedImageInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.QuickLinkCustomizedImageInfo",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.QuickLinkFabricReactIconInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.QuickLinkFabricReactIconInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.QuickLinkFabricReactIconInfo",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.QuickLinkThumbnailSourceType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.QuickLinkThumbnailSourceType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.QuickLinkThumbnailSourceType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.QuickLinkType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.QuickLinkType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.QuickLinkType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.QuickLinksLayout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.QuickLinksLayout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.QuickLinksLayout",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.QuickLinksTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.QuickLinksTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.QuickLinksTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.QuickLinksTransformator.yml\" sourcestartlinenumber=\"1\">Class used to generate quicklinks web part properties</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.QuickLinksTransformatorResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.QuickLinksTransformatorResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.QuickLinksTransformatorResult",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.QuickLinksWebPartProperties.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.QuickLinksWebPartProperties.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.QuickLinksWebPartProperties",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.SPVersion.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.SPVersion.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.SPVersion",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.SPVersion.yml\" sourcestartlinenumber=\"1\">Enum listing the SharePoint versions as used by the transformation engine</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.SearchQuery.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.SearchQuery.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.SearchQuery",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.SearchQueryFilter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.SearchQueryFilter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.SearchQueryFilter",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.SiteMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.SiteMetadata.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.SiteMetadata",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.SiteReference.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.SiteReference.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.SiteReference",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.SortDirection.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.SortDirection.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.SortDirection",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.SortType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.SortType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.SortType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.SourceItemInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.SourceItemInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.SourceItemInfo",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.SummaryLink.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.SummaryLink.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.SummaryLink",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.SummaryLinksHtmlTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.SummaryLinksHtmlTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.SummaryLinksHtmlTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.SummaryLinksHtmlTransformator.yml\" sourcestartlinenumber=\"1\">This class is used to rewrite the html coming out of the SummaryLinks web part</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.TermTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.TermTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.TermTransformator",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.TokenParser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.TokenParser.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.TokenParser",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.TokenParser.yml\" sourcestartlinenumber=\"1\">Resolves tokens by their actual representation</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.UrlTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.UrlTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.UrlTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.UrlTransformator.yml\" sourcestartlinenumber=\"1\">Class responsible for transforming source page urls to target page urls via url rewriting</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.UserTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.UserTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.UserTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.UserTransformator.yml\" sourcestartlinenumber=\"1\">Maps SharePoint Online principals using an optional user mapping file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.UserType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.UserType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.UserType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.WaffleLayoutOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.WaffleLayoutOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.WaffleLayoutOptions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.WikiHtmlTransformator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.WikiHtmlTransformator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform.WikiHtmlTransformator",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Transform.WikiHtmlTransformator.yml\" sourcestartlinenumber=\"1\">Translates wiki text parts in to a list of real and fake web parts</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Transform.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Transform.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Transform",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Utilities.FileManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Utilities.FileManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Utilities.FileManager",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.Utilities.FileManager.yml\" sourcestartlinenumber=\"1\">Class that's responsible for loading (mapping) files</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.Utilities.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.Utilities.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.Utilities",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.WebExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.WebExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.WebExtensions",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.WebExtensions.yml\" sourcestartlinenumber=\"1\">SharePoint Online modernization extensions for Core webs.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.WebPart.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.WebPart.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.WebPart",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.WebParts.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.WebParts.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization.WebParts",
+      "Summary": "<p sourcefile=\"api/PnP.Core.Modernization.WebParts.yml\" sourcestartlinenumber=\"1\">Web part type constants</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/PnP.Core.Modernization.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/PnP.Core.Modernization.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "PnP.Core.Modernization",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/PnP.Core.PnPException.yml",
       "output": {
         ".html": {
@@ -11764,6 +14452,16 @@
       "output": {
         ".html": {
           "relative_path": "using-the-sdk/lists-webhooks.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "using-the-sdk/modernization-intro.md",
+      "output": {
+        ".html": {
+          "relative_path": "using-the-sdk/modernization-intro.html"
         }
       },
       "version": ""

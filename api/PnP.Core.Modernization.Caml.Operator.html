@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Operator | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Operator | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      <meta name="description" content="Defines a CAML operator. This is an abstract class. To instanciate an operator use public static methods.">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/new/dev/apiSpec/new?filename=PnP_Core_Modernization_Caml_Operator.md&amp;value=---%0Auid%3A%20PnP.Core.Modernization.Caml.Operator%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PnP.Core.Modernization.Caml.Operator">
+
+
+
+  <h1 id="PnP_Core_Modernization_Caml_Operator" data-uid="PnP.Core.Modernization.Caml.Operator" class="text-break">
+Class Operator  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">PnP</span>.<a class="xref" href="PnP.Core.html">Core</a>.<a class="xref" href="PnP.Core.Modernization.html">Modernization</a>.<a class="xref" href="PnP.Core.Modernization.Caml.html">Caml</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PnP.Core.Modernization.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Defines a CAML operator. This is an abstract class. To instanciate an operator use public static methods.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class Operator : Statement</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="PnP.Core.Modernization.Caml.Statement.html">Statement</a></div>
+      <div><span class="xref">Operator</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Caml.Statement.html#PnP_Core_Modernization_Caml_Statement_GetCaml">Statement.GetCaml()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="PnP.Core.Modernization.Cache.Extensions.html#PnP_Core_Modernization_Cache_Extensions_ToByteArray_System_Object_">Extensions.ToByteArray(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator__ctor_" data-uid="PnP.Core.Modernization.Caml.Operator.#ctor*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator__ctor_PnP_Core_Modernization_Caml_OperatorType_PnP_Core_Modernization_Caml_FieldReference_" data-uid="PnP.Core.Modernization.Caml.Operator.#ctor(PnP.Core.Modernization.Caml.OperatorType,PnP.Core.Modernization.Caml.FieldReference)">
+  Operator(OperatorType, FieldReference)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Operator(OperatorType operatorType, FieldReference fieldRef)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>operatorType</code> <a class="xref" href="PnP.Core.Modernization.Caml.OperatorType.html">OperatorType</a></dt>
+    <dd></dd>
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_FieldReference_" data-uid="PnP.Core.Modernization.Caml.Operator.FieldReference*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_FieldReference" data-uid="PnP.Core.Modernization.Caml.Operator.FieldReference">
+  FieldReference
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the name of the field on which this operator acts on.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FieldReference FieldReference { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_OperatorType_" data-uid="PnP.Core.Modernization.Caml.Operator.OperatorType*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_OperatorType" data-uid="PnP.Core.Modernization.Caml.Operator.OperatorType">
+  OperatorType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the operator type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public OperatorType OperatorType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.OperatorType.html">OperatorType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_BeginsWith_" data-uid="PnP.Core.Modernization.Caml.Operator.BeginsWith*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_BeginsWith_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.BeginsWith(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  BeginsWith(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L153"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>BeginsWith</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator BeginsWith(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>BeginsWith operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_BeginsWith_" data-uid="PnP.Core.Modernization.Caml.Operator.BeginsWith*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_BeginsWith_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.BeginsWith(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  BeginsWith(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L142"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>BeginsWith</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator BeginsWith(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>BeginsWith operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_Contains_" data-uid="PnP.Core.Modernization.Caml.Operator.Contains*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_Contains_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.Contains(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  Contains(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L176"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>Contains</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator Contains(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>Contains operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_Contains_" data-uid="PnP.Core.Modernization.Caml.Operator.Contains*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_Contains_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.Contains(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  Contains(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L165"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>Contains</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator Contains(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>Contains operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_DateRangesOverlap_" data-uid="PnP.Core.Modernization.Caml.Operator.DateRangesOverlap*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_DateRangesOverlap_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.DateRangesOverlap(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  DateRangesOverlap(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L199"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>DateRangesOverlap</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator DateRangesOverlap(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>DateRangesOverlap operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_DateRangesOverlap_" data-uid="PnP.Core.Modernization.Caml.Operator.DateRangesOverlap*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_DateRangesOverlap_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.DateRangesOverlap(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  DateRangesOverlap(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L188"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>DateRangesOverlap</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator DateRangesOverlap(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>DateRangesOverlap operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_Equal_" data-uid="PnP.Core.Modernization.Caml.Operator.Equal*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_Equal_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.Equal(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  Equal(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>Equal</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator Equal(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>Equal operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_Equal_" data-uid="PnP.Core.Modernization.Caml.Operator.Equal*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_Equal_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.Equal(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  Equal(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L96"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>Equal</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator Equal(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>Equal operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_GreaterThan_" data-uid="PnP.Core.Modernization.Caml.Operator.GreaterThan*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_GreaterThan_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.GreaterThan(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  GreaterThan(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L222"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>GreaterThan</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator GreaterThan(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>GreaterThan operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_GreaterThan_" data-uid="PnP.Core.Modernization.Caml.Operator.GreaterThan*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_GreaterThan_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.GreaterThan(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  GreaterThan(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L211"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>GreaterThan</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator GreaterThan(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>GreaterThan operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_GreaterThanOrEqualTo_" data-uid="PnP.Core.Modernization.Caml.Operator.GreaterThanOrEqualTo*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_GreaterThanOrEqualTo_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.GreaterThanOrEqualTo(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  GreaterThanOrEqualTo(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L245"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>GreaterThanOrEqualTo</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator GreaterThanOrEqualTo(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>GreaterThanOrEqualTo operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_GreaterThanOrEqualTo_" data-uid="PnP.Core.Modernization.Caml.Operator.GreaterThanOrEqualTo*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_GreaterThanOrEqualTo_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.GreaterThanOrEqualTo(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  GreaterThanOrEqualTo(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L234"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>GreaterThanOrEqualTo</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator GreaterThanOrEqualTo(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>GreaterThanOrEqualTo operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_In_" data-uid="PnP.Core.Modernization.Caml.Operator.In*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_In_PnP_Core_Modernization_Caml_FieldReference_System_Collections_Generic_IEnumerable_PnP_Core_Modernization_Caml_Value__" data-uid="PnP.Core.Modernization.Caml.Operator.In(PnP.Core.Modernization.Caml.FieldReference,System.Collections.Generic.IEnumerable{PnP.Core.Modernization.Caml.Value})">
+  In(FieldReference, IEnumerable&lt;Value&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L348"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>In</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator In(FieldReference fieldRef, IEnumerable&lt;Value&gt; values)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a>&gt;</dt>
+    <dd><p>Values against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>In operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_Includes_" data-uid="PnP.Core.Modernization.Caml.Operator.Includes*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_Includes_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.Includes(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  Includes(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L314"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>Includes</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator Includes(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>Includes operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_Includes_" data-uid="PnP.Core.Modernization.Caml.Operator.Includes*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_Includes_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.Includes(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  Includes(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L303"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>Includes</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator Includes(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>Includes operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_IsNotNull_" data-uid="PnP.Core.Modernization.Caml.Operator.IsNotNull*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_IsNotNull_PnP_Core_Modernization_Caml_FieldReference_" data-uid="PnP.Core.Modernization.Caml.Operator.IsNotNull(PnP.Core.Modernization.Caml.FieldReference)">
+  IsNotNull(FieldReference)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>IsNotNull</i> operator to perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator IsNotNull(FieldReference fieldRef)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>IsNotNull operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_IsNull_" data-uid="PnP.Core.Modernization.Caml.Operator.IsNull*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_IsNull_PnP_Core_Modernization_Caml_FieldReference_" data-uid="PnP.Core.Modernization.Caml.Operator.IsNull(PnP.Core.Modernization.Caml.FieldReference)">
+  IsNull(FieldReference)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>IsNull</i> operator to perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator IsNull(FieldReference fieldRef)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>IsNull operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_LowerThan_" data-uid="PnP.Core.Modernization.Caml.Operator.LowerThan*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_LowerThan_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.LowerThan(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  LowerThan(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L268"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>LowerThan</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator LowerThan(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>LowerThan operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_LowerThan_" data-uid="PnP.Core.Modernization.Caml.Operator.LowerThan*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_LowerThan_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.LowerThan(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  LowerThan(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L257"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>LowerThan</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator LowerThan(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>LowerThan operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_LowerThanOrEqualTo_" data-uid="PnP.Core.Modernization.Caml.Operator.LowerThanOrEqualTo*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_LowerThanOrEqualTo_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.LowerThanOrEqualTo(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  LowerThanOrEqualTo(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L291"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>LowerThanOrEqualTo</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator LowerThanOrEqualTo(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>LowerThanOrEqualTo operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_LowerThanOrEqualTo_" data-uid="PnP.Core.Modernization.Caml.Operator.LowerThanOrEqualTo*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_LowerThanOrEqualTo_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.LowerThanOrEqualTo(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  LowerThanOrEqualTo(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L280"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>LowerThanOrEqualTo</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator LowerThanOrEqualTo(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>LowerThanOrEqualTo operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_Membership_" data-uid="PnP.Core.Modernization.Caml.Operator.Membership*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_Membership_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_MembershipType_" data-uid="PnP.Core.Modernization.Caml.Operator.Membership(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.MembershipType)">
+  Membership(FieldReference, MembershipType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L359"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>Membership</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator Membership(FieldReference fieldRef, MembershipType membershipType)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>membershipType</code> <a class="xref" href="PnP.Core.Modernization.Caml.MembershipType.html">MembershipType</a></dt>
+    <dd><p>Type of membership for the operator to use to filter for.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>Membership operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_NotEqual_" data-uid="PnP.Core.Modernization.Caml.Operator.NotEqual*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_NotEqual_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.NotEqual(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  NotEqual(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L130"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>NotEqual</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator NotEqual(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>NotEqual operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_NotEqual_" data-uid="PnP.Core.Modernization.Caml.Operator.NotEqual*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_NotEqual_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.NotEqual(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  NotEqual(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L119"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>NotEqual</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator NotEqual(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>NotEqual operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_NotIncludes_" data-uid="PnP.Core.Modernization.Caml.Operator.NotIncludes*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_NotIncludes_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_Value_" data-uid="PnP.Core.Modernization.Caml.Operator.NotIncludes(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.Value)">
+  NotIncludes(FieldReference, Value)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L337"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>NotIncludes</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator NotIncludes(FieldReference fieldRef, Value value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="PnP.Core.Modernization.Caml.Value.html">Value</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>NotIncludes operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Caml_Operator_NotIncludes_" data-uid="PnP.Core.Modernization.Caml.Operator.NotIncludes*"></a>
+
+  <h3 id="PnP_Core_Modernization_Caml_Operator_NotIncludes_PnP_Core_Modernization_Caml_FieldReference_PnP_Core_Modernization_Caml_ValueType_System_Object_" data-uid="PnP.Core.Modernization.Caml.Operator.NotIncludes(PnP.Core.Modernization.Caml.FieldReference,PnP.Core.Modernization.Caml.ValueType,System.Object)">
+  NotIncludes(FieldReference, ValueType, object)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L326"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Instanciates a new <i>NotIncludes</i> operator which will perform on specified <code class="paramref">fieldRef</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Operator NotIncludes(FieldReference fieldRef, ValueType valueType, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fieldRef</code> <a class="xref" href="PnP.Core.Modernization.Caml.FieldReference.html">FieldReference</a></dt>
+    <dd><p>Reference to the field to operate on.</p>
+</dd>
+    <dt><code>valueType</code> <a class="xref" href="PnP.Core.Modernization.Caml.ValueType.html">ValueType</a></dt>
+    <dd><p>Field type</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Value against which the value returned by the field element is compared to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Caml.Operator.html">Operator</a></dt>
+    <dd><p>NotIncludes operator instance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Caml/Operator.cs/#L11" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

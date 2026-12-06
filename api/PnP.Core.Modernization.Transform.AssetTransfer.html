@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class AssetTransfer | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class AssetTransfer | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      <meta name="description" content="Class for operations for transferring the assets over to the target site collection">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/new/dev/apiSpec/new?filename=PnP_Core_Modernization_Transform_AssetTransfer.md&amp;value=---%0Auid%3A%20PnP.Core.Modernization.Transform.AssetTransfer%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PnP.Core.Modernization.Transform.AssetTransfer">
+
+
+
+  <h1 id="PnP_Core_Modernization_Transform_AssetTransfer" data-uid="PnP.Core.Modernization.Transform.AssetTransfer" class="text-break">
+Class AssetTransfer  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">PnP</span>.<a class="xref" href="PnP.Core.html">Core</a>.<a class="xref" href="PnP.Core.Modernization.html">Modernization</a>.<a class="xref" href="PnP.Core.Modernization.Transform.html">Transform</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PnP.Core.Modernization.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Class for operations for transferring the assets over to the target site collection</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class AssetTransfer : BaseTransform</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html">BaseTransform</a></div>
+      <div><span class="xref">AssetTransfer</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_RegisteredLogObservers">BaseTransform.RegisteredLogObservers</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_RegisterObserver_PnP_Core_Modernization_Telemetry_ILogObserver_">BaseTransform.RegisterObserver(ILogObserver)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_FlushObservers">BaseTransform.FlushObservers()</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_FlushSpecificObserver__1">BaseTransform.FlushSpecificObserver&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogError_System_String_System_String_System_Exception_System_Boolean_System_Boolean_">BaseTransform.LogError(string, string, Exception, bool, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogInfo_System_String_System_String_PnP_Core_Modernization_Telemetry_LogEntrySignificance_">BaseTransform.LogInfo(string, string, LogEntrySignificance)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogWarning_System_String_System_String_">BaseTransform.LogWarning(string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_LogDebug_System_String_System_String_">BaseTransform.LogDebug(string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_Log_PnP_Core_Modernization_Telemetry_LogEntry_PnP_Core_Modernization_Telemetry_LogLevel_">BaseTransform.Log(LogEntry, LogLevel)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_SetPageId_System_String_">BaseTransform.SetPageId(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_GetExactVersion_PnP_Core_Services_PnPContext_">BaseTransform.GetExactVersion(PnPContext)</a>
+    </div>
+    <div>
+      <a class="xref" href="PnP.Core.Modernization.Transform.BaseTransform.html#PnP_Core_Modernization_Transform_BaseTransform_GetVersion_PnP_Core_Services_PnPContext_">BaseTransform.GetVersion(PnPContext)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="PnP.Core.Modernization.Cache.Extensions.html#PnP_Core_Modernization_Cache_Extensions_ToByteArray_System_Object_">Extensions.ToByteArray(object)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Transform_AssetTransfer__ctor_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.#ctor*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_AssetTransfer__ctor_PnP_Core_Services_PnPContext_PnP_Core_Services_PnPContext_System_Collections_Generic_IList_PnP_Core_Modernization_Telemetry_ILogObserver__" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.#ctor(PnP.Core.Services.PnPContext,PnP.Core.Services.PnPContext,System.Collections.Generic.IList{PnP.Core.Modernization.Telemetry.ILogObserver})">
+  AssetTransfer(PnPContext, PnPContext, IList&lt;ILogObserver&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Constructor for the asset transfer class</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AssetTransfer(PnPContext source, PnPContext target, IList&lt;ILogObserver&gt; logObservers = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>Source connection to SharePoint</p>
+</dd>
+    <dt><code>target</code> <a class="xref" href="PnP.Core.Services.PnPContext.html">PnPContext</a></dt>
+    <dd><p>Target connection to SharePoint</p>
+</dd>
+    <dt><code>logObservers</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="PnP.Core.Modernization.Telemetry.ILogObserver.html">ILogObserver</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PnP_Core_Modernization_Transform_AssetTransfer_ConvertFileToFolderFriendlyName_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.ConvertFileToFolderFriendlyName*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_AssetTransfer_ConvertFileToFolderFriendlyName_System_String_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.ConvertFileToFolderFriendlyName(System.String)">
+  ConvertFileToFolderFriendlyName(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L308"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Converts the file name into a friendly format</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ConvertFileToFolderFriendlyName(string fileName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fileName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_AssetTransfer_CopyAssetToTargetLocation_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.CopyAssetToTargetLocation*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_AssetTransfer_CopyAssetToTargetLocation_System_String_System_String_System_Int32_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.CopyAssetToTargetLocation(System.String,System.String,System.Int32)">
+  CopyAssetToTargetLocation(string, string, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L227"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copy the file from the source to the target location</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string CopyAssetToTargetLocation(string sourceFileUrl, string targetLocationUrl, int fileChunkSizeInMB = 3)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sourceFileUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>targetLocationUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>fileChunkSizeInMB</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Size of chunks in MB in which the file will be split to be copied</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PnP_Core_Modernization_Transform_AssetTransfer_CopyAssetToTargetLocation_System_String_System_String_System_Int32__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Based on the documentation: <a href="https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/upload-large-files-sample-app-for-sharepoint">https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/upload-large-files-sample-app-for-sharepoint</a></p>
+</div>
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_AssetTransfer_EnsureDestination_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.EnsureDestination*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_AssetTransfer_EnsureDestination_System_String_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.EnsureDestination(System.String)">
+  EnsureDestination(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L179"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ensure the site assets and page sub-folder exists in the target location</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string EnsureDestination(string pageFileName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pageFileName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_AssetTransfer_EnsureSiteAssetsLibrary_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.EnsureSiteAssetsLibrary*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_AssetTransfer_EnsureSiteAssetsLibrary" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.EnsureSiteAssetsLibrary">
+  EnsureSiteAssetsLibrary()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L200"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create a site assets library</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IList EnsureSiteAssetsLibrary()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Model.SharePoint.IList.html">IList</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_AssetTransfer_GetAssetTransferredIfExists_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.GetAssetTransferredIfExists*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_AssetTransfer_GetAssetTransferredIfExists_PnP_Core_Modernization_Entities_AssetTransferredEntity_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.GetAssetTransferredIfExists(PnP.Core.Modernization.Entities.AssetTransferredEntity)">
+  GetAssetTransferredIfExists(AssetTransferredEntity)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L279"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get asset transfer details if they already exist</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AssetTransferredEntity GetAssetTransferredIfExists(AssetTransferredEntity assetTransferredEntity)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>assetTransferredEntity</code> <a class="xref" href="PnP.Core.Modernization.Entities.AssetTransferredEntity.html">AssetTransferredEntity</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Entities.AssetTransferredEntity.html">AssetTransferredEntity</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_AssetTransfer_StoreAssetTransferred_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.StoreAssetTransferred*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_AssetTransfer_StoreAssetTransferred_PnP_Core_Modernization_Entities_AssetTransferredEntity_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.StoreAssetTransferred(PnP.Core.Modernization.Entities.AssetTransferredEntity)">
+  StoreAssetTransferred(AssetTransferredEntity)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L262"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stores an asset transfer reference</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void StoreAssetTransferred(AssetTransferredEntity assetTransferredEntity)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>assetTransferredEntity</code> <a class="xref" href="PnP.Core.Modernization.Entities.AssetTransferredEntity.html">AssetTransferredEntity</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_AssetTransfer_TransferAsset_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.TransferAsset*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_AssetTransfer_TransferAsset_System_String_System_String_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.TransferAsset(System.String,System.String)">
+  TransferAsset(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L65"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Main entry point to perform the series of operations to transfer related assets</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TransferAsset(string sourceAssetRelativeUrl, string pageFileName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sourceAssetRelativeUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>pageFileName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_AssetTransfer_Validate_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.Validate*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_AssetTransfer_Validate" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.Validate">
+  Validate()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L53"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Perform validation</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Validate()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_Transform_AssetTransfer_ValidateAssetInSupportedLocation_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.ValidateAssetInSupportedLocation*"></a>
+
+  <h3 id="PnP_Core_Modernization_Transform_AssetTransfer_ValidateAssetInSupportedLocation_System_String_" data-uid="PnP.Core.Modernization.Transform.AssetTransfer.ValidateAssetInSupportedLocation(System.String)">
+  ValidateAssetInSupportedLocation(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L123"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if the URL is located in a supported location</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ValidateAssetInSupportedLocation(string sourceUrl)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sourceUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Transform/AssetTransfer.cs/#L15" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

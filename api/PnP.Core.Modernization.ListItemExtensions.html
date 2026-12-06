@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ListItemExtensions | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ListItemExtensions | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      <meta name="description" content="Extension methods for the ListItem object">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/new/dev/apiSpec/new?filename=PnP_Core_Modernization_ListItemExtensions.md&amp;value=---%0Auid%3A%20PnP.Core.Modernization.ListItemExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PnP.Core.Modernization.ListItemExtensions">
+
+
+
+  <h1 id="PnP_Core_Modernization_ListItemExtensions" data-uid="PnP.Core.Modernization.ListItemExtensions" class="text-break">
+Class ListItemExtensions  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">PnP</span>.<a class="xref" href="PnP.Core.html">Core</a>.<a class="xref" href="PnP.Core.Modernization.html">Modernization</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PnP.Core.Modernization.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Extension methods for the ListItem object</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class ListItemExtensions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ListItemExtensions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_Audiences_" data-uid="PnP.Core.Modernization.ListItemExtensions.Audiences*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_Audiences_PnP_Core_Model_SharePoint_IListItem_" data-uid="PnP.Core.Modernization.ListItemExtensions.Audiences(PnP.Core.Model.SharePoint.IListItem)">
+  Audiences(IListItem)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L209"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the page audience(s)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static AudienceEntity Audiences(this IListItem item)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>Page list item</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Modernization.Entities.AudienceEntity.html">AudienceEntity</a></dt>
+    <dd><p>Page layout defined for this page</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_FieldExists_" data-uid="PnP.Core.Modernization.ListItemExtensions.FieldExists*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_FieldExists_PnP_Core_Model_SharePoint_IListItem_System_String_" data-uid="PnP.Core.Modernization.ListItemExtensions.FieldExists(PnP.Core.Model.SharePoint.IListItem,System.String)">
+  FieldExists(IListItem, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L304"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if a listitem contains a field</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool FieldExists(this IListItem item, string fieldName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>List item to check</p>
+</dd>
+    <dt><code>fieldName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Name of the field to check</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_FieldExistsAndUsed_" data-uid="PnP.Core.Modernization.ListItemExtensions.FieldExistsAndUsed*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_FieldExistsAndUsed_PnP_Core_Model_SharePoint_IListItem_System_String_" data-uid="PnP.Core.Modernization.ListItemExtensions.FieldExistsAndUsed(PnP.Core.Model.SharePoint.IListItem,System.String)">
+  FieldExistsAndUsed(IListItem, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L293"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if a listitem contains a field with a value</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool FieldExistsAndUsed(this IListItem item, string fieldName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>List item to check</p>
+</dd>
+    <dt><code>fieldName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Name of the field to check</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_GetFieldValueAs_" data-uid="PnP.Core.Modernization.ListItemExtensions.GetFieldValueAs*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_GetFieldValueAs__1_PnP_Core_Model_SharePoint_IListItem_System_String_" data-uid="PnP.Core.Modernization.ListItemExtensions.GetFieldValueAs``1(PnP.Core.Model.SharePoint.IListItem,System.String)">
+  GetFieldValueAs&lt;T&gt;(IListItem, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L237"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the field value (if the field exists and a value is set) in the given type</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T GetFieldValueAs&lt;T&gt;(this IListItem item, string fieldName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>List item to get the field from</p>
+</dd>
+    <dt><code>fieldName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Name of the field to get the value from</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>Value of the field in the requested type or null if unable to cast</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>Type to get the fieldValue in</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_LastModifiedBy_" data-uid="PnP.Core.Modernization.ListItemExtensions.LastModifiedBy*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_LastModifiedBy_PnP_Core_Model_SharePoint_IListItem_" data-uid="PnP.Core.Modernization.ListItemExtensions.LastModifiedBy(PnP.Core.Model.SharePoint.IListItem)">
+  LastModifiedBy(IListItem)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L123"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the page last modified by</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string LastModifiedBy(this IListItem item)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>Page list item</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Last modified by user/account</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_LastModifiedDateTime_" data-uid="PnP.Core.Modernization.ListItemExtensions.LastModifiedDateTime*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_LastModifiedDateTime_PnP_Core_Model_SharePoint_IListItem_" data-uid="PnP.Core.Modernization.ListItemExtensions.LastModifiedDateTime(PnP.Core.Model.SharePoint.IListItem)">
+  LastModifiedDateTime(IListItem)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the page last modified date time</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DateTime LastModifiedDateTime(this IListItem item)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>Page list item</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a></dt>
+    <dd><p>DateTime of the last modification</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_LastPublishedDateTime_" data-uid="PnP.Core.Modernization.ListItemExtensions.LastPublishedDateTime*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_LastPublishedDateTime_PnP_Core_Model_SharePoint_IListItem_" data-uid="PnP.Core.Modernization.ListItemExtensions.LastPublishedDateTime(PnP.Core.Model.SharePoint.IListItem)">
+  LastPublishedDateTime(IListItem)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L145"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the blog last published date time</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DateTime LastPublishedDateTime(this IListItem item)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>Page list item</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a></dt>
+    <dd><p>DateTime of the last modification</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_PageLayout_" data-uid="PnP.Core.Modernization.ListItemExtensions.PageLayout*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_PageLayout_PnP_Core_Model_SharePoint_IListItem_" data-uid="PnP.Core.Modernization.ListItemExtensions.PageLayout(PnP.Core.Model.SharePoint.IListItem)">
+  PageLayout(IListItem)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L186"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the page page layout</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string PageLayout(this IListItem item)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>Page list item</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Page layout defined for this page</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_PageLayoutFile_" data-uid="PnP.Core.Modernization.ListItemExtensions.PageLayoutFile*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_PageLayoutFile_PnP_Core_Model_SharePoint_IListItem_" data-uid="PnP.Core.Modernization.ListItemExtensions.PageLayoutFile(PnP.Core.Model.SharePoint.IListItem)">
+  PageLayoutFile(IListItem)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L166"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the page page layout file</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string PageLayoutFile(this IListItem item)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>Page list item</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Page layout file defined for this page</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_PageType_" data-uid="PnP.Core.Modernization.ListItemExtensions.PageType*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_PageType_PnP_Core_Model_SharePoint_IListItem_" data-uid="PnP.Core.Modernization.ListItemExtensions.PageType(PnP.Core.Model.SharePoint.IListItem)">
+  PageType(IListItem)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines the type of page</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string PageType(this IListItem item)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>Page list item</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Type of page</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_Transform_" data-uid="PnP.Core.Modernization.ListItemExtensions.Transform*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_Transform_PnP_Core_Model_SharePoint_IListItem_PnP_Core_Modernization_Transform_PageTransformationInformation_" data-uid="PnP.Core.Modernization.ListItemExtensions.Transform(PnP.Core.Model.SharePoint.IListItem,PnP.Core.Modernization.Transform.PageTransformationInformation)">
+  Transform(IListItem, PageTransformationInformation)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L267"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Transforms a classic wiki/webpart page into a modern page, using the default page transformation model (webpartmapping.xml)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Transform(this IListItem sourcePage, PageTransformationInformation pageTransformationInformation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sourcePage</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>ListItem for the classic wiki/webpart page</p>
+</dd>
+    <dt><code>pageTransformationInformation</code> <a class="xref" href="PnP.Core.Modernization.Transform.PageTransformationInformation.html">PageTransformationInformation</a></dt>
+    <dd><p>Information to drive the page transformation process</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_Transform_" data-uid="PnP.Core.Modernization.ListItemExtensions.Transform*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_Transform_PnP_Core_Model_SharePoint_IListItem_PnP_Core_Modernization_Transform_PageTransformationInformation_System_String_" data-uid="PnP.Core.Modernization.ListItemExtensions.Transform(PnP.Core.Model.SharePoint.IListItem,PnP.Core.Modernization.Transform.PageTransformationInformation,System.String)">
+  Transform(IListItem, PageTransformationInformation, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L279"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Transforms a classic wiki/webpart page into a modern page using a custom transformation model</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Transform(this IListItem sourcePage, PageTransformationInformation pageTransformationInformation, string pageTransformationFile)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sourcePage</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>ListItem for the classic wiki/webpart page</p>
+</dd>
+    <dt><code>pageTransformationInformation</code> <a class="xref" href="PnP.Core.Modernization.Transform.PageTransformationInformation.html">PageTransformationInformation</a></dt>
+    <dd><p>Information to drive the page transformation process</p>
+</dd>
+    <dt><code>pageTransformationFile</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Page transformation model to be used</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_ListItemExtensions_WebParts_" data-uid="PnP.Core.Modernization.ListItemExtensions.WebParts*"></a>
+
+  <h3 id="PnP_Core_Modernization_ListItemExtensions_WebParts_PnP_Core_Model_SharePoint_IListItem_PnP_Core_Modernization_PageTransformation_" data-uid="PnP.Core.Modernization.ListItemExtensions.WebParts(PnP.Core.Model.SharePoint.IListItem,PnP.Core.Modernization.PageTransformation)">
+  WebParts(IListItem, PageTransformation)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L77"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the web part information from the page</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tuple&lt;PageLayout, List&lt;WebPartEntity&gt;&gt; WebParts(this IListItem item, PageTransformation pageTransformation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>item</code> <a class="xref" href="PnP.Core.Model.SharePoint.IListItem.html">IListItem</a></dt>
+    <dd><p>Page list item</p>
+</dd>
+    <dt><code>pageTransformation</code> <a class="xref" href="PnP.Core.Modernization.PageTransformation.html">PageTransformation</a></dt>
+    <dd><p>PageTransformation model loaded from XML</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.tuple-2">Tuple</a>&lt;<a class="xref" href="PnP.Core.Modernization.Pages.PageLayout.html">PageLayout</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Entities.WebPartEntity.html">WebPartEntity</a>&gt;&gt;</dt>
+    <dd><p>Page layout + collection of web parts on the page</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/ListItemExtensions.cs/#L15" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

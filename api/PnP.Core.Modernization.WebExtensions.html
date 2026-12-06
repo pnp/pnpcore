@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class WebExtensions | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WebExtensions | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      <meta name="description" content="SharePoint Online modernization extensions for Core webs.">
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/new/dev/apiSpec/new?filename=PnP_Core_Modernization_WebExtensions.md&amp;value=---%0Auid%3A%20PnP.Core.Modernization.WebExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="PnP.Core.Modernization.WebExtensions">
+
+
+
+  <h1 id="PnP_Core_Modernization_WebExtensions" data-uid="PnP.Core.Modernization.WebExtensions" class="text-break">
+Class WebExtensions  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L14"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">PnP</span>.<a class="xref" href="PnP.Core.html">Core</a>.<a class="xref" href="PnP.Core.Modernization.html">Modernization</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>PnP.Core.Modernization.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>SharePoint Online modernization extensions for Core webs.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class WebExtensions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">WebExtensions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_ClaimsHaveRoleAssignment_" data-uid="PnP.Core.Modernization.WebExtensions.ClaimsHaveRoleAssignment*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_ClaimsHaveRoleAssignment_PnP_Core_Model_SharePoint_IWeb_System_String_System_String_" data-uid="PnP.Core.Modernization.WebExtensions.ClaimsHaveRoleAssignment(PnP.Core.Model.SharePoint.IWeb,System.String,System.String)">
+  ClaimsHaveRoleAssignment(IWeb, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L289"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if the passed claims are assigned a role</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool ClaimsHaveRoleAssignment(this IWeb web, string claim1, string claim2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to check</p>
+</dd>
+    <dt><code>claim1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Claim to check</p>
+</dd>
+    <dt><code>claim2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Claim to check</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if claim1 or claim2 has a role</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetAdmins_" data-uid="PnP.Core.Modernization.WebExtensions.GetAdmins*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetAdmins_PnP_Core_Model_SharePoint_IWeb_" data-uid="PnP.Core.Modernization.WebExtensions.GetAdmins(PnP.Core.Model.SharePoint.IWeb)">
+  GetAdmins(IWeb)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L202"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the admins of this site</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;UserEntity&gt; GetAdmins(this IWeb web)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Site to scan</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Entities.UserEntity.html">UserEntity</a>&gt;</dt>
+    <dd><p>List of admins</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetBlogsFromList_" data-uid="PnP.Core.Modernization.WebExtensions.GetBlogsFromList*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetBlogsFromList_PnP_Core_Model_SharePoint_IWeb_System_String_System_String_System_String_" data-uid="PnP.Core.Modernization.WebExtensions.GetBlogsFromList(PnP.Core.Model.SharePoint.IWeb,System.String,System.String,System.String)">
+  GetBlogsFromList(IWeb, string, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L141"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the blogs from a web, optionally filtered on blog name</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IListItemCollection GetBlogsFromList(this IWeb web, string webRelativeListName, string pageNameStartsWith = null, string folder = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to get the blogs from</p>
+</dd>
+    <dt><code>webRelativeListName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Web relative URL of the blog list (e.g. Posts)</p>
+</dd>
+    <dt><code>pageNameStartsWith</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Filter to get all blogs starting with</p>
+</dd>
+    <dt><code>folder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Folder to search in</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Model.SharePoint.IListItemCollection.html">IListItemCollection</a></dt>
+    <dd><p>A list of pages (ListItem instances)</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetEveryoneExceptExternalUsersClaim_" data-uid="PnP.Core.Modernization.WebExtensions.GetEveryoneExceptExternalUsersClaim*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetEveryoneExceptExternalUsersClaim_PnP_Core_Model_SharePoint_IWeb_" data-uid="PnP.Core.Modernization.WebExtensions.GetEveryoneExceptExternalUsersClaim(PnP.Core.Model.SharePoint.IWeb)">
+  GetEveryoneExceptExternalUsersClaim(IWeb)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L341"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resolves the Everyone Except External Users claim</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetEveryoneExceptExternalUsersClaim(this IWeb web)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>web to use for the resolving</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Loginname for the &quot;Everyone Except External Users&quot; claim</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetListByName_" data-uid="PnP.Core.Modernization.WebExtensions.GetListByName*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetListByName_PnP_Core_Model_SharePoint_IWeb_System_String_" data-uid="PnP.Core.Modernization.WebExtensions.GetListByName(PnP.Core.Model.SharePoint.IWeb,System.String)">
+  GetListByName(IWeb, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L576"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a list by its root folder name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IList GetListByName(this IWeb web, string listName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to operate on</p>
+</dd>
+    <dt><code>listName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>List to lookup</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Model.SharePoint.IList.html">IList</a></dt>
+    <dd><p>List instance</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetMembers_" data-uid="PnP.Core.Modernization.WebExtensions.GetMembers*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetMembers_PnP_Core_Model_SharePoint_IWeb_" data-uid="PnP.Core.Modernization.WebExtensions.GetMembers(PnP.Core.Model.SharePoint.IWeb)">
+  GetMembers(IWeb)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L245"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns members of this site</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;UserEntity&gt; GetMembers(this IWeb web)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to scan</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Entities.UserEntity.html">UserEntity</a>&gt;</dt>
+    <dd><p>Members of this web</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetOwners_" data-uid="PnP.Core.Modernization.WebExtensions.GetOwners*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetOwners_PnP_Core_Model_SharePoint_IWeb_" data-uid="PnP.Core.Modernization.WebExtensions.GetOwners(PnP.Core.Model.SharePoint.IWeb)">
+  GetOwners(IWeb)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L224"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns owners of this web</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;UserEntity&gt; GetOwners(this IWeb web)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to scan</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Entities.UserEntity.html">UserEntity</a>&gt;</dt>
+    <dd><p>List of owners</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetPages_" data-uid="PnP.Core.Modernization.WebExtensions.GetPages*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetPages_PnP_Core_Model_SharePoint_IWeb_System_String_System_String_" data-uid="PnP.Core.Modernization.WebExtensions.GetPages(PnP.Core.Model.SharePoint.IWeb,System.String,System.String)">
+  GetPages(IWeb, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the site pages from a web, optionally filtered on pagename</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IListItemCollection GetPages(this IWeb web, string pageNameStartsWith = null, string folder = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to get the pages from</p>
+</dd>
+    <dt><code>pageNameStartsWith</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Filter to get all pages starting with</p>
+</dd>
+    <dt><code>folder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Model.SharePoint.IListItemCollection.html">IListItemCollection</a></dt>
+    <dd><p>A list of pages (ListItem instances)</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetPagesFromList_" data-uid="PnP.Core.Modernization.WebExtensions.GetPagesFromList*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetPagesFromList_PnP_Core_Model_SharePoint_IWeb_System_String_System_String_System_String_" data-uid="PnP.Core.Modernization.WebExtensions.GetPagesFromList(PnP.Core.Model.SharePoint.IWeb,System.String,System.String,System.String)">
+  GetPagesFromList(IWeb, string, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the site pages from a web, optionally filtered on pagename</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IListItemCollection GetPagesFromList(this IWeb web, string webRelativeListName, string pageNameStartsWith = null, string folder = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to get the pages from</p>
+</dd>
+    <dt><code>webRelativeListName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Web relative URL of the list (e.g. SiteAssets)</p>
+</dd>
+    <dt><code>pageNameStartsWith</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Filter to get all pages starting with</p>
+</dd>
+    <dt><code>folder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Folder to search in</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Model.SharePoint.IListItemCollection.html">IListItemCollection</a></dt>
+    <dd><p>A list of pages (ListItem instances)</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetPagesLibraryId_" data-uid="PnP.Core.Modernization.WebExtensions.GetPagesLibraryId*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetPagesLibraryId_PnP_Core_Model_SharePoint_IWeb_" data-uid="PnP.Core.Modernization.WebExtensions.GetPagesLibraryId(PnP.Core.Model.SharePoint.IWeb)">
+  GetPagesLibraryId(IWeb)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L527"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get Pages Library ID for the Web</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetPagesLibraryId(this IWeb web)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to operate on</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>ID of the pages library</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetPostsLibrary_" data-uid="PnP.Core.Modernization.WebExtensions.GetPostsLibrary*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetPostsLibrary_PnP_Core_Model_SharePoint_IWeb_" data-uid="PnP.Core.Modernization.WebExtensions.GetPostsLibrary(PnP.Core.Model.SharePoint.IWeb)">
+  GetPostsLibrary(IWeb)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L561"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the SharePoint Online blog post library.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IList GetPostsLibrary(this IWeb web)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to operate on</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Model.SharePoint.IList.html">IList</a></dt>
+    <dd><p>Blog post library</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetSitePagesLibrary_" data-uid="PnP.Core.Modernization.WebExtensions.GetSitePagesLibrary*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetSitePagesLibrary_PnP_Core_Model_SharePoint_IWeb_" data-uid="PnP.Core.Modernization.WebExtensions.GetSitePagesLibrary(PnP.Core.Model.SharePoint.IWeb)">
+  GetSitePagesLibrary(IWeb)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L546"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets site pages library from web</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IList GetSitePagesLibrary(this IWeb web)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to operate on</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="PnP.Core.Model.SharePoint.IList.html">IList</a></dt>
+    <dd><p>Site pages library instance</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetUrl_" data-uid="PnP.Core.Modernization.WebExtensions.GetUrl*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetUrl_PnP_Core_Model_SharePoint_IWeb_" data-uid="PnP.Core.Modernization.WebExtensions.GetUrl(PnP.Core.Model.SharePoint.IWeb)">
+  GetUrl(IWeb)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L516"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Method to bypass missing property in SharePoint 2010</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetUrl(this IWeb web)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to operate on</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>web url</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="PnP_Core_Modernization_WebExtensions_GetUrl_PnP_Core_Model_SharePoint_IWeb__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Only required on source contexts</p>
+</div>
+
+
+
+
+  <a id="PnP_Core_Modernization_WebExtensions_GetVisitors_" data-uid="PnP.Core.Modernization.WebExtensions.GetVisitors*"></a>
+
+  <h3 id="PnP_Core_Modernization_WebExtensions_GetVisitors_PnP_Core_Model_SharePoint_IWeb_" data-uid="PnP.Core.Modernization.WebExtensions.GetVisitors(PnP.Core.Model.SharePoint.IWeb)">
+  GetVisitors(IWeb)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L266"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns visitors of this site</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;UserEntity&gt; GetVisitors(this IWeb web)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>web</code> <a class="xref" href="PnP.Core.Model.SharePoint.IWeb.html">IWeb</a></dt>
+    <dd><p>Web to scan</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="PnP.Core.Modernization.Entities.UserEntity.html">UserEntity</a>&gt;</dt>
+    <dd><p>Visitors of this web</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Extensions/WebExtensions.cs/#L14" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
