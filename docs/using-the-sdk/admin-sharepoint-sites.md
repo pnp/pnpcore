@@ -169,7 +169,7 @@ using (var newSiteContext = await context.GetSiteCollectionManager().CreateSiteC
 > Next to the permissions needed to create a Microsoft 365 group the caller needs the `AdministrativeUnit.Read.All` permission. Using application permissions that is all that is required, `Group.Create` plus `AdministrativeUnit.Read.All` is sufficient and no directory role has to be assigned to the application. When using delegated permissions the signed in user additionally needs a **Groups Administrator** or **User Administrator** role, assigned either tenant wide or at the scope of the target administrative unit.
 
 > [!Note]
-> For a user whose role is scoped to a single administrative unit this is the only route available, since such a user cannot create groups at the root of the directory. Assigning a role at the scope of an administrative unit requires a Microsoft Entra ID P1 license.
+> Placing the group as part of the create is the least privileged option. Creating through the administrative unit needs only `AdministrativeUnit.Read.All`, whereas adding an already created group to the unit afterwards needs `AdministrativeUnit.ReadWrite.All`, which grants write access to every administrative unit in the tenant. For a user whose role is scoped to a single administrative unit it is also the only route available, since such a user cannot create groups at the root of the directory.
 
 > [!Note]
 > `AdministrativeUnitId` only applies to `TeamSiteOptions`. The other site collection types do not create a Microsoft 365 group, and group connecting an existing site via `ConnectSiteToGroupOptions` runs through a SharePoint endpoint that does not accept an administrative unit.

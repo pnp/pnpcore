@@ -19,8 +19,10 @@ namespace PnP.Core.Admin.Model.Microsoft365
 
         /// <summary>
         /// Id of the Entra ID administrative unit to create the group in. When set the group is created
-        /// through the administrative unit, which is the only route available to an administrator whose
-        /// role is scoped to that administrative unit rather than to the whole tenant.
+        /// through the administrative unit rather than at the root of the directory, which needs no more
+        /// than AdministrativeUnit.Read.All. Moving an already created group into the unit afterwards
+        /// would instead need AdministrativeUnit.ReadWrite.All, which grants write access to every
+        /// administrative unit in the tenant.
         /// </summary>
         public Guid? AdministrativeUnitId { get; set; }
     }
