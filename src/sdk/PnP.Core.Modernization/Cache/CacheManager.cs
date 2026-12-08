@@ -9,7 +9,6 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Caching.Distributed;
 using PnP.Core.Modernization.Entities;
 using PnP.Core.Modernization.Publishing;
-using PnP.Core.Modernization.Services.Core.CSOM;
 using PnP.Core.Modernization.Telemetry;
 using PnP.Core.Modernization.Transform;
 using PnP.Core.Modernization.Utilities;
@@ -1203,8 +1202,6 @@ namespace PnP.Core.Modernization.Cache
         /// <returns>Term label</returns>
         public string GetTermFromId(PnPContext context, Guid termId)
         {
-            string termInfo = null;
-
             var termCache = Store.GetAndInitialize<Dictionary<Guid, string>>(StoreOptions.GetKey(keyTermCache));
             termCache.TryGetValue(termId, out string termInfoFromCache);
             if (!string.IsNullOrEmpty(termInfoFromCache))
@@ -1212,18 +1209,18 @@ namespace PnP.Core.Modernization.Cache
                 return termInfoFromCache;
             }
 
-            // Lookup the provided term
-            var termLabel = TaxonomyLookup.GetLabel(context, termId);
+            SharePointOnlineSupport.Validate(context);
+
+            var termLabel = context.TermStore.GetTermLabelById(termId.ToString());
+
             if (termLabel != null)
             {
-                termInfo = termLabel;
-                
                 // add to cache
-                termCache.Add(termId, termInfo);
+                termCache[termId] = termLabel;
                 Store.Set(StoreOptions.GetKey(keyTermCache), termCache, StoreOptions.EntryOptions);
             }
 
-            return termInfo;
+            return termLabel;
         }
 
         #region Term Transformator Caching
