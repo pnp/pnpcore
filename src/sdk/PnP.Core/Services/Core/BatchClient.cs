@@ -599,6 +599,9 @@ namespace PnP.Core.Services
                     // Ensure the request contains authentication information
                     await PnPContext.AuthenticationProvider.AuthenticateRequestAsync(CloudManager.GetGraphBaseUri(PnPContext), request).ConfigureAwait(false);
 
+                    // Bound the response body read by the configured timeout and the context's cancellation token, see #1933
+                    using var responseReadTimeout = new HttpResponseReadTimeout(PnPContext.GraphClient.Client.Timeout, PnPContext.CancellationToken);
+
                     // Send the request
                     HttpResponseMessage response = await PnPContext.GraphClient.Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, PnPContext.CancellationToken).ConfigureAwait(false);
 
@@ -607,34 +610,27 @@ namespace PnP.Core.Services
                         // Process the request response
                         if (response.IsSuccessStatusCode)
                         {
-                            // Get the response string, using HttpCompletionOption.ResponseHeadersRead and ReadAsStreamAsync to lower the memory
-                            // pressure when processing larger responses + performance is better
-                            using (Stream streamToReadFrom = await response.Content.ReadAsStreamAsync().ConfigureAwait(false))
-                            {
-                                using (StreamReader reader = new StreamReader(streamToReadFrom))
-                                {
-                                    string batchResponse = await reader.ReadToEndAsync().ConfigureAwait(false);
+                            // Get the response string, the read is bounded by the configured timeout and the context's cancellation token
+                            string batchResponse = await responseReadTimeout.ReadAsStringAsync(response).ConfigureAwait(false);
 
 #if DEBUG
-                                    if (PnPContext.Mode == TestMode.Record)
-                                    {
-                                        // Call out to the rewrite handler if that one is connected
-                                        if (MockingFileRewriteHandler != null)
-                                        {
-                                            batchResponse = MockingFileRewriteHandler(batchResponse);
-                                        }
+                            if (PnPContext.Mode == TestMode.Record)
+                            {
+                                // Call out to the rewrite handler if that one is connected
+                                if (MockingFileRewriteHandler != null)
+                                {
+                                    batchResponse = MockingFileRewriteHandler(batchResponse);
+                                }
 
-                                        // Write response
-                                        TestManager.RecordResponse(PnPContext, requestKey, batchResponse, response.IsSuccessStatusCode, (int)response.StatusCode, MicrosoftGraphResposeHeadersToPropagate(response?.Headers));
-                                    }
+                                // Write response
+                                TestManager.RecordResponse(PnPContext, requestKey, batchResponse, response.IsSuccessStatusCode, (int)response.StatusCode, MicrosoftGraphResposeHeadersToPropagate(response?.Headers));
+                            }
 #endif
 
-                                    var ready = await ProcessGraphRestBatchResponse(batch, batchResponse).ConfigureAwait(false);
-                                    if (!ready)
-                                    {
-                                        return false;
-                                    }
-                                }
+                            var ready = await ProcessGraphRestBatchResponse(batch, batchResponse).ConfigureAwait(false);
+                            if (!ready)
+                            {
+                                return false;
                             }
                         }
                         else
@@ -642,7 +638,7 @@ namespace PnP.Core.Services
                             // Something went wrong...
                             throw new MicrosoftGraphServiceException(ErrorType.GraphServiceError, 
                                                                       (int)response.StatusCode, 
-                                                                      await response.Content.ReadAsStringAsync().ConfigureAwait(false));
+                                                                      await responseReadTimeout.ReadAsStringAsync(response).ConfigureAwait(false));
                         }
                     }
                     finally
@@ -1032,6 +1028,9 @@ namespace PnP.Core.Services
 
                         await PnPContext.AuthenticationProvider.AuthenticateRequestAsync(CloudManager.GetGraphBaseUri(PnPContext), request).ConfigureAwait(false);
 
+                        // Bound reading an error response body by the configured timeout and the context's cancellation token, see #1933
+                        using var responseReadTimeout = new HttpResponseReadTimeout(PnPContext.GraphClient.Client.Timeout, PnPContext.CancellationToken);
+
                         // Send the request
                         HttpResponseMessage response = await PnPContext.GraphClient.Client.SendAsync(request, httpCompletionOption, PnPContext.CancellationToken).ConfigureAwait(false);
 
@@ -1075,7 +1074,7 @@ namespace PnP.Core.Services
                         }
                         else
                         {
-                            string errorContent = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                            string errorContent = await responseReadTimeout.ReadAsStringAsync(response).ConfigureAwait(false);
 #if DEBUG
                             if (PnPContext.Mode == TestMode.Record)
                             {
@@ -1335,6 +1334,9 @@ namespace PnP.Core.Services
                                 // configured instance of IAuthenticationProvider
                                 await ProcessSharePointRestAuthentication(splitRestBatch.Site, request).ConfigureAwait(false);
 
+                                // Bound the response body read by the configured timeout and the context's cancellation token, see #1933
+                                using var responseReadTimeout = new HttpResponseReadTimeout(PnPContext.RestClient.Client.Timeout, PnPContext.CancellationToken);
+
                                 // Send the request
                                 HttpResponseMessage response = await PnPContext.RestClient.Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, PnPContext.CancellationToken).ConfigureAwait(false);
 
@@ -1343,37 +1345,30 @@ namespace PnP.Core.Services
                                     // Process the request response
                                     if (response.IsSuccessStatusCode)
                                     {
-                                        // Get the response string, using HttpCompletionOption.ResponseHeadersRead and ReadAsStreamAsync to lower the memory
-                                        // pressure when processing larger responses + performance is better
-                                        using (Stream streamToReadFrom = await response.Content.ReadAsStreamAsync().ConfigureAwait(false))
-                                        {
-                                            using (StreamReader reader = new StreamReader(streamToReadFrom))
-                                            {
-                                                string batchResponse = await reader.ReadToEndAsync().ConfigureAwait(false);
+                                        // Get the response string, the read is bounded by the configured timeout and the context's cancellation token
+                                        string batchResponse = await responseReadTimeout.ReadAsStringAsync(response).ConfigureAwait(false);
 #if DEBUG
-                                                if (PnPContext.Mode == TestMode.Record)
-                                                {
-                                                    // Call out to the rewrite handler if that one is connected
-                                                    if (MockingFileRewriteHandler != null)
-                                                    {
-                                                        batchResponse = MockingFileRewriteHandler(batchResponse);
-                                                    }
+                                        if (PnPContext.Mode == TestMode.Record)
+                                        {
+                                            // Call out to the rewrite handler if that one is connected
+                                            if (MockingFileRewriteHandler != null)
+                                            {
+                                                batchResponse = MockingFileRewriteHandler(batchResponse);
+                                            }
 
-                                                    // Write response
-                                                    TestManager.RecordResponse(PnPContext, requestKey, batchResponse, response.IsSuccessStatusCode, (int)response.StatusCode, SpoRestResposeHeadersToPropagate(response?.Headers));
-                                                }
+                                            // Write response
+                                            TestManager.RecordResponse(PnPContext, requestKey, batchResponse, response.IsSuccessStatusCode, (int)response.StatusCode, SpoRestResposeHeadersToPropagate(response?.Headers));
+                                        }
 #endif
 
-                                                await ProcessSharePointRestBatchResponse(splitRestBatch, batchResponse, SpoRestResposeHeadersToPropagate(response?.Headers)).ConfigureAwait(false);
-                                            }
-                                        }
+                                        await ProcessSharePointRestBatchResponse(splitRestBatch, batchResponse, SpoRestResposeHeadersToPropagate(response?.Headers)).ConfigureAwait(false);
                                     }
                                     else
                                     {
                                         // Something went wrong...
                                         throw new SharePointRestServiceException(ErrorType.SharePointRestServiceError,
                                             (int)response.StatusCode,
-                                            await response.Content.ReadAsStringAsync().ConfigureAwait(false),
+                                            await responseReadTimeout.ReadAsStringAsync(response).ConfigureAwait(false),
                                             SpoRestResposeHeadersToPropagate(response.Headers));
                                     }
                                 }
@@ -1960,6 +1955,9 @@ namespace PnP.Core.Services
                         // configured instance of IAuthenticationProvider
                         await ProcessSharePointRestAuthentication(site, request).ConfigureAwait(false);
 
+                        // Bound reading an error response body by the configured timeout and the context's cancellation token, see #1933
+                        using var responseReadTimeout = new HttpResponseReadTimeout(PnPContext.RestClient.Client.Timeout, PnPContext.CancellationToken);
+
                         // Send the request
                         HttpResponseMessage response = await PnPContext.RestClient.Client.SendAsync(request, httpCompletionOption, PnPContext.CancellationToken).ConfigureAwait(false);
 
@@ -2003,7 +2001,7 @@ namespace PnP.Core.Services
                         }
                         else
                         {
-                            string errorContent = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                            string errorContent = await responseReadTimeout.ReadAsStringAsync(response).ConfigureAwait(false);
 #if DEBUG
                             if (PnPContext.Mode == TestMode.Record)
                             {
@@ -2222,6 +2220,9 @@ namespace PnP.Core.Services
                                 // configured instance of IAuthenticationProvider
                                 await ProcessSharePointRestAuthentication(csomBatch.Site, request).ConfigureAwait(false);
 
+                                // Bound the response body read by the configured timeout and the context's cancellation token, see #1933
+                                using var responseReadTimeout = new HttpResponseReadTimeout(PnPContext.RestClient.Client.Timeout, PnPContext.CancellationToken);
+
                                 // Send the request
                                 HttpResponseMessage response = await PnPContext.RestClient.Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, PnPContext.CancellationToken).ConfigureAwait(false);
 
@@ -2230,36 +2231,29 @@ namespace PnP.Core.Services
                                     // Process the request response
                                     if (response.IsSuccessStatusCode)
                                     {
-                                        // Get the response string, using HttpCompletionOption.ResponseHeadersRead and ReadAsStreamAsync to lower the memory
-                                        // pressure when processing larger responses + performance is better
-                                        using (Stream streamToReadFrom = await response.Content.ReadAsStreamAsync().ConfigureAwait(false))
-                                        {
-                                            using (StreamReader reader = new StreamReader(streamToReadFrom))
-                                            {
-                                                string batchResponse = await reader.ReadToEndAsync().ConfigureAwait(false);
+                                        // Get the response string, the read is bounded by the configured timeout and the context's cancellation token
+                                        string batchResponse = await responseReadTimeout.ReadAsStringAsync(response).ConfigureAwait(false);
 
 #if DEBUG
-                                                if (PnPContext.Mode == TestMode.Record)
-                                                {
-                                                    // Call out to the rewrite handler if that one is connected
-                                                    if (MockingFileRewriteHandler != null)
-                                                    {
-                                                        batchResponse = MockingFileRewriteHandler(batchResponse);
-                                                    }
+                                        if (PnPContext.Mode == TestMode.Record)
+                                        {
+                                            // Call out to the rewrite handler if that one is connected
+                                            if (MockingFileRewriteHandler != null)
+                                            {
+                                                batchResponse = MockingFileRewriteHandler(batchResponse);
+                                            }
 
-                                                    // Write response
-                                                    TestManager.RecordResponse(PnPContext, requestKey, batchResponse, response.IsSuccessStatusCode, (int)response.StatusCode, SpoRestResposeHeadersToPropagate(response?.Headers));
-                                                }
+                                            // Write response
+                                            TestManager.RecordResponse(PnPContext, requestKey, batchResponse, response.IsSuccessStatusCode, (int)response.StatusCode, SpoRestResposeHeadersToPropagate(response?.Headers));
+                                        }
 #endif
 
-                                                ProcessCsomBatchResponse(csomBatch, batchResponse, response.StatusCode, SpoRestResposeHeadersToPropagate(response?.Headers));
-                                            }
-                                        }
+                                        ProcessCsomBatchResponse(csomBatch, batchResponse, response.StatusCode, SpoRestResposeHeadersToPropagate(response?.Headers));
                                     }
                                     else
                                     {
 
-                                        string errorContent = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                        string errorContent = await responseReadTimeout.ReadAsStringAsync(response).ConfigureAwait(false);
 #if DEBUG
                                         if (PnPContext.Mode == TestMode.Record)
                                         {
