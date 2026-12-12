@@ -51271,6 +51271,38 @@ references:
   isSpec: "True"
   fullName: PnP.Core.Model.SharePoint.ITermStore.GetTermByIdBatchAsync
   nameWithType: ITermStore.GetTermByIdBatchAsync
+- uid: PnP.Core.Model.SharePoint.ITermStore.GetTermLabelById(System.String)
+  name: GetTermLabelById(string)
+  href: api/PnP.Core.Model.SharePoint.ITermStore.html#PnP_Core_Model_SharePoint_ITermStore_GetTermLabelById_System_String_
+  commentId: M:PnP.Core.Model.SharePoint.ITermStore.GetTermLabelById(System.String)
+  name.vb: GetTermLabelById(String)
+  fullName: PnP.Core.Model.SharePoint.ITermStore.GetTermLabelById(string)
+  fullName.vb: PnP.Core.Model.SharePoint.ITermStore.GetTermLabelById(String)
+  nameWithType: ITermStore.GetTermLabelById(string)
+  nameWithType.vb: ITermStore.GetTermLabelById(String)
+- uid: PnP.Core.Model.SharePoint.ITermStore.GetTermLabelById*
+  name: GetTermLabelById
+  href: api/PnP.Core.Model.SharePoint.ITermStore.html#PnP_Core_Model_SharePoint_ITermStore_GetTermLabelById_
+  commentId: Overload:PnP.Core.Model.SharePoint.ITermStore.GetTermLabelById
+  isSpec: "True"
+  fullName: PnP.Core.Model.SharePoint.ITermStore.GetTermLabelById
+  nameWithType: ITermStore.GetTermLabelById
+- uid: PnP.Core.Model.SharePoint.ITermStore.GetTermLabelByIdAsync(System.String)
+  name: GetTermLabelByIdAsync(string)
+  href: api/PnP.Core.Model.SharePoint.ITermStore.html#PnP_Core_Model_SharePoint_ITermStore_GetTermLabelByIdAsync_System_String_
+  commentId: M:PnP.Core.Model.SharePoint.ITermStore.GetTermLabelByIdAsync(System.String)
+  name.vb: GetTermLabelByIdAsync(String)
+  fullName: PnP.Core.Model.SharePoint.ITermStore.GetTermLabelByIdAsync(string)
+  fullName.vb: PnP.Core.Model.SharePoint.ITermStore.GetTermLabelByIdAsync(String)
+  nameWithType: ITermStore.GetTermLabelByIdAsync(string)
+  nameWithType.vb: ITermStore.GetTermLabelByIdAsync(String)
+- uid: PnP.Core.Model.SharePoint.ITermStore.GetTermLabelByIdAsync*
+  name: GetTermLabelByIdAsync
+  href: api/PnP.Core.Model.SharePoint.ITermStore.html#PnP_Core_Model_SharePoint_ITermStore_GetTermLabelByIdAsync_
+  commentId: Overload:PnP.Core.Model.SharePoint.ITermStore.GetTermLabelByIdAsync
+  isSpec: "True"
+  fullName: PnP.Core.Model.SharePoint.ITermStore.GetTermLabelByIdAsync
+  nameWithType: ITermStore.GetTermLabelByIdAsync
 - uid: PnP.Core.Model.SharePoint.ITermStore.GetTermSetById(System.String,System.Linq.Expressions.Expression{System.Func{PnP.Core.Model.SharePoint.ITermSet,System.Object}}[])
   name: GetTermSetById(string, params Expression<Func<ITermSet, object>>[])
   href: api/PnP.Core.Model.SharePoint.ITermStore.html#PnP_Core_Model_SharePoint_ITermStore_GetTermSetById_System_String_System_Linq_Expressions_Expression_System_Func_PnP_Core_Model_SharePoint_ITermSet_System_Object_____
