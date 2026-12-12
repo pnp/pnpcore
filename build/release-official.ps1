@@ -34,13 +34,13 @@ Write-Host "Packinging PnP.Core.Admin version $version..."
 dotnet pack $PSScriptRoot\..\src\sdk\PnP.Core.Admin\PnP.Core.Admin.csproj --configuration Release --no-build /p:PackageVersion=$version
 Write-Host "Packinging PnP.Core.Provisioning version $version..."
 dotnet pack $PSScriptRoot\..\src\sdk\PnP.Core.Provisioning\PnP.Core.Provisioning.csproj --configuration Release --no-build /p:PackageVersion=$version
-Write-Host "Packing transitional PnP.Core.Modernization version $version (not published)"
+Write-Host "Packinging PnP.Core.Modernization version $version..."
 dotnet pack $PSScriptRoot\..\src\sdk\PnP.Core.Modernization\PnP.Core.Modernization.csproj --configuration Release --no-build /p:PackageVersion=$version
 
 # Sign the nuget package is not needed as Nuget signs the package automatically
 
 # Publish
-Write-host "Verify the created NuGet packages in folders \src\sdk\PnP.Core\bin\release, \src\sdk\PnP.Core.Auth\bin\release, \src\sdk\PnP.Core.Admin\bin\release and \src\sdk\PnP.Core.Provisioning\bin\release. If OK enter the nuget API key to publish the package, press enter to cancel." -ForegroundColor Yellow
+Write-host "Verify the created NuGet packages in folders \src\sdk\PnP.Core\bin\release, \src\sdk\PnP.Core.Auth\bin\release, \src\sdk\PnP.Core.Admin\bin\release, \src\sdk\PnP.Core.Provisioning\bin\release and \src\sdk\PnP.Core.Modernization\bin\release. If OK enter the nuget API key to publish the package, press enter to cancel." -ForegroundColor Yellow
 $apiKey = Read-Host "NuGet API key" 
 
 if ($apiKey.Length -gt 0)
@@ -50,6 +50,7 @@ if ($apiKey.Length -gt 0)
     nuget push q:\github\pnpcore\src\sdk\PnP.Core.Auth\bin\release\PnP.Core.Auth.$version.nupkg -ApiKey $apiKey -source https://api.nuget.org/v3/index.json
     nuget push q:\github\pnpcore\src\sdk\PnP.Core.Admin\bin\release\PnP.Core.Admin.$version.nupkg -ApiKey $apiKey -source https://api.nuget.org/v3/index.json
     nuget push q:\github\pnpcore\src\sdk\PnP.Core.Provisioning\bin\release\PnP.Core.Provisioning.$version.nupkg -ApiKey $apiKey -source https://api.nuget.org/v3/index.json
+    nuget push q:\github\pnpcore\src\sdk\PnP.Core.Modernization\bin\release\PnP.Core.Modernization.$version.nupkg -ApiKey $apiKey -source https://api.nuget.org/v3/index.json
 
     # Persist last used version
     Write-Host "Writing $version to git"

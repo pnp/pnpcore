@@ -1214,8 +1214,13 @@ namespace PnP.Core.Modernization.Transform
             }
         }
 
-        internal void PopulateGlobalProperties(PnPContext sourceContext, PnPContext targetContext)
+        internal void PopulateGlobalProperties(PnPContext sourceContext, PnPContext targetContext, BaseTransformationInformation transformationInformation = null)
         {
+            if (transformationInformation?.SkipTelemetry == true || this.pageTelemetry == null)
+            {
+                return;
+            }
+
             // Azure AD Tenant ID
             if (targetContext != null)
             {
@@ -1226,6 +1231,16 @@ namespace PnP.Core.Modernization.Transform
             {
                 // Cache tenant id
                 this.pageTelemetry.LoadAADTenantId(sourceContext);
+            }
+        }
+
+        internal void TrackTransformationTelemetry(DateTime transformationStartDateTime, string pageType, BaseTransformationInformation transformationInformation)
+        {
+            if (transformationInformation != null && !transformationInformation.SkipTelemetry && this.pageTelemetry != null)
+            {
+                TimeSpan duration = DateTime.Now.Subtract(transformationStartDateTime);
+                this.pageTelemetry.LogTransformationDone(duration, pageType, transformationInformation);
+                this.pageTelemetry.Flush();
             }
         }
 

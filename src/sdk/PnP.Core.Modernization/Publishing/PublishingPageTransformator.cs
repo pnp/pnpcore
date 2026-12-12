@@ -231,7 +231,7 @@ namespace PnP.Core.Modernization.Publishing
                 LogDebug(LogStrings.LoadingTargetClientContext, LogStrings.Heading_SharePointConnection);
                 LoadClientObject(targetClientContext, true);
 
-                PopulateGlobalProperties(sourceClientContext, targetClientContext);
+                PopulateGlobalProperties(sourceClientContext, targetClientContext, publishingPageTransformationInformation);
 
                 var sameSiteCollection = sourceClientContext.Site.Id.Equals(targetClientContext.Site.Id);
                 var sourceWebId = sameSiteCollection ? sourceClientContext.Web.EnsureProperty(p => p.Id) : Guid.Empty;
@@ -685,12 +685,7 @@ namespace PnP.Core.Modernization.Publishing
                 // NO page updates are allowed anymore past this point as otherwise the set page usage information and published/posted state will be impacted!
 
                 #region Telemetry
-                if (!publishingPageTransformationInformation.SkipTelemetry && this.pageTelemetry != null)
-                {
-                    TimeSpan duration = DateTime.Now.Subtract(transformationStartDateTime);
-                    this.pageTelemetry.LogTransformationDone(duration, pageType, publishingPageTransformationInformation);
-                    this.pageTelemetry.Flush();
-                }
+                TrackTransformationTelemetry(transformationStartDateTime, pageType, publishingPageTransformationInformation);
 
                 LogInfo(LogStrings.TransformComplete, LogStrings.Heading_PageCreation);
                 #endregion

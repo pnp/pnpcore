@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Net;
 using Microsoft.ApplicationInsights;
+using Microsoft.ApplicationInsights.Channel;
 using Microsoft.ApplicationInsights.Extensibility;
 using PnP.Core.Modernization.Cache;
 using PnP.Core.Modernization.Transform;
@@ -14,11 +15,13 @@ namespace PnP.Core.Modernization.Telemetry
     public class PageTelemetry
     {
         private readonly TelemetryClient telemetryClient;
-        private readonly TelemetryConfiguration telemetryConfiguration = TelemetryConfiguration.CreateDefault();       
+        private readonly TelemetryConfiguration telemetryConfiguration;
         private Guid aadTenantId;
         private string version;
 
         private const string PageTransformed = "PageTransformed";
+        internal const string ProductProperty = "Product";
+        internal const string ProductIdentifier = "PnP.Core.Modernization";
         private const string EngineVersion = "Version";
         private const string AADTenantId = "AADTenantId";
         private const string SourceVersion = "SourceVersion";
@@ -34,11 +37,27 @@ namespace PnP.Core.Modernization.Telemetry
         /// <summary>
         /// Instantiates the telemetry client
         /// </summary>
-        public PageTelemetry(string version)
+        public PageTelemetry(string version) : this(version, null)
+        {
+        }
+
+        internal PageTelemetry(string version, ITelemetryChannel telemetryChannel)
         {
             try
             {
                 this.version = version;
+
+                if (telemetryChannel != null)
+                {
+                    this.telemetryConfiguration = new TelemetryConfiguration
+                    {
+                        TelemetryChannel = telemetryChannel
+                    };
+                }
+                else
+                {
+                    this.telemetryConfiguration = TelemetryConfiguration.CreateDefault();
+                }
 
 #pragma warning disable CS0618 // Type or member is obsolete
                 this.telemetryConfiguration.InstrumentationKey = "373400f5-a9cc-48f3-8298-3fd7f4c063d6";
@@ -73,11 +92,13 @@ namespace PnP.Core.Modernization.Telemetry
             try
             {
                 // Prepare event data
-                Dictionary<string, string> properties = new Dictionary<string, string>(10);
+                Dictionary<string, string> properties = new Dictionary<string, string>(11);
                 Dictionary<string, double> metrics = new Dictionary<string, double>(5);
 
                 // Populate properties
 
+                // Product identifier distinguishing Core modernization from Framework
+                properties.Add(ProductProperty, ProductIdentifier);
                 // Page transformation engine version
                 properties.Add(EngineVersion, this.version);
                 // Type of page being transformed
@@ -128,6 +149,8 @@ namespace PnP.Core.Modernization.Telemetry
                 Dictionary<string, string> properties = new Dictionary<string, string>();
                 Dictionary<string, double> metrics = new Dictionary<string, double>();
 
+                // Product identifier distinguishing Core modernization from Framework
+                properties.Add(ProductProperty, ProductIdentifier);
                 if (!string.IsNullOrEmpty(location))
                 {
                     properties.Add("Location", location);
@@ -148,6 +171,11 @@ namespace PnP.Core.Modernization.Telemetry
         /// </summary>
         public void Flush()
         {
+            if (this.telemetryClient == null)
+            {
+                return;
+            }
+
             try
             {
                 // before exit, flush the remaining data

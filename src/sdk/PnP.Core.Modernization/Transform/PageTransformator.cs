@@ -308,7 +308,7 @@ namespace PnP.Core.Modernization.Transform
                     }
                 }
 
-                PopulateGlobalProperties(sourceClientContext, targetClientContext);
+                PopulateGlobalProperties(sourceClientContext, targetClientContext, pageTransformationInformation);
 
                 // Need to add further validation for target template
                 if (hasTargetContext &&
@@ -1021,12 +1021,7 @@ namespace PnP.Core.Modernization.Transform
                 // NO page updates are allowed anymore past this point as otherwise the set page usage information and published/posted state will be impacted!
 
                 #region Telemetry
-                if (!pageTransformationInformation.SkipTelemetry && this.pageTelemetry != null)
-                {
-                    TimeSpan duration = DateTime.Now.Subtract(transformationStartDateTime);
-                    this.pageTelemetry.LogTransformationDone(duration, pageType, pageTransformationInformation);
-                    this.pageTelemetry.Flush();
-                }
+                TrackTransformationTelemetry(transformationStartDateTime, pageType, pageTransformationInformation);
 
                 LogInfo(LogStrings.TransformComplete, LogStrings.Heading_PageCreation);
                 #endregion

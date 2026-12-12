@@ -93,6 +93,22 @@ namespace PnP.Core.Model.SharePoint
         ITermSet GetTermSetByIdBatch(Batch batch, string id, params Expression<Func<ITermSet, object>>[] selectors);
 
         /// <summary>
+        /// Gets a term label from the site's default term store without requiring the termset id.
+        /// </summary>
+        /// <param name="termId">Term id of the term to retrieve</param>
+        /// <returns>The resolved label, or null if the term does not exist</returns>
+        /// <remarks>This read-only lookup does not load multilingual metadata or return a writable term.</remarks>
+        Task<string> GetTermLabelByIdAsync(string termId);
+
+        /// <summary>
+        /// Gets a term label from the site's default term store without requiring the termset id.
+        /// </summary>
+        /// <param name="termId">Term id of the term to retrieve</param>
+        /// <returns>The resolved label, or null if the term does not exist</returns>
+        /// <remarks>This read-only lookup does not load multilingual metadata or return a writable term.</remarks>
+        string GetTermLabelById(string termId);
+
+        /// <summary>
         /// Gets a term from this termstore via it's id and it's termset id
         /// </summary>
         /// <param name="termSetId">Termset id of the termset containing the term</param>
