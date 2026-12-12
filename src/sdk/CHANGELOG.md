@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - Added HTML entity preservation when extracting and saving page web parts #1932 [bcameron1231 - Beau Cameron]
 - Fixed issue while changing of field properties #1934 [gszdev - gszdev]
 - Fixed batch and CSOM requests hang forever when the response body stalls #1940 [Paxol - Mirko]
+- Fixed hidden user field value not being mapped from the StringId companion #1945 [svermaak - svermaak]
 
 ## [1.19]
 
