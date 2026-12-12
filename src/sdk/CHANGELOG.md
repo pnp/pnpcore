@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - Fixed issue while changing of field properties #1934 [gszdev - gszdev]
 - Fixed batch and CSOM requests hang forever when the response body stalls #1940 [Paxol - Mirko]
 - Fixed hidden user field value not being mapped from the StringId companion #1945 [svermaak - svermaak]
+- Added modernization to Core release steps #1944 [YifengMao - YifengMao]
 
 ## [1.19]
 
