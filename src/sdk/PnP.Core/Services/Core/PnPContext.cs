@@ -699,6 +699,8 @@ namespace PnP.Core.Services
                 GraphFirst = GraphFirst,
                 Environment = Environment,
                 Properties = Properties,
+                // Requests made via a cloned context must stop when this context's token is cancelled
+                CancellationToken = CancellationToken,
             })
             {
                 return clonedContext;
