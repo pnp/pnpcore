@@ -1,6 +1,8 @@
 ﻿using PnP.Core.Services;
+using PnP.Core.Services.Core.CSOM.Requests.Terms;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Net.Http;
@@ -86,6 +88,49 @@ namespace PnP.Core.Model.SharePoint
         private ApiCall BuildGetTermSetByIdApiCall(string termSetId)
         {
             return new ApiCall($"sites/{PnPContext.Site.Id}/termstore/sets/{termSetId}", ApiType.Graph);
+        }
+
+        public async Task<string> GetTermLabelByIdAsync(string termId)
+        {
+            if (string.IsNullOrEmpty(termId))
+            {
+                throw new ArgumentNullException(nameof(termId));
+            }
+
+            if (!Guid.TryParse(termId, out Guid termGuid))
+            {
+                throw new ArgumentException($"Invalid term id '{termId}'.", nameof(termId));
+            }
+
+            var request = new GetTermLabelByIdRequest(termGuid);
+
+            var getTermLabelCall = new ApiCall(
+                new List<Services.Core.CSOM.Requests.IRequest<object>>
+                {
+                    request
+                })
+            {
+                Request = PnPContext.Uri.ToString()
+            };
+
+            // Make the CSOM call on a dummy term object so TermStore collections are not reinitialized
+            var dummyTerm = new Term
+            {
+                PnPContext = PnPContext
+            };
+
+            await dummyTerm.RawRequestAsync(getTermLabelCall, HttpMethod.Post).ConfigureAwait(false);
+            // The CSOM pipeline does not invoke ProcessResponse for an empty response body.
+            if (!request.ResponseProcessed)
+            {
+                throw new InvalidDataException("SharePoint did not return a taxonomy label response.");
+            }
+            return request.Result;
+        }
+
+        public string GetTermLabelById(string termId)
+        {
+            return GetTermLabelByIdAsync(termId).GetAwaiter().GetResult();
         }
 
         public async Task<ITerm> GetTermByIdAsync(string termSetId, string termId, params Expression<Func<ITerm, object>>[] selectors)

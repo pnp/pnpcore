@@ -176,6 +176,16 @@ When you know the term set id and term id you an directly get the term via the `
 var term = await context.TermStore.GetTermByIdAsync("2374aacb-8c25-4991-aa94-7585bcedf38d", "6b39335d-1975-4fd7-9696-b40d57c9bde7", p => p.Descriptions, p => p.Set);
 ```
 
+When you only need a term's label and know its id, use the read-only label lookup.
+It returns `null` if the term does not exist and throws if SharePoint returns an
+invalid response. It uses SharePoint permissions and does not load a writable
+term or multilingual metadata; use the term-set-aware `GetTermById` methods above
+when you need those.
+
+```csharp
+string label = await context.TermStore.GetTermLabelByIdAsync("6b39335d-1975-4fd7-9696-b40d57c9bde7");
+```
+
 If you want to enumerate all terms in a hierarchical termset, then below code snippet shows how to combine batching and recursive code to load all the terms in the most efficient manner:
 
 ```csharp
