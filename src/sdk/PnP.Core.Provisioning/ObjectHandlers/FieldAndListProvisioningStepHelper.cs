@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections.Concurrent;
 using System.Xml.Linq;
 using Field = PnP.Core.Provisioning.Model.Field;
 
@@ -7,15 +7,13 @@ namespace PnP.Core.Provisioning.ObjectHandlers
 {
     public static class FieldAndListProvisioningStepHelper
     {
-        static readonly Dictionary<Field, XElement> _fieldXmlDictionary = new Dictionary<Field, XElement>();
+        // Process wide cache, so it is shared by every provisioning run in the process.
+        // A plain Dictionary corrupts itself when two runs provision fields at the same time.
+        static readonly ConcurrentDictionary<Field, XElement> _fieldXmlDictionary = new ConcurrentDictionary<Field, XElement>();
+
         internal static Step GetFieldProvisioningStep(this Field templateField, TokenParser parser)
         {
-            XElement schemaElement;
-            if (!_fieldXmlDictionary.TryGetValue(templateField, out schemaElement))
-            {
-                schemaElement = XElement.Parse(parser.ParseXmlString(templateField.SchemaXml));
-                _fieldXmlDictionary[templateField] = schemaElement;
-            }
+            var schemaElement = GetCachedSchemaXml(templateField, parser);
             var type = (string)schemaElement.Attribute("Type");
             if (type != "Lookup" && type != "LookupMulti" && type != "Calculated")
             {
@@ -26,25 +24,21 @@ namespace PnP.Core.Provisioning.ObjectHandlers
 
         internal static Guid GetFieldId(this Field templateField, TokenParser parser)
         {
-            XElement schemaElement;
-            if (!_fieldXmlDictionary.TryGetValue(templateField, out schemaElement))
-            {
-                schemaElement = XElement.Parse(parser.ParseXmlString(templateField.SchemaXml));
-                _fieldXmlDictionary[templateField] = schemaElement;
-            }
+            var schemaElement = GetCachedSchemaXml(templateField, parser);
             var id = (Guid)schemaElement.Attribute("ID");
             return id;
         }
 
         internal static XElement GetSchemaXml(this Field templateField, TokenParser parser, params string[] tokensToSkip)
         {
-            XElement schemaElement;
-            if (!_fieldXmlDictionary.TryGetValue(templateField, out schemaElement))
-            {
-                schemaElement = XElement.Parse(parser.ParseXmlString(templateField.SchemaXml, tokensToSkip));
-                _fieldXmlDictionary[templateField] = schemaElement;
-            }
-            return schemaElement;
+            return GetCachedSchemaXml(templateField, parser, tokensToSkip);
+        }
+
+        private static XElement GetCachedSchemaXml(Field templateField, TokenParser parser, params string[] tokensToSkip)
+        {
+            return _fieldXmlDictionary.GetOrAdd(
+                templateField,
+                field => XElement.Parse(parser.ParseXmlString(field.SchemaXml, tokensToSkip)));
         }
 
         public enum Step
