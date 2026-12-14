@@ -124,6 +124,22 @@ namespace PnP.Core.Modernization.Publishing
         {
             try
             {
+                // REST omits native publishing fields even when explicitly selected.
+                if (!pageLayoutItem.Values.ContainsKey(Constants.PublishingAssociatedContentTypeField) ||
+                    !pageLayoutItem.Values.ContainsKey(Constants.FileLeafRefField))
+                {
+                    pageLayoutItem.EnsureProperties(item => item.Id, item => item.ParentList.QueryProperties(list => list.Id));
+                    pageLayoutItem = pageLayoutItem.ParentList.LoadItemsByCamlQueryViaCsom(new CamlQueryOptions
+                    {
+                        ViewXml = $"<View Scope='RecursiveAll'><Query><Where><Eq>" +
+                            $"<FieldRef Name='ID'/><Value Type='Counter'>{pageLayoutItem.Id}</Value>" +
+                            $"</Eq></Where></Query><ViewFields>" +
+                            $"<FieldRef Name='{Constants.PublishingAssociatedContentTypeField}'/>" +
+                            $"<FieldRef Name='{Constants.FileLeafRefField}'/>" +
+                            $"</ViewFields><RowLimit>1</RowLimit></View>"
+                    }).Items.Single();
+                }
+
                 // Get the associated page layout content type
                 string assocContentType = pageLayoutItem[Constants.PublishingAssociatedContentTypeField].ToString();
                 var assocContentTypeParts = assocContentType.Split(new string[] { ";#" }, StringSplitOptions.RemoveEmptyEntries);
@@ -216,9 +232,10 @@ namespace PnP.Core.Modernization.Publishing
                 var host = $"{uri.Scheme}://{uri.Host}";
                 var path = pageLayoutFileUrl.Replace(host, "");
 
-                IFile file = _siteCollContext.Web.GetFileByServerRelativeUrl(path);
-                file.LoadBatch(o => o.ListItemAllFields);
-                _siteCollContext.Execute();
+                IFile file = _siteCollContext.Web.GetFileByServerRelativeUrl(path,
+                    o => o.ListItemAllFields.QueryProperties(
+                        item => item.Id,
+                        item => item.ParentList.QueryProperties(list => list.Id)));
 
                 return AnalysePageLayout(file.ListItemAllFields);
             }
@@ -714,8 +731,12 @@ namespace PnP.Core.Modernization.Publishing
                     return spFieldsFromCache;
                 }
 
-                IContentType cType = _siteCollContext.Web.ContentTypes.GetById(contentTypeId);
-                IFieldCollection spFields = cType.EnsureProperty(o => o.Fields);
+                // REST equality filters use StringId with canonical uppercase hexadecimal digits.
+                var queryContentTypeId = "0x" + contentTypeId.Substring(2).ToUpperInvariant();
+                IContentType cType = _siteCollContext.Web.ContentTypes
+                    .QueryProperties(type => type.Fields)
+                    .First(type => type.StringId == queryContentTypeId);
+                IFieldCollection spFields = cType.Fields;
 
                 // Add to cache
                 _contentTypeFieldCache.Add(contentTypeId, spFields);
