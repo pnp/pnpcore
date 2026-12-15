@@ -254,7 +254,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
 
   <h3 id="PnP_Core_Modernization_Publishing_PublishingBuiltIn_DefaultTaxonomyFieldValue_System_String_System_String_System_String_" data-uid="PnP.Core.Modernization.Publishing.PublishingBuiltIn.DefaultTaxonomyFieldValue(System.String,System.String,System.String)">
   DefaultTaxonomyFieldValue(string, string, string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L524"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L510"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Populate a taxonomy field based upon provided term id's. You can configure to optionally overwrite existing values</p>
@@ -508,7 +508,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
 
   <h3 id="PnP_Core_Modernization_Publishing_PublishingBuiltIn_ToAuthors_System_String_" data-uid="PnP.Core.Modernization.Publishing.PublishingBuiltIn.ToAuthors(System.String)">
   ToAuthors(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L464"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L450"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Looks up user information for passed user id</p>
@@ -547,7 +547,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
 
   <h3 id="PnP_Core_Modernization_Publishing_PublishingBuiltIn_ToImageAltText_System_String_" data-uid="PnP.Core.Modernization.Publishing.PublishingBuiltIn.ToImageAltText(System.String)">
   ToImageAltText(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L302"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L285"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the image alternate text of a Publishing Image field value.</p>
@@ -568,7 +568,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>Image alternate text</p>
+    <dd><p>Image alternate text, or an empty string for markup without image alternate text</p>
 </dd>
   </dl>
 
@@ -586,7 +586,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
 
   <h3 id="PnP_Core_Modernization_Publishing_PublishingBuiltIn_ToImageAnchor_System_String_" data-uid="PnP.Core.Modernization.Publishing.PublishingBuiltIn.ToImageAnchor(System.String)">
   ToImageAnchor(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L333"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L315"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the image anchor url of a Publishing Image field value</p>
@@ -607,7 +607,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>Image anchor url</p>
+    <dd><p>Image anchor url, or an empty string for markup without a linked image</p>
 </dd>
   </dl>
 
@@ -625,7 +625,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
 
   <h3 id="PnP_Core_Modernization_Publishing_PublishingBuiltIn_ToImageCaption_System_String_" data-uid="PnP.Core.Modernization.Publishing.PublishingBuiltIn.ToImageCaption(System.String)">
   ToImageCaption(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L370"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L351"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the image caption of a Publishing Html image caption field</p>
@@ -664,7 +664,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
 
   <h3 id="PnP_Core_Modernization_Publishing_PublishingBuiltIn_ToImageUrl_System_String_" data-uid="PnP.Core.Modernization.Publishing.PublishingBuiltIn.ToImageUrl(System.String)">
   ToImageUrl(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L265"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L248"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns the server relative image url of a Publishing Image field value</p>
@@ -685,7 +685,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>Server relative image url</p>
+    <dd><p>Server relative image url, or an empty string for markup without an image source</p>
 </dd>
   </dl>
 
@@ -703,7 +703,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
 
   <h3 id="PnP_Core_Modernization_Publishing_PublishingBuiltIn_ToPreviewImageUrl_System_String_" data-uid="PnP.Core.Modernization.Publishing.PublishingBuiltIn.ToPreviewImageUrl(System.String)">
   ToPreviewImageUrl(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L412"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/pnp/pnpcore/blob/dev/src/sdk/PnP.Core.Modernization/Publishing/PublishingBuiltIn.cs/#L393"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns a page preview image url</p>
@@ -724,7 +724,7 @@ Class PublishingBuiltIn  <a class="header-action link-secondary" title="View sou
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>A formatted preview image url</p>
+    <dd><p>A formatted preview image url, or an empty string when no image URL is available</p>
 </dd>
   </dl>
 
