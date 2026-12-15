@@ -85,7 +85,7 @@ namespace PnP.Core.Modernization.Transform
                                 strong.TextContent = title.TextContent;
                             }
                             header.AppendChild(strong);
-                            newDocument.DocumentElement.Children[1].AppendChild(header);
+                            newDocument.DocumentElement.Children.ElementAt(1).AppendChild(header);
 
                             // reset list
                             list = null;
@@ -100,7 +100,7 @@ namespace PnP.Core.Modernization.Transform
                                 if (header == null)
                                 {
                                     header = newDocument.CreateElement("div");
-                                    newDocument.DocumentElement.Children[1].AppendChild(header);
+                                    newDocument.DocumentElement.Children.ElementAt(1).AppendChild(header);
                                 }
 
                                 header.AppendChild(list);
@@ -153,7 +153,7 @@ namespace PnP.Core.Modernization.Transform
                     // Return the transformed html
                     if (newDocument.DocumentElement.Children.Length > 1)
                     {
-                        string htmlContent = newDocument.DocumentElement.Children[1].InnerHtml;
+                        string htmlContent = newDocument.DocumentElement.Children.ElementAt(1).InnerHtml;
 
                         // Add the web part title is that's required
                         if (!string.IsNullOrEmpty(this.webPartTitle))
