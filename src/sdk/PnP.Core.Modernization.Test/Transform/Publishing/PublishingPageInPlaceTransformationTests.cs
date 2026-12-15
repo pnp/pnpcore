@@ -24,6 +24,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
 
         [DataTestMethod]
         [DataRow("lookup", "Access denied when reading the page.")]
+        [DataRow("stamp", "Access denied when updating the page property bag.")]
         [DataRow("publish", "You can only publish documents in a minor version enabled list.")]
         [DataRow("reload", "Could not reload the published page item.")]
         [DataRow("client", "The page request failed before reaching SharePoint.")]
@@ -48,6 +49,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                     !entry.Message.Contains("Page could not be published") &&
                     !entry.Message.Contains("one request"))), Times.Once);
                 observer.Verify(log => log.Error(It.IsAny<LogEntry>()), Times.Never);
+                Assert.AreEqual(failure == "lookup" || failure == "client" ? 0 : 1, fixture.StampRequests);
                 Assert.AreEqual(failure == "publish" || failure == "reload" ? 1 : 0, fixture.PublishRequests);
                 Assert.AreEqual(failure == "reload" ? 1 : 0, fixture.ReloadRequests);
             }
@@ -77,6 +79,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                     }));
 
                 Assert.AreEqual(expectedPublishRequests, fixture.PublishRequests);
+                Assert.AreEqual(1, fixture.StampRequests);
                 Assert.AreEqual(1, fixture.ReloadRequests);
                 observer.Verify(log => log.Warning(It.IsAny<LogEntry>()), Times.Never);
                 Assert.IsFalse(context.HasPendingRequests);
@@ -580,6 +583,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
             internal string Failure { get; set; }
             internal string ErrorMessage { get; set; }
             internal IFile SavedPage { get; private set; }
+            internal int StampRequests { get; private set; }
             internal int PublishRequests { get; private set; }
             internal int ReloadRequests { get; private set; }
 
@@ -596,9 +600,27 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
             {
                 var path = request.RequestUri.AbsolutePath;
                 string operation;
+                if (path.EndsWith("/_vti_bin/client.svc/ProcessQuery", StringComparison.OrdinalIgnoreCase))
+                {
+                    Assert.AreEqual(HttpMethod.Post, request.Method);
+                    var xml = XDocument.Parse(body);
+                    var setValue = xml.Descendants().Single(element =>
+                        element.Name.LocalName == "Method" && (string)element.Attribute("Name") == "SetFieldValue");
+                    var parameters = setValue.Descendants().Where(element => element.Name.LocalName == "Parameter").ToArray();
+                    Assert.AreEqual("sharepointpnp_pagemodernization", parameters[0].Value);
+                    Assert.IsFalse(string.IsNullOrEmpty(parameters[1].Value));
+                    Assert.IsTrue(xml.Descendants().Any(element => element.Name.LocalName == "Identity" &&
+                        ((string)element.Attribute("Name")).EndsWith(":file:" + PageUrl, StringComparison.Ordinal)));
+                    StampRequests++;
+                    return Failure == "stamp"
+                        ? CoreTestContext.Json(new object[] { new { TraceCorrelationId = Guid.NewGuid(), ErrorInfo = new
+                            { ErrorMessage, ErrorCode = -2147024891, ErrorTypeName = "System.UnauthorizedAccessException" } } })
+                        : CoreTestContext.Json(new object[] { new { ErrorInfo = (object)null } });
+                }
                 if (path.Contains("/publish(", StringComparison.OrdinalIgnoreCase))
                 {
                     Assert.AreEqual(HttpMethod.Post, request.Method);
+                    Assert.AreEqual(1, StampRequests, "The file property bag must be persisted before publication.");
                     PublishRequests++;
                     operation = "publish";
                 }
@@ -610,6 +632,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                 }
                 else if (path.Contains("/GetFileBy", StringComparison.OrdinalIgnoreCase))
                 {
+                    Assert.AreEqual(HttpMethod.Get, request.Method, "SP.File does not support HTTP PATCH; update its Properties instead.");
                     operation = "lookup";
                 }
                 else

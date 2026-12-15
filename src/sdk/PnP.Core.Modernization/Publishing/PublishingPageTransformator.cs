@@ -698,10 +698,10 @@ namespace PnP.Core.Modernization.Publishing
         {
             try
             {
-                IFile targetPageFile = context.Web.GetFileByServerRelativeUrl(savedTargetPage.ServerRelativeUrl);
-                targetPageFile.LoadBatch(p => p.Properties);
+                IFile targetPageFile = context.Web.GetFileByServerRelativeUrl(savedTargetPage.ServerRelativeUrl,
+                    file => file.Properties, file => file.ServerRelativeUrl);
                 targetPageFile.Properties["sharepointpnp_pagemodernization"] = this.version;
-                targetPageFile.Update();
+                targetPageFile.Properties.Update();
 
                 // Creation metadata and news publication are handled at the end of the transformation.
                 if (!information.KeepPageCreationModificationInformation &&
