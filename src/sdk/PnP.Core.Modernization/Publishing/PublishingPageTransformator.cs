@@ -605,34 +605,7 @@ namespace PnP.Core.Modernization.Publishing
                 #region Page Publishing
                 // Tag the file with a page modernization version stamp
                 string serverRelativePathForModernPage = savedTargetPage.ServerRelativeUrl;
-                bool pageListItemWasReloaded = false;
-                try
-                {
-                    IFile targetPageFile = context.Web.GetFileByServerRelativeUrl(serverRelativePathForModernPage);
-                    targetPageFile.LoadBatch(p => p.Properties);
-                    targetPageFile.Properties["sharepointpnp_pagemodernization"] = this.version;
-                    targetPageFile.Update();
-
-                    // In case of KeepPageCreationModificationInformation and PostAsNews the publishing is handled at the very end of the flow, so skip it right here
-                    if (!publishingPageTransformationInformation.KeepPageCreationModificationInformation && 
-                        !publishingPageTransformationInformation.PostAsNews && 
-                        publishingPageTransformationInformation.PublishCreatedPage)
-                    {
-                        // Try to publish, if publish is not needed/possible (e.g. when no minor/major versioning set) then this will return an error that we'll be ignoring
-                        targetPageFile.Publish(LogStrings.PublishMessage);
-                    }
-
-                    // Ensure we've the most recent page list item loaded, must be last statement before calling ExecuteQuery
-                    savedTargetPage.ListItemAllFields.LoadBatch();
-                    // Send both the property update and publish as a single operation to SharePoint
-                    context.Execute();
-                    pageListItemWasReloaded = true;
-                }
-                catch (Exception)
-                {
-                    // Eat exceptions as this is not critical for the generated page
-                    LogWarning(LogStrings.Warning_NonCriticalErrorDuringVersionStampAndPublish, LogStrings.Heading_ArticlePageHandling);                    
-                }
+                bool pageListItemWasReloaded = StampAndPublishPage(context, savedTargetPage, publishingPageTransformationInformation);
 
                 // Update flags field to indicate this is a "migrated" page
                 try
@@ -721,6 +694,37 @@ namespace PnP.Core.Modernization.Publishing
         }
 
         #region Helper methods
+        internal bool StampAndPublishPage(PnPContext context, IFile savedTargetPage, PublishingPageTransformationInformation information)
+        {
+            try
+            {
+                IFile targetPageFile = context.Web.GetFileByServerRelativeUrl(savedTargetPage.ServerRelativeUrl);
+                targetPageFile.LoadBatch(p => p.Properties);
+                targetPageFile.Properties["sharepointpnp_pagemodernization"] = this.version;
+                targetPageFile.Update();
+
+                // Creation metadata and news publication are handled at the end of the transformation.
+                if (!information.KeepPageCreationModificationInformation &&
+                    !information.PostAsNews &&
+                    information.PublishCreatedPage)
+                {
+                    targetPageFile.Publish(LogStrings.PublishMessage);
+                }
+
+                savedTargetPage.ListItemAllFields.LoadBatch();
+                context.Execute();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                var errorMessage = ex is ServiceException serviceException && serviceException.Error is ServiceError serviceError &&
+                    !string.IsNullOrEmpty(serviceError.Message) ? serviceError.Message : ex.Message;
+                LogWarning(string.Format(LogStrings.Warning_NonCriticalErrorDuringPublishingPageVersionStampAndPublish, errorMessage),
+                    LogStrings.Heading_ArticlePageHandling);
+                return false;
+            }
+        }
+
         internal PublishingPageTransformation GetPublishingModel(PublishingPageTransformationInformation information)
         {
             return information.EnableEnterpriseWikiCapabilities ? enterpriseWikiPublishingPageTransformation : publishingPageTransformation;

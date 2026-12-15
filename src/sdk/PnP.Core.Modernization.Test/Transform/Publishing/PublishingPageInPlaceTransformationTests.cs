@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using PnP.Core.Modernization.Cache;
 using PnP.Core.Modernization.Publishing;
 using PnP.Core.Modernization.Telemetry;
@@ -20,6 +21,67 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
         private static readonly Guid SourceWebId = Guid.Parse("a467c0f4-dcf4-49f3-8a08-e33de32d3202");
 
         public TestContext TestContext { get; set; }
+
+        [DataTestMethod]
+        [DataRow("lookup", "Access denied when reading the page.")]
+        [DataRow("publish", "You can only publish documents in a minor version enabled list.")]
+        [DataRow("reload", "Could not reload the published page item.")]
+        [DataRow("client", "The page request failed before reaching SharePoint.")]
+        public void StampAndPublishPage_ReportsTheErrorWithoutAssumingPublicationState(string failure, string errorMessage)
+        {
+            var fixture = new PublishingFixture { Failure = failure, ErrorMessage = errorMessage };
+            using (var context = fixture.CreateContext())
+            {
+                var transformator = CreateTransformator(context, context);
+                var observer = new Mock<ILogObserver>();
+                transformator.RegisterObserver(observer.Object);
+
+                Assert.IsFalse(transformator.StampAndPublishPage(context, fixture.SavedPage,
+                    new PublishingPageTransformationInformation(null) { PublishCreatedPage = true }));
+
+                observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                    entry.Heading == LogStrings.Heading_ArticlePageHandling &&
+                    entry.Message.Contains(errorMessage) &&
+                    entry.Message.Contains("non-critical") &&
+                    entry.Message.Contains("Check the destination page's publication status") &&
+                    entry.Message.Contains("If this error states") &&
+                    !entry.Message.Contains("Page could not be published") &&
+                    !entry.Message.Contains("one request"))), Times.Once);
+                observer.Verify(log => log.Error(It.IsAny<LogEntry>()), Times.Never);
+                Assert.AreEqual(failure == "publish" || failure == "reload" ? 1 : 0, fixture.PublishRequests);
+                Assert.AreEqual(failure == "reload" ? 1 : 0, fixture.ReloadRequests);
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow(true, false, false, 1)]
+        [DataRow(false, false, false, 0)]
+        [DataRow(true, true, false, 0)]
+        [DataRow(true, false, true, 0)]
+        public void StampAndPublishPage_PreservesPublicationOptionsAndReloadsTheItem(
+            bool publish, bool keepCreationInformation, bool postAsNews, int expectedPublishRequests)
+        {
+            var fixture = new PublishingFixture();
+            using (var context = fixture.CreateContext())
+            {
+                var transformator = CreateTransformator(context, context);
+                var observer = new Mock<ILogObserver>();
+                transformator.RegisterObserver(observer.Object);
+
+                Assert.IsTrue(transformator.StampAndPublishPage(context, fixture.SavedPage,
+                    new PublishingPageTransformationInformation(null)
+                    {
+                        PublishCreatedPage = publish,
+                        KeepPageCreationModificationInformation = keepCreationInformation,
+                        PostAsNews = postAsNews
+                    }));
+
+                Assert.AreEqual(expectedPublishRequests, fixture.PublishRequests);
+                Assert.AreEqual(1, fixture.ReloadRequests);
+                observer.Verify(log => log.Warning(It.IsAny<LogEntry>()), Times.Never);
+                Assert.IsFalse(context.HasPendingRequests);
+            }
+        }
 
         [TestMethod]
         public void ModelCreateInPlaceUsesSourceContextAsTarget()
@@ -508,6 +570,67 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
             foreach (var pair in expected)
             {
                 Assert.AreEqual(pair.Value, actualSnapshot[pair.Key], $"Source field '{pair.Key}' changed.");
+            }
+        }
+
+        private sealed class PublishingFixture
+        {
+            private const string PageUrl = "/sites/enterprise-wiki/SitePages/modern.aspx";
+            private static readonly Guid FileId = Guid.Parse("ab7b36cc-940f-4721-9b1e-bd26876ced64");
+            internal string Failure { get; set; }
+            internal string ErrorMessage { get; set; }
+            internal IFile SavedPage { get; private set; }
+            internal int PublishRequests { get; private set; }
+            internal int ReloadRequests { get; private set; }
+
+            internal PnPContext CreateContext()
+            {
+                var context = PublishingPageInPlaceTransformationTests.CreateContext("https://contoso.sharepoint.com/sites/enterprise-wiki");
+                var item = CoreTestContext.Item(context);
+                SavedPage = Mock.Of<IFile>(file => file.ServerRelativeUrl == PageUrl && file.ListItemAllFields == item);
+                CoreTestContext.SetResponse(context, Respond);
+                return context;
+            }
+
+            private HttpResponseMessage Respond(HttpRequestMessage request, string body)
+            {
+                var path = request.RequestUri.AbsolutePath;
+                string operation;
+                if (path.Contains("/publish(", StringComparison.OrdinalIgnoreCase))
+                {
+                    Assert.AreEqual(HttpMethod.Post, request.Method);
+                    PublishRequests++;
+                    operation = "publish";
+                }
+                else if (path.EndsWith("/items(1)", StringComparison.OrdinalIgnoreCase))
+                {
+                    Assert.AreEqual(HttpMethod.Get, request.Method);
+                    ReloadRequests++;
+                    operation = "reload";
+                }
+                else if (path.Contains("/GetFileBy", StringComparison.OrdinalIgnoreCase))
+                {
+                    operation = "lookup";
+                }
+                else
+                {
+                    throw new InvalidOperationException($"Unexpected publishing request: {request.Method} {request.RequestUri}");
+                }
+
+                if (Failure == "client")
+                    throw new InvalidOperationException(ErrorMessage);
+                if (Failure == operation)
+                    return CoreTestContext.Error("Microsoft.SharePoint.SPException", ErrorMessage, -2146232832);
+                if (operation == "reload")
+                    return CoreTestContext.Json(new { Id = 1 });
+                if (operation == "publish" || request.Method != HttpMethod.Get)
+                    return CoreTestContext.Json(new { });
+                return CoreTestContext.Json(new
+                {
+                    UniqueId = FileId,
+                    ServerRelativeUrl = PageUrl,
+                    Properties = new Dictionary<string, object>()
+                });
             }
         }
 
