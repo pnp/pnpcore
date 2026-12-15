@@ -1,0 +1,167 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Xml.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using PnP.Core.Modernization.Publishing;
+
+namespace PnP.Core.Modernization.Tests.Transform.Publishing
+{
+    [TestClass]
+    [TestCategory("Offline")]
+    public class PageLayoutAnalyserLoadingTests
+    {
+        [DataTestMethod]
+        [DataRow(false, false)]
+        [DataRow(true, false)]
+        [DataRow(true, true)]
+        public void PublishingPageAnalysisLoadsGalleryFieldsAndProducesPopulatedMapping(bool hasAssociatedContentType, bool hasFileName)
+        {
+            const string siteUrl = "https://contoso.sharepoint.com/sites/test";
+            const string layoutPath = "/sites/test/_catalogs/masterpage/CustomLayout.aspx";
+            const string contentTypeId = "0x010100C568Db52D9D0A14D9B2FDCC96666E9F2";
+            const string canonicalContentTypeId = "0x010100C568DB52D9D0A14D9B2FDCC96666E9F2";
+            var fileId = Guid.NewGuid();
+            var galleryId = Guid.NewGuid();
+            var fields = new[]
+            {
+                new
+                {
+                    Id = Guid.NewGuid(), InternalName = "PublishingPageContent", StaticName = "PublishingPageContent",
+                    TypeAsString = "HTML", Hidden = false
+                },
+                new
+                {
+                    Id = Guid.NewGuid(), InternalName = "CustomMetadata", StaticName = "CustomMetadata",
+                    TypeAsString = "Text", Hidden = false
+                }
+            };
+            var contentReads = 0;
+            var camlReads = 0;
+            using var context = CoreTestContext.Create(siteUrl, (request, body) =>
+            {
+                var path = request.RequestUri.AbsolutePath;
+                var query = Uri.UnescapeDataString(request.RequestUri.Query);
+                if (path.EndsWith("/client.svc/ProcessQuery", StringComparison.OrdinalIgnoreCase))
+                {
+                    camlReads++;
+                    var requestXml = XDocument.Parse(body);
+                    var viewXml = XDocument.Parse(requestXml.Descendants().Single(element =>
+                        element.Name.LocalName == "Property" && (string)element.Attribute("Name") == "ViewXml").Value);
+                    Assert.AreEqual("RecursiveAll", (string)viewXml.Root.Attribute("Scope"));
+                    Assert.AreEqual("ID", (string)viewXml.Descendants("Eq").Single().Element("FieldRef").Attribute("Name"));
+                    Assert.AreEqual("7", viewXml.Descendants("Value").Single().Value);
+                    Assert.AreEqual("1", viewXml.Root.Element("RowLimit").Value);
+                    CollectionAssert.AreEquivalent(new[] { "PublishingAssociatedContentType", "FileLeafRef" },
+                        viewXml.Root.Element("ViewFields").Elements("FieldRef").Select(field => (string)field.Attribute("Name")).ToArray());
+                    var queryId = (int)requestXml.Descendants().Single(element =>
+                        element.Name.LocalName == "Query" && element.Attribute("Id") != null).Attribute("Id");
+                    return CoreTestContext.Json(new object[]
+                    {
+                        new { ErrorInfo = (object)null, TraceCorrelationId = Guid.NewGuid().ToString() },
+                        queryId,
+                        new
+                        {
+                            _ObjectType_ = "SP.ListItemCollection",
+                            _Child_Items_ = new[]
+                            {
+                                new
+                                {
+                                    Id = 7, FileLeafRef = "CustomLayout.aspx",
+                                    PublishingAssociatedContentType = $";#Custom Page;#{contentTypeId};#"
+                                }
+                            }
+                        }
+                    });
+                }
+                if (path.EndsWith("/_layouts/15/download.aspx", StringComparison.OrdinalIgnoreCase))
+                {
+                    StringAssert.Contains(query, fileId.ToString());
+                    contentReads++;
+                    return new HttpResponseMessage(HttpStatusCode.OK)
+                    {
+                        Content = new StringContent(
+                            "<%@ Register Tagprefix='PublishingWebControls' Namespace='Microsoft.SharePoint.Publishing.WebControls' %>" +
+                            "<PublishingWebControls:RichHtmlField FieldName='PublishingPageContent' runat='server' />")
+                    };
+                }
+                if (path.Contains("/GetFileBy", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (path.EndsWith("/listitemallfields", StringComparison.OrdinalIgnoreCase))
+                        return CoreTestContext.Json(new { Id = 7, File = new { UniqueId = fileId, ServerRelativeUrl = layoutPath } });
+                    var item = new Dictionary<string, object>
+                    {
+                        ["Id"] = 7,
+                        ["ParentList"] = new { Id = galleryId }
+                    };
+                    // SharePoint can omit this native field even with explicit or wildcard REST selectors.
+                    if (hasAssociatedContentType)
+                        item["PublishingAssociatedContentType"] = $"Custom Page;#{contentTypeId}";
+                    if (hasFileName)
+                        item["FileLeafRef"] = "CustomLayout.aspx";
+                    return CoreTestContext.Json(new
+                    {
+                        UniqueId = fileId, ServerRelativeUrl = layoutPath, ListItemAllFields = item
+                    });
+                }
+                if (path.Contains("/lists", StringComparison.OrdinalIgnoreCase))
+                {
+                    StringAssert.Contains(path, galleryId.ToString());
+                    if (path.EndsWith("/items(7)", StringComparison.OrdinalIgnoreCase))
+                        return CoreTestContext.Json(new { Id = 7, File = new { UniqueId = fileId, ServerRelativeUrl = layoutPath } });
+                    var galleryFields = new[]
+                    {
+                        new { Id = Guid.NewGuid(), InternalName = "PublishingAssociatedContentType", TypeAsString = "ContentTypeId", FieldTypeKind = 25 },
+                        new { Id = Guid.NewGuid(), InternalName = "FileLeafRef", TypeAsString = "File", FieldTypeKind = 18 }
+                    };
+                    return CoreTestContext.Json(new { Id = galleryId, ListItemEntityTypeFullName = "SP.Data.MasterPageGalleryItem", Fields = galleryFields });
+                }
+                if (path.Contains("/contenttypes", StringComparison.OrdinalIgnoreCase))
+                {
+                    StringAssert.Contains(Uri.UnescapeDataString(request.RequestUri.AbsoluteUri), canonicalContentTypeId);
+                    if (path.EndsWith("/contenttypes", StringComparison.OrdinalIgnoreCase))
+                    {
+                        StringAssert.Contains(query.Replace('+', ' '), $"StringId eq '{canonicalContentTypeId}'");
+                        return CoreTestContext.Json(new { value = new[] { new { StringId = canonicalContentTypeId, Fields = fields } } });
+                    }
+                    if (path.EndsWith("/fields", StringComparison.OrdinalIgnoreCase))
+                        return CoreTestContext.Json(new { value = fields });
+                    return CoreTestContext.Json(new { StringId = canonicalContentTypeId, Fields = fields });
+                }
+                throw new InvalidOperationException($"Unexpected layout fixture request: {request.Method} {request.RequestUri}");
+            });
+            var page = CoreTestContext.Item(context);
+            page[Constants.PublishingPageLayoutField] = Mock.Of<IFieldUrlValue>(
+                value => value.Url == siteUrl + "/_catalogs/masterpage/CustomLayout.aspx");
+            var analyser = new PageLayoutAnalyser(context, new[] { new UnitTestLogObserver(failOnNonCritical: true) });
+
+            var layout = analyser.AnalysePageLayoutFromPublishingPage(page);
+
+            Assert.IsNotNull(layout);
+            Assert.AreEqual("CustomLayout", layout.Name);
+            Assert.AreEqual("PublishingPageContent", layout.WebParts.Single().Name);
+            Assert.AreEqual("SharePointPnP.Modernization.WikiTextPart", layout.WebParts.Single().TargetWebPart);
+            Assert.AreEqual("CustomMetadata", layout.MetaData.Field.Single().Name);
+            Assert.AreEqual(1, contentReads);
+            Assert.AreEqual(hasAssociatedContentType && hasFileName ? 0 : 1, camlReads);
+
+            var mappingPath = Path.Combine(Path.GetTempPath(), $"PageLayoutMapping-{Guid.NewGuid():N}.xml");
+            try
+            {
+                Assert.AreEqual(mappingPath, analyser.GenerateMappingFile(Path.GetDirectoryName(mappingPath), Path.GetFileName(mappingPath)));
+                var document = XDocument.Load(mappingPath);
+                var ns = document.Root.Name.Namespace;
+                Assert.AreEqual("CustomLayout", (string)document.Descendants(ns + "PageLayout").Single().Attribute("Name"));
+                Assert.AreEqual("PublishingPageContent", (string)document.Descendants(ns + "WebParts").Elements(ns + "Field").Single().Attribute("Name"));
+            }
+            finally
+            {
+                File.Delete(mappingPath);
+            }
+        }
+    }
+}
