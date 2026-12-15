@@ -80987,6 +80987,12 @@ references:
   commentId: F:PnP.Core.Modernization.Telemetry.LogStrings.Warning_NonCriticalErrorDuringPublish
   fullName: PnP.Core.Modernization.Telemetry.LogStrings.Warning_NonCriticalErrorDuringPublish
   nameWithType: LogStrings.Warning_NonCriticalErrorDuringPublish
+- uid: PnP.Core.Modernization.Telemetry.LogStrings.Warning_NonCriticalErrorDuringPublishingPageVersionStampAndPublish
+  name: Warning_NonCriticalErrorDuringPublishingPageVersionStampAndPublish
+  href: api/PnP.Core.Modernization.Telemetry.LogStrings.html#PnP_Core_Modernization_Telemetry_LogStrings_Warning_NonCriticalErrorDuringPublishingPageVersionStampAndPublish
+  commentId: F:PnP.Core.Modernization.Telemetry.LogStrings.Warning_NonCriticalErrorDuringPublishingPageVersionStampAndPublish
+  fullName: PnP.Core.Modernization.Telemetry.LogStrings.Warning_NonCriticalErrorDuringPublishingPageVersionStampAndPublish
+  nameWithType: LogStrings.Warning_NonCriticalErrorDuringPublishingPageVersionStampAndPublish
 - uid: PnP.Core.Modernization.Telemetry.LogStrings.Warning_NonCriticalErrorDuringVersionStampAndPublish
   name: Warning_NonCriticalErrorDuringVersionStampAndPublish
   href: api/PnP.Core.Modernization.Telemetry.LogStrings.html#PnP_Core_Modernization_Telemetry_LogStrings_Warning_NonCriticalErrorDuringVersionStampAndPublish
