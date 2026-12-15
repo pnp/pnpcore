@@ -278,7 +278,7 @@ namespace PnP.Core.Modernization.Publishing
             {
                 XmlSerializer xmlMapping = new XmlSerializer(typeof(PublishingPageTransformation));
 
-                var mappingFileName = $"{folder}\\{fileName}";
+                var mappingFileName = Path.Combine(folder, fileName);
                 using (StreamWriter sw = new StreamWriter(mappingFileName, false))
                 {
                     xmlMapping.Serialize(sw, _mapping);
