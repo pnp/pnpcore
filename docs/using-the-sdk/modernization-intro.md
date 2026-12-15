@@ -169,7 +169,3 @@ string reportPage = await observer.FlushAsync();
 ```
 
 `FlushAsync` saves the accumulated report and returns its name relative to Site Pages. Keep the report context alive until the report has been saved. Review warnings and errors as well as the generated pages: an individual component or metadata field can fail without stopping the whole transformation.
-
-When a list web part has no matching visible view, modernization uses the list's default view. If its query, fields, or row limit differ from the source (or cannot be compared), a warning identifies the list and fallback view. Review the destination web part's filters, sorting, columns, and row limit. Equivalent default views do not produce this warning, including when both views omit optional elements.
-
-For publishing pages, non-critical version-stamp, publication, or page-item reload failures include the returned error in the warning. This warning does not establish whether the page is published; check the destination page's publication status before retrying. Enable minor versioning only if the returned error says the target library requires it.

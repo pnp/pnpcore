@@ -72,20 +72,10 @@ commits.
 ### Live warning regressions
 
 `WarningLiveTests` additionally requires `PNP_MODERNIZATION_LIVE_WARNINGS=1`.
-It creates GUID-named lists in `PNP_MODERNIZATION_WIKI_SOURCE` to check matching,
-hidden, and nonmatching list views, and GUID-named document libraries in
-`PNP_MODERNIZATION_PUBLISHING_SOURCE` to check publication warnings against real
-server errors. Only those owned libraries have their versioning settings changed.
-Each scenario deletes its owned list/library and verifies its absence in `finally`.
-Existing libraries, pages, and versioning settings are not changed.
+It creates GUID-named lists/libraries in `PNP_MODERNIZATION_WIKI_SOURCE` and
+`PNP_MODERNIZATION_PUBLISHING_SOURCE`, then deletes them and verifies cleanup
+in `finally`. Existing libraries, pages, and versioning settings are unchanged.
 
 ```powershell
 dotnet test src\sdk\PnP.Core.Modernization.Test\PnP.Core.Modernization.Test.csproj --filter FullyQualifiedName~WarningLiveTests
 ```
-
-These are direct local-library checks, not PnP.PowerShell command end-to-end
-tests. They use `BuiltIn.ListDetectUsedView` and the publishing transformator's
-internal stamp/publish path on isolated ASPX fixtures. They check persisted
-publication status and warning text, not page rendering or full-page conversion.
-The both-absent optional XML elements and synthetic transport/reload failures
-remain covered by the offline regressions.
