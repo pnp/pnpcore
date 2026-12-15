@@ -130,7 +130,7 @@ namespace PnP.Core.Modernization.Transform
                 // Return the transformed html
                 if (document.DocumentElement.Children.Length > 1)
                 {
-                    string updatedText = document.DocumentElement.Children[1].InnerHtml;
+                    string updatedText = document.DocumentElement.Children.ElementAt(1).InnerHtml;
                     return updatedText;
                 }
                 else
@@ -503,7 +503,7 @@ namespace PnP.Core.Modernization.Transform
                     new[] { style.GetMarginTop(), style.GetMarginRight(), style.GetMarginBottom() }
                         .All(margin => margin == "0px" || margin == "0"))
                 {
-                    if ((blockQuote.ChildElementCount > 0 && blockQuote.Children[0].TagName.ToLower() == "blockquote"))
+                    if ((blockQuote.ChildElementCount > 0 && blockQuote.Children.First().TagName.ToLower() == "blockquote"))
                     {
                         // do nothing if we still see a blockquote as child element
                     }
@@ -1651,7 +1651,7 @@ namespace PnP.Core.Modernization.Transform
 
                 if (documentTemp.DocumentElement.Children.Length > 1)
                 {
-                    innerHtml = documentTemp.DocumentElement.Children[1].InnerHtml;
+                    innerHtml = documentTemp.DocumentElement.Children.ElementAt(1).InnerHtml;
                 }
             }
 
