@@ -68,3 +68,14 @@ dotnet test src\sdk\PnP.Core.Modernization.Test\PnP.Core.Modernization.Test.cspr
 Missing configuration is reported as inconclusive. Use a test-name filter when
 configuring only one scenario. Keep tenant configuration and credentials out of
 commits.
+
+### Live warning regressions
+
+`WarningLiveTests` additionally requires `PNP_MODERNIZATION_LIVE_WARNINGS=1`.
+It creates GUID-named lists/libraries in `PNP_MODERNIZATION_WIKI_SOURCE` and
+`PNP_MODERNIZATION_PUBLISHING_SOURCE`, then deletes them and verifies cleanup
+in `finally`. Existing libraries, pages, and versioning settings are unchanged.
+
+```powershell
+dotnet test src\sdk\PnP.Core.Modernization.Test\PnP.Core.Modernization.Test.csproj --filter FullyQualifiedName~WarningLiveTests
+```

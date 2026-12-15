@@ -28,6 +28,73 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
         private const string Slideshow = "Microsoft.SharePoint.WebPartPages.PictureLibrarySlideshowWebPart";
         private static readonly Guid SourceLibraryId = Guid.Parse("8f0bd5a1-7466-49b1-b210-07d49cbdd91a");
         private static readonly Guid TargetLibraryId = Guid.Parse("00b93254-042b-4815-8c62-2b16c7269c51");
+        private static readonly Guid DefaultViewId = Guid.Parse("bc90930e-ddb8-4535-a272-a7340fbe176a");
+        private const string SourceViewXml = "<View><Query><OrderBy><FieldRef Name='Title'/></OrderBy></Query><ViewFields><FieldRef Name='Title'/></ViewFields><RowLimit>30</RowLimit></View>";
+
+        [DataTestMethod]
+        [DataRow("<View><Query/><ViewFields><FieldRef Name='Title'/></ViewFields><RowLimit>30</RowLimit></View>")]
+        [DataRow("<View><Query><OrderBy><FieldRef Name='Title'/></OrderBy></Query><ViewFields><FieldRef Name='ID'/></ViewFields><RowLimit>30</RowLimit></View>")]
+        [DataRow("<View><Query><OrderBy><FieldRef Name='Title'/></OrderBy></Query><ViewFields><FieldRef Name='Title'/></ViewFields><RowLimit>10</RowLimit></View>")]
+        [DataRow("<View><Query><OrderBy><FieldRef Name='Title'/></OrderBy></Query><ViewFields><FieldRef Name='Title'/></ViewFields></View>")]
+        [DataRow(null)]
+        public void ListDetectUsedView_WarnsWhenDefaultViewDoesNotMatch(string defaultViewXml)
+        {
+            using (var context = CreateListViewContext(
+                new { Id = DefaultViewId, DefaultView = true, Hidden = false, ListViewXml = defaultViewXml }))
+            {
+                var observer = new Mock<ILogObserver>();
+                var functions = new BuiltIn(new PageTransformationInformation(null), context,
+                    logObservers: new[] { observer.Object });
+
+                Assert.AreEqual(DefaultViewId.ToString(), functions.ListDetectUsedView(SourceLibraryId, SourceViewXml));
+                observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                    entry.Heading == LogStrings.Heading_BuiltInFunctions &&
+                    entry.Message.Contains(SourceLibraryId.ToString()) &&
+                    entry.Message.Contains(DefaultViewId.ToString()) &&
+                    entry.Message.Contains("filters, sorting, columns and row limit") &&
+                    entry.Message.Contains("Review the destination web part"))), Times.Once);
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("<View/>")]
+        [DataRow("<View><Query/></View>")]
+        [DataRow("<View><ViewFields><FieldRef Name='Title'/></ViewFields></View>")]
+        [DataRow("<View><RowLimit>30</RowLimit></View>")]
+        [DataRow(SourceViewXml)]
+        public void ListDetectUsedView_EquivalentDefaultViewDoesNotWarn(string viewXml)
+        {
+            using (var context = CreateListViewContext(
+                new { Id = DefaultViewId, DefaultView = true, Hidden = true, ListViewXml = viewXml }))
+            {
+                var observer = new Mock<ILogObserver>();
+                var functions = new BuiltIn(new PageTransformationInformation(null), context,
+                    logObservers: new[] { observer.Object });
+
+                Assert.AreEqual(DefaultViewId.ToString(), functions.ListDetectUsedView(SourceLibraryId, viewXml));
+                observer.Verify(log => log.Warning(It.IsAny<LogEntry>()), Times.Never);
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void ListDetectUsedView_OnlyMatchesVisibleViews(bool hidden)
+        {
+            var matchingViewId = Guid.Parse("70b1fec5-9521-4fe9-9e45-e95e620178a7");
+            using (var context = CreateListViewContext(
+                new { Id = DefaultViewId, DefaultView = true, Hidden = false, ListViewXml = "<View/>" },
+                new { Id = matchingViewId, DefaultView = false, Hidden = hidden, ListViewXml = SourceViewXml }))
+            {
+                var observer = new Mock<ILogObserver>();
+                var functions = new BuiltIn(new PageTransformationInformation(null), context,
+                    logObservers: new[] { observer.Object });
+
+                Assert.AreEqual((hidden ? DefaultViewId : matchingViewId).ToString(),
+                    functions.ListDetectUsedView(SourceLibraryId, SourceViewXml));
+                observer.Verify(log => log.Warning(It.IsAny<LogEntry>()), hidden ? Times.Once() : Times.Never());
+            }
+        }
 
         [DataTestMethod]
         [DataRow("contact")]
@@ -304,6 +371,22 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
                 result.ClientSideWebPart.Single().Type);
             return JObject.Parse(WebUtility.HtmlDecode(TokenParser.ReplaceTokens(
                 result.ClientSideWebPart.Single().JsonControlData, webPart)));
+        }
+
+        private static PnPContext CreateListViewContext(params object[] views)
+        {
+            return CoreTestContext.Create(SourceUrl, (request, _) =>
+            {
+                Assert.AreEqual("GET", request.Method.Method, "View detection must not modify the source list.");
+                var path = request.RequestUri.AbsolutePath;
+                if (path.EndsWith("/views", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new { value = views });
+                if (path.EndsWith("/lists", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new { value = new[] { new { Id = SourceLibraryId, Views = views } } });
+                if (path.Contains("/lists", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new { Id = SourceLibraryId, Views = views });
+                throw new InvalidOperationException($"Unexpected list view request: {request.RequestUri}");
+            });
         }
 
         private static PnPContext CreateContext(string url)
