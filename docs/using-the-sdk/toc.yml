@@ -46,6 +46,8 @@
   items:
   - name: Migration-first port
     href: modernization-intro.md
+  - name: Data flow and security notes
+    href: modernization-security.md
 - name: "Admin: Microsoft 365"
   items:
   - name: Information Protection
