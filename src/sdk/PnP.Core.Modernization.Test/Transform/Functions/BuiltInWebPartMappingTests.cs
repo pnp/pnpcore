@@ -26,6 +26,8 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
         private const string LibraryUrl = "/sites/target/Pictures";
         private const string PageViewer = "Microsoft.SharePoint.WebPartPages.PageViewerWebPart";
         private const string Slideshow = "Microsoft.SharePoint.WebPartPages.PictureLibrarySlideshowWebPart";
+        private const string ClientSideWebPart = "Microsoft.SharePoint.WebPartPages.ClientSideWebPart";
+        private const string MarkdownId = "1ef5ed11-ce7b-44be-bc5e-4abd55101d16";
         private static readonly Guid SourceLibraryId = Guid.Parse("8f0bd5a1-7466-49b1-b210-07d49cbdd91a");
         private static readonly Guid TargetLibraryId = Guid.Parse("00b93254-042b-4815-8c62-2b16c7269c51");
         private static readonly Guid DefaultViewId = Guid.Parse("bc90930e-ddb8-4535-a272-a7340fbe176a");
@@ -313,6 +315,58 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
             }
         }
 
+        [TestMethod]
+        public void ClientSideWebPart_PreservesMarkdownSourceAndPreviewThroughMapping()
+        {
+            using var context = CreateContext(SourceUrl);
+            const string code = "## {Title}\n- `List<T>` & \"quotes\"\n- &amp;";
+            const string preview = "<h2>{Title}</h2><ul><li><code>List&lt;T&gt;</code> &amp; \"quotes\"</li><li>&amp;amp;</li></ul>";
+            var data = Transform(context, context, ClientSideWebPart, new Dictionary<string, string>
+            {
+                ["ClientSideWebPartId"] = MarkdownId,
+                ["ClientSideWebPartData"] =
+                    $"<div data-sp-webpartdata='{{\"id\":\"{MarkdownId}\",\"properties\":{{\"displayPreview\":true}}}}'>" +
+                    $"<div data-sp-componentid=''>{MarkdownId}</div><div data-sp-htmlproperties=''>" +
+                    $"<div data-sp-prop-name='html'>{preview}</div>" +
+                    $"<div data-sp-prop-name='code' data-sp-searchableplaintext='true'>{WebUtility.HtmlEncode(code)}</div></div></div>"
+            });
+
+            Assert.IsTrue((bool)data["properties"]["displayPreview"]);
+            var content = (JObject)data["serverProcessedContent"];
+            Assert.IsNotNull(content);
+            Assert.AreEqual(preview, (string)content["htmlStrings"]["html"]);
+            using var document = new HtmlParser().ParseDocument((string)content["searchablePlainTexts"]["code"]);
+            Assert.AreEqual(code, document.Body.TextContent);
+            Assert.AreEqual(0, document.Body.ChildElementCount);
+        }
+
+        [TestMethod]
+        public void ClientSideWebPart_OnlyFillsMissingMarkdownProperties()
+        {
+            using var context = CreateContext(SourceUrl);
+            var functions = new BuiltIn(new PageTransformationInformation(null), context);
+            var json = new JObject
+            {
+                ["id"] = MarkdownId,
+                ["serverProcessedContent"] = new JObject
+                {
+                    ["searchablePlainTexts"] = new JObject { ["code"] = "existing", ["title"] = "title" }
+                }
+            };
+            string Markup() => $"<div data-sp-webpartdata='{json}'><div data-sp-htmlproperties=''>" +
+                "<div data-sp-prop-name='html'><p>Preview</p></div>" +
+                "<div data-sp-prop-name='code' data-sp-searchableplaintext='true'>other</div></div></div>";
+
+            var data = JObject.Parse(WebUtility.HtmlDecode(functions.ExtractWebpartProperties(Markup())));
+            var content = data["serverProcessedContent"];
+            Assert.AreEqual("existing", (string)content["searchablePlainTexts"]["code"]);
+            Assert.AreEqual("title", (string)content["searchablePlainTexts"]["title"]);
+            Assert.AreEqual("<p>Preview</p>", (string)content["htmlStrings"]["html"]);
+
+            json["id"] = Guid.NewGuid().ToString();
+            Assert.IsTrue(JToken.DeepEquals(json, JObject.Parse(functions.ExtractWebpartProperties(Markup()))));
+        }
+
         private static void AssertEmbed(JObject data, string expected)
         {
             var properties = data["properties"];
@@ -367,8 +421,13 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
                 Assert.IsNull(result.ClientSideText);
                 return null;
             }
-            Assert.AreEqual(type == Slideshow ? ClientSideWebPartType.ImageGallery : ClientSideWebPartType.ContentEmbed,
-                result.ClientSideWebPart.Single().Type);
+            var expectedType = type switch
+            {
+                Slideshow => ClientSideWebPartType.ImageGallery,
+                ClientSideWebPart => ClientSideWebPartType.Custom,
+                _ => ClientSideWebPartType.ContentEmbed
+            };
+            Assert.AreEqual(expectedType, result.ClientSideWebPart.Single().Type);
             return JObject.Parse(WebUtility.HtmlDecode(TokenParser.ReplaceTokens(
                 result.ClientSideWebPart.Single().JsonControlData, webPart)));
         }

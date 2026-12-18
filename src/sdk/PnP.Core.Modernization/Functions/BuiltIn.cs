@@ -321,8 +321,8 @@ namespace PnP.Core.Modernization.Functions
             if (!sourceThemeColors.TryGetValue(shadeName, out var color))
             {
                 PnPContext context = sourceClientContext ?? targetClientContext;
-                var value = SharePointRest.Request(context,
-                    "_api/web/ThemeInfo/GetThemeShadeByName(shadeName='" + SharePointRest.Escape(shadeName) + "')").GetProperty("value").GetString();
+                var value = SharePointRest.Request(context, "_api/web/ThemeInfo/GetThemeShadeByName",
+                    System.Net.Http.HttpMethod.Post, new { name = shadeName }).GetProperty("value").GetString();
                 if (string.IsNullOrEmpty(value) || (value.Length != 6 && value.Length != 8) ||
                     !value.All(Uri.IsHexDigit))
                 {
@@ -900,6 +900,8 @@ namespace PnP.Core.Modernization.Functions
         #endregion
 
         #region First party web parts hosted on classic pages
+        private static readonly Guid MarkdownWebPartId = new Guid("1ef5ed11-ce7b-44be-bc5e-4abd55101d16");
+
         /// <summary>
         /// Extracts the client side web part properties so they can be reused
         /// </summary>
@@ -919,7 +921,41 @@ namespace PnP.Core.Modernization.Functions
             HtmlParser parser = new HtmlParser(new HtmlParserOptions() { IsEmbedded = true });
             using (var document = parser.ParseDocument(clientSideWebPartHtml))
             {
-                return document.Body.FirstElementChild.GetAttribute("data-sp-webpartdata");
+                var part = document.Body.FirstElementChild;
+                var json = part.GetAttribute("data-sp-webpartdata");
+                var properties = part.QuerySelector("[data-sp-htmlproperties]");
+                if (properties == null || string.IsNullOrEmpty(json))
+                {
+                    return json;
+                }
+
+                var data = JObject.Parse(json);
+                if (!Guid.TryParse((string)data["id"], out var id) || id != MarkdownWebPartId)
+                {
+                    return json;
+                }
+
+                // Classic Markdown stores its editable source and rendered preview outside the JSON.
+                var code = properties.QuerySelector("[data-sp-prop-name='code']");
+                var html = properties.QuerySelector("[data-sp-prop-name='html']");
+                if (code == null && html == null)
+                {
+                    return json;
+                }
+
+                var content = new JObject();
+                if (code != null)
+                {
+                    // PageWebPart writes searchable text directly into the HTML property element.
+                    content["searchablePlainTexts"] = new JObject { ["code"] = WebUtility.HtmlEncode(code.TextContent) };
+                }
+                if (html != null)
+                {
+                    content["htmlStrings"] = new JObject { ["html"] = html.InnerHtml };
+                }
+                content.Merge(data["serverProcessedContent"]);
+                data["serverProcessedContent"] = content;
+                return EncodeWebPartMappingJson(data);
             }
         }
         #endregion

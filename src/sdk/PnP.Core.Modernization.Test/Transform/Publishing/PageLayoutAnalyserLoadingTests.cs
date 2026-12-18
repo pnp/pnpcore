@@ -16,10 +16,10 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
     public class PageLayoutAnalyserLoadingTests
     {
         [DataTestMethod]
-        [DataRow(false, false)]
-        [DataRow(true, false)]
-        [DataRow(true, true)]
-        public void PublishingPageAnalysisLoadsGalleryFieldsAndProducesPopulatedMapping(bool hasAssociatedContentType, bool hasFileName)
+        [DataRow(false, false, "<%@ Register")]
+        [DataRow(true, false, "<%@Register")]
+        [DataRow(true, true, "<%@\tRegister\r\n")]
+        public void PublishingPageAnalysisLoadsGalleryFieldsAndProducesPopulatedMapping(bool hasAssociatedContentType, bool hasFileName, string registration)
         {
             const string siteUrl = "https://contoso.sharepoint.com/sites/test";
             const string layoutPath = "/sites/test/_catalogs/masterpage/CustomLayout.aspx";
@@ -85,7 +85,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                     return new HttpResponseMessage(HttpStatusCode.OK)
                     {
                         Content = new StringContent(
-                            "<%@ Register Tagprefix='PublishingWebControls' Namespace='Microsoft.SharePoint.Publishing.WebControls' %>" +
+                            $"{registration} Tagprefix='PublishingWebControls' Namespace='Microsoft.SharePoint.Publishing.WebControls' %>" +
                             "<PublishingWebControls:RichHtmlField FieldName='PublishingPageContent' runat='server' />")
                     };
                 }
