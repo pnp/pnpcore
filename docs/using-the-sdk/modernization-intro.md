@@ -6,7 +6,7 @@ Only SharePoint Online sources and destinations are supported. For on-premises S
 
 Use this package to transform existing classic content. To create or edit modern pages directly, use the [pages API](pages-intro.md).
 
-The [data flow and security notes](modernization-security.md) cover permissions, telemetry, external content and firewall requirements.
+The [data flow and security notes](modernization-security.md) cover permissions, data storage, telemetry and external content.
 
 Modernization works with authenticated `PnPContext` instances created through `PnPContextFactory`, as explained in the [overview article](readme.md). The examples below use these namespaces:
 

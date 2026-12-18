@@ -21,7 +21,7 @@ The solid arrows show authentication, API calls and page data. The dashed arrows
 
 ### External content during conversion
 
-The host can load linked resources, and SharePoint can import images using the full URL, including query parameters. Stock images, failed imports and unsupported image URLs can remain in the saved page. The host's firewall does not control requests made by SharePoint or by readers on other devices.
+The host can load linked resources, and SharePoint can import images using the full URL, including query parameters. Links to stock images or images that could not be imported can remain on the modern page. A reader's browser may request those images directly.
 
 ### Code execution on the host and in the browser
 
@@ -94,22 +94,6 @@ The completion event does not explicitly include any user data, including page b
 
 Set `SkipTelemetry = true` on **every** `PageTransformationInformation` and `PublishingPageTransformationInformation` before calling `Transform`.
 
-## Network and firewall requirements
-
-The conversion host initiates outbound HTTPS connections over TCP port 443. **PnP modernization does not require a public inbound connection.** Interactive sign-in may redirect the browser to a local address on the same computer.
-
-| Destination in the Microsoft 365 commercial cloud | Purpose and dependency |
-| --- | --- |
-| `login.microsoftonline.com` | Microsoft Entra sign-in and token requests. Federation and multifactor authentication can involve additional identity services. |
-| SharePoint hosts such as `contoso.sharepoint.com` | SharePoint REST (`/_api/`), site files and `/_layouts/` resources support page reads and writes. Multiple sites can share a host name, so a firewall rule for that host does not limit access to a particular site. |
-| `/_vti_bin/client.svc/ProcessQuery` on SharePoint hosts | The SharePoint Client-Side Object Model (CSOM) uses `POST` requests for operations such as reading Summary Links, Enterprise Wiki ratings, publishing layouts and category labels. Blocking the entire `/_vti_bin/client.svc` path can break conversion **even when telemetry is off**. |
-| `graph.microsoft.com` | Site and taxonomy lookups depend on the page and conversion options. The SDK prefers Graph by default (`GraphFirst = true`). Disabling that preference does not prevent all Graph requests. |
-| Azure Application Insights, for example `dc.services.visualstudio.com` or regional `*.in.applicationinsights.azure.com` addresses | The default telemetry destination receives completion events. Page conversion does not depend on delivery of these events. |
-
-**Proxy coverage.** Not all requests pass through the SharePoint SDK. The HTML reader (AngleSharp) can load linked resources. For a SharePoint system image with no specified width, a separate HTTP client can request part of the image from `/_layouts/.../images/` without credentials and follow redirects. Neither path uses the custom proxy or TLS handlers configured on `PnPContext`. Host and network policies still apply.
-
-**Cloud boundaries.** PnP modernization recognizes `.sharepoint.com`, `.sharepoint.us`, `.sharepoint-mil.us`, `.sharepoint.cn` and `.sharepoint.de` addresses. The SharePoint suffix alone does not determine where other services process data. In particular, the default commercial Application Insights destination is separate from the tenant's cloud. The [Microsoft 365 endpoint guidance](https://learn.microsoft.com/microsoft-365/enterprise/microsoft-365-endpoints) and [endpoint web service](https://learn.microsoft.com/microsoft-365/enterprise/microsoft-365-ip-web-service) describe current dependencies by cloud.
-
 ## Enterprise security FAQ
 
 ### Does a third party receive a copy of the page for conversion?
@@ -124,13 +108,11 @@ No. The opt-out applies to transformation telemetry. It does not disable Microso
 
 No. SharePoint's library settings and item permissions determine who can read drafts. Linked files can be accessible independently of the page. [Copying page permissions](#how-page-permissions-transfer) does not establish equivalent access to every file.
 
-### Can conversion change or overwrite existing content?
+### What happens to my original page and files?
 
-Yes. A separately named modern page normally leaves the original in place. An optional same-site name swap (`TargetPageTakesSourcePageName`) moves the original to a prefixed name and the modern page to the original name. Both moves can overwrite existing files. The page-level `Overwrite = false` default does not protect a file already using the prefixed name or prevent replacement of copied assets.
+By default, PnP modernization creates a separate modern page and leaves the classic page at its original address. If the modern page takes over that address on the same site, PnP modernization renames the classic page so existing links open the modern version.
 
-### Does a failed conversion roll back the changes?
-
-No. Page saves, asset copies, metadata updates, role assignments and publication are separate operations. A failure can leave earlier changes in SharePoint. With a logging component (`ILogObserver`) registered, both conversion paths can log a critical error and return an empty string instead of throwing an exception. A returned page URL does not establish that every file, field or permission transferred successfully.
+Renaming the classic page can replace a file that already has the new name. Copying images or documents can also replace files with the same name in the destination folder, even when page overwriting is turned off.
 
 ### What determines the security boundary for a specific deployment?
 
