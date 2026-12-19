@@ -13652,6 +13652,16 @@
     },
     {
       "type": "Resource",
+      "source_relative_path": "images/modernization-data-flow.svg",
+      "output": {
+        "resource": {
+          "relative_path": "images/modernization-data-flow.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
       "source_relative_path": "images/original-favicon.jpeg",
       "output": {
         "resource": {
@@ -14462,6 +14472,16 @@
       "output": {
         ".html": {
           "relative_path": "using-the-sdk/modernization-intro.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "using-the-sdk/modernization-security.md",
+      "output": {
+        ".html": {
+          "relative_path": "using-the-sdk/modernization-security.html"
         }
       },
       "version": ""

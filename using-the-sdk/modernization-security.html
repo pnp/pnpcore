@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>PnP Page Modernization: data flow and security notes | PnP Core SDK </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="PnP Page Modernization: data flow and security notes | PnP Core SDK ">
+      <meta name="description" content="The PnP Core SDK is a modern .NET SDK designed to work for Microsoft 365. It provides a unified object model for working with SharePoint Online and Teams which is agnostic to the underlying API&#39;s being called.">
+      
+      <link rel="icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/pnp/pnpcore/blob/dev/docs/using-the-sdk/modernization-security.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="pnp-page-modernization-data-flow-and-security-notes">PnP Page Modernization: data flow and security notes</h1>
+
+<p><strong>PnP Page Modernization runs on a computer or server controlled by the organization, not in a PnP-hosted service.</strong> The <code>PnP.Core.Modernization</code> .NET library reads classic pages from SharePoint Online (SPO), converts them in memory and writes modern pages back to SPO.</p>
+<p>The main security boundary is between <strong>SharePoint Online and the conversion host</strong>. Page content leaves SharePoint for processing on that host, even when the original and modern pages are in the same site. SharePoint controls access to the stored pages. The organization controls access to the host, its memory, local files and logs. <a href="#transformation-telemetry">Transformation telemetry</a> and requests for <a href="#external-content-during-conversion">external content</a> are separate from the transfer of page content.</p>
+<p>These notes cover the <a href="modernization-intro.html">page types supported by PnP modernization</a>: SharePoint Online wiki pages, web part pages, blog posts, publishing pages and Enterprise Wiki pages. They exclude on-premises SharePoint and the legacy PnP Framework conversion tool.</p>
+<h2 id="data-flow-and-trust-boundaries">Data flow and trust boundaries</h2>
+<p><img src="../images/modernization-data-flow.svg" alt="PnP modernization uses Microsoft Entra ID for sign-in, reads a classic SharePoint page, converts it in memory and saves a modern page. The completion event sends only system metadata, including the tenant ID, to Microsoft-owned Azure Application Insights. Other connections can include Microsoft Graph and external content providers."></p>
+<p>The solid arrows show authentication, API calls and page data. The dashed arrows show separate outbound requests. The source and destination can be the same SharePoint site.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Data exchanged</th>
+<th>Where access is controlled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Authentication</td>
+<td>Microsoft Entra ID issues access tokens for SharePoint and, when used, Microsoft Graph. Page content is not part of the sign-in request.</td>
+<td>The organization's Entra tenant controls application consent and sign-in policies. Each service enforces access to its resources.</td>
+</tr>
+<tr>
+<td>2. Source read</td>
+<td>The host receives HTML, page fields, web part settings and, as needed, files, layouts, names, group memberships, categories and page permissions.</td>
+<td>SharePoint checks the conversion identity's access to the source page and referenced resources, which may be on other sites.</td>
+</tr>
+<tr>
+<td>3. In-memory conversion</td>
+<td>PnP modernization builds the modern layout and maps links, web parts, users and categories. It can request additional site or taxonomy information from SharePoint or Microsoft Graph.</td>
+<td>The host process handles the content. Custom conversion code runs with the same privileges as that process.</td>
+</tr>
+<tr>
+<td>4. Destination write</td>
+<td>The host sends the new page to Site Pages and may copy files to Site Assets. Metadata, permissions and publication status can change in later requests.</td>
+<td>SharePoint enforces destination permissions and library policies. The original page's restrictions do not automatically follow the content.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="external-content-during-conversion">External content during conversion</h3>
+<p>The host can load linked resources, and SharePoint can import images using the full URL, including query parameters. Links to stock images or images that could not be imported can remain on the modern page. A reader's browser may request those images directly.</p>
+<h3 id="code-execution-on-the-host-and-in-the-browser">Code execution on the host and in the browser</h3>
+<p>Custom conversion code runs with the host process's permissions. Scripts that a web part runs when someone views the page execute in the reader's browser, not under the conversion identity.</p>
+<p>By default, the built-in mappings do not transfer classic Script Editor or Content Editor scripts into the community SharePoint Framework (SPFx) Script Editor web part. Enabling <code>UseCommunityScriptEditor</code> can allow that web part to run migrated JavaScript in a reader's browser. The default setting is not a general-purpose HTML security filter.</p>
+<h2 id="identity-and-least-privilege">Identity and least privilege</h2>
+<p>PnP modernization uses the identity provided by the organization through a Microsoft Entra application registration. It does not have its own standing access to the tenant. <strong>The list of pages selected for conversion limits what the job processes, not what the identity can access.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Access model</th>
+<th>Whose permissions apply?</th>
+<th>Scope of access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delegated</td>
+<td>A signed-in user acts through the registered application. Effective access is limited by both the user's rights and the application's consented permissions. Entra sign-in policies, including Conditional Access and multifactor authentication, apply as configured.</td>
+<td>SharePoint scopes such as <code>AllSites.Read</code> and <code>AllSites.Write</code> cover operations across sites the user can access. They do not restrict the application to the sites in a conversion job.</td>
+</tr>
+<tr>
+<td>App-only</td>
+<td>The application authenticates independently, for example with a certificate. No signed-in user's permissions limit its access.</td>
+<td>SharePoint <code>Sites.Selected</code> requires both admin consent and <a href="https://learn.microsoft.com/sharepoint/dev/sp-add-ins-modernize/understanding-rsc-for-msgraph-and-sharepoint-online">explicit grants to individual sites</a>. A site grant covers more than the pages selected for conversion.</td>
+</tr>
+</tbody>
+</table>
+<p>For basic content transfer, the identity needs to read source pages and linked files, and read, add and edit pages and files at the destination. With separate sites, a source <code>read</code> grant and a destination <code>write</code> grant illustrate this division of access. For same-site conversion, the write grant also applies to the site holding the originals. These grants do not cover every operation, particularly copying permissions or changing library structure.</p>
+<p><strong>SharePoint and Microsoft Graph authorize requests separately.</strong> A Graph permission does not grant access to SharePoint REST. Graph supports <code>Sites.Selected</code> for applicable site operations, but other calls have their own requirements. For example, the <a href="https://learn.microsoft.com/graph/api/termstore-store-get?view=graph-rest-1.0">Graph Get store API</a> used for some taxonomy mappings requires delegated <code>TermStore.Read.All</code> and does not support app-only access.</p>
+<h3 id="token-and-credential-handling">Token and credential handling</h3>
+<p>The interactive and certificate-based <a href="configuring%20authentication.html">authentication providers</a> use the Microsoft Authentication Library (MSAL) to obtain and reuse tokens. SharePoint and Microsoft Graph each receive a token intended for that service over HTTPS. With certificate authentication, the host proves its identity to Entra ID with a signed assertion. The private key is not transmitted. The organization's host and sign-in configuration determine who can use the key and whether a token cache persists between runs.</p>
+<h2 id="destination-access-and-changes-to-sharepoint">Destination access and changes to SharePoint</h2>
+<p><strong>SharePoint saves the new page before PnP modernization applies page-specific permissions.</strong> The destination library's permissions and draft visibility rules govern initial access. For example, a page restricted to HR at the source could be visible to a broader group at the destination, even if the conversion later copies its permissions successfully.</p>
+<h3 id="how-page-permissions-transfer">How page permissions transfer</h3>
+<p>By default, PnP modernization attempts to copy unique permissions (<code>KeepPageSpecificPermissions = true</code>). The outcome depends on two separate authorization decisions:</p>
+<ul>
+<li><strong>Source:</strong> PnP modernization checks <code>ManagePermissions</code> on both the source pages library and the individual page. A <code>Sites.Selected</code> grant of <code>read</code> is insufficient. A failed library check produces a warning. A failed item check can prevent copying without a warning.</li>
+<li><strong>Destination:</strong> After the page and metadata are saved, SharePoint checks whether the identity can stop inheriting library permissions and assign roles. A failure to break inheritance can stop conversion. A role assignment error can be logged without stopping it. Cross-site copies can omit guests absent from the destination user list or custom roles with no matching name.</li>
+</ul>
+<p>The new page, its images and documents, and any conversion report can each have a different audience. A successful conversion does not establish that access matches the source.</p>
+<h3 id="other-changes-the-conversion-can-make">Other changes the conversion can make</h3>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Possible change and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pages and navigation</td>
+<td>Publication is on by default. Posting as news also enables publication. Library versioning, approval policies and the identity's rights affect the final state. An optional same-site name swap renames the original page and can update navigation.</td>
+</tr>
+<tr>
+<td>Files and libraries</td>
+<td>Copying files can create Site Assets. Saving a SharePoint report can create Site Pages and a report folder. These operations require creation rights when the locations do not already exist.</td>
+</tr>
+<tr>
+<td>Enterprise Wiki</td>
+<td>With <code>EnableEnterpriseWikiCapabilities</code> enabled, PnP modernization can add category and rating columns and update the <code>Site Page</code> content type. These changes affect the library, not just the converted page, and can require library management rights.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-residency-personal-information-and-retention">Data residency, personal information and retention</h2>
+<p>SharePoint stores the original and modern pages under their respective sites' Microsoft 365 residency and retention policies. The conversion host is an additional processing location. Even within one tenant, the two sites, the host and any log or backup services can be in different regions.</p>
+<p>PnP modernization does not anonymize content. Page text, file names, URLs, authors, email addresses, ratings, user mappings and access lists can contain personally identifiable information (PII).</p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Data handled</th>
+<th>Persistence and access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host memory and storage</td>
+<td>Page content, file streams and cached user and mapping information</td>
+<td>Conversion does not require a local page export. The default cache is in memory and can span pages. Mapping files, exported layouts, operating system paging files, crash dumps and backups can persist. A configured remote cache adds another storage location.</td>
+</tr>
+<tr>
+<td>Console and local reports</td>
+<td>Progress, page URLs, names, settings and errors. SDK debug logs can include request bodies.</td>
+<td>Optional console logging writes to the host's output. Local Markdown reports default to the working folder. A scheduler or monitoring agent may forward this information elsewhere.</td>
+</tr>
+<tr>
+<td>SharePoint reports</td>
+<td>Optional summaries and details of converted pages</td>
+<td>Reports default to <code>Site Pages/Transformation-Reports</code>. Access follows the report's permissions, not those of the pages it describes. Version history, retention policies and holds can preserve previous copies.</td>
+</tr>
+<tr>
+<td>Audit and monitoring services</td>
+<td>Entra sign-ins, Microsoft 365 audit records and network activity</td>
+<td>These records are separate from PnP reports and telemetry. Each service has its own access and retention policies.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-can-appear-in-logs">What can appear in logs</h3>
+<p>PnP modernization can log text and yes/no settings at information level before validating them. Mapping file paths and a supplied <code>LDAPConnectionString</code> can therefore appear in logs even though LDAP lookups are unsupported. This behavior does not require debug logging.</p>
+<p><strong>Log entries are shared within a process, not isolated by site.</strong> Local Markdown and SharePoint reports use the same in-memory log. Console summaries use a separate shared log. A new SharePoint connection does not clear either one. If a report fails to save or its entries are not cleared, a later report for another site can include the earlier site's activity.</p>
+<h3 id="transformation-telemetry">Transformation telemetry</h3>
+<p>Both transformation types default to <code>SkipTelemetry = false</code>. On completion the library attempts to send a <code>PageTransformed</code> event to a package-configured Azure Application Insights resource, separate from the customer's SPO site. The event includes a tenant GUID, a fixed product identifier (<code>Product = &quot;PnP.Core.Modernization&quot;</code>), the engine version (<code>Version</code>), source and target SharePoint versions, page type, cross-site and cross-farm flags, and duration when nonzero. Client context includes a session ID, role and operating system. <strong>The tenant identifier makes this data linkable to an organization.</strong></p>
+<p>The completion event does not explicitly include any user data, including page bodies, titles, URLs, user names, site settings or access tokens. Microsoft owns the data.</p>
+<p>Set <code>SkipTelemetry = true</code> on <strong>every</strong> <code>PageTransformationInformation</code> and <code>PublishingPageTransformationInformation</code> before calling <code>Transform</code>.</p>
+<h2 id="enterprise-security-faq">Enterprise security FAQ</h2>
+<h3 id="does-a-third-party-receive-a-copy-of-the-page-for-conversion">Does a third party receive a copy of the page for conversion?</h3>
+<p>No third-party page processor is involved in the standard conversion. The organization runs the conversion on its own host. A provider of <a href="#external-content-during-conversion">external content</a> may receive a request for a resource, not the SharePoint page. Custom code and log forwarding can introduce additional recipients.</p>
+<h3 id="does-disabling-telemetry-restrict-all-outbound-traffic">Does disabling telemetry restrict all outbound traffic?</h3>
+<p>No. The opt-out applies to transformation telemetry. It does not disable Microsoft 365 API calls, external resource requests, service auditing or the organization's own monitoring.</p>
+<h3 id="is-a-draft-visible-only-to-the-conversion-identity">Is a draft visible only to the conversion identity?</h3>
+<p>No. SharePoint's library settings and item permissions determine who can read drafts. Linked files can be accessible independently of the page. <a href="#how-page-permissions-transfer">Copying page permissions</a> does not establish equivalent access to every file.</p>
+<h3 id="what-happens-to-my-original-page-and-files">What happens to my original page and files?</h3>
+<p>By default, PnP modernization creates a separate modern page and leaves the classic page at its original address. If the modern page takes over that address on the same site, PnP modernization renames the classic page so existing links open the modern version.</p>
+<p>Renaming the classic page can replace a file that already has the new name. Copying images or documents can also replace files with the same name in the destination folder, even when page overwriting is turned off.</p>
+<h3 id="what-determines-the-security-boundary-for-a-specific-deployment">What determines the security boundary for a specific deployment?</h3>
+<p>The application registration and site grants determine the identity's reach. The host location, custom code, caches and logging destinations determine where data can be processed or retained. SharePoint's effective permissions determine who can read the result. These deployment details cannot be inferred from the PnP package alone.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/pnp/pnpcore/blob/dev/docs/using-the-sdk/modernization-security.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>PnP Core SDK - Generated by <strong><a href='https://dotnet.github.io/docfx' alt='Doc FX Website'>DocFX</a></strong> with <strong><a href='https://ovasquez.github.io/docfx-material' alt='DocFx Material Theme'>Material Modern UI</a></strong></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
