@@ -33,6 +33,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - Fixed publishing image handling and page layout analysis in modernization #1951 [YifengMao - YifengMao]
 - Ported missing Framework modernization warnings and fixed publishing version stamp #1953 [YifengMao - YifengMao]
 - Fixed modernization AngleSharp compatibility for PowerShell 3.x and future 4.x #1954 [YifengMao - YifengMao]
+- Fixes field XML cache not being thread safe. #1949 [jeppesc11 - Jeppe Mastrup Spanggaard]
 
 ## [1.19]
 
