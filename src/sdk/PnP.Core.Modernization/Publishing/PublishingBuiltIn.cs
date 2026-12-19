@@ -236,39 +236,22 @@ namespace PnP.Core.Modernization.Publishing
         #region Image functions
         private bool IsPublishingImageMarkup(string value)
         {
-            if (string.IsNullOrEmpty(value))
-            {
-                return false;
-            }
-            var trimmed = value.Trim();
-            if (trimmed.StartsWith("<img", StringComparison.OrdinalIgnoreCase) ||
-                trimmed.StartsWith("<a", StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
-            if (!trimmed.StartsWith("<div", StringComparison.OrdinalIgnoreCase))
-            {
-                return false;
-            }
-            using (var document = parser.ParseDocument(value))
-            {
-                var wrapper = document.Body?.FirstElementChild;
-                return wrapper?.ClassList.Contains("ms-rtestate-field") == true && wrapper.QuerySelector("img") != null;
-            }
+            // REST can wrap empty publishing image fields in HTML without an img element.
+            return !string.IsNullOrEmpty(value) && value.TrimStart().StartsWith("<", StringComparison.Ordinal);
         }
 
         /// <summary>
         /// Returns the server relative image url of a Publishing Image field value
         /// </summary>
         /// <param name="htmlImage">Publishing Image field value</param>
-        /// <returns>Server relative image url</returns>
+        /// <returns>Server relative image url, or an empty string for markup without an image source</returns>
         [FunctionDocumentation(Description = "Returns the server relative image url of a Publishing Image field value.",
                        Example = "ToImageUrl({PublishingPageImage})")]
         [InputDocumentation(Name = "{PublishingPageImage}", Description = "Publishing Image field value")]
         [OutputDocumentation(Name = "return value", Description = "Server relative image url")]
         public string ToImageUrl(string htmlImage)
         {
-            // If the image string is not a html image representation then simply return the trimmed value. If an image has a link it's wrapped in an anchor tag
+            // Preserve plain URLs; markup must be parsed even when it contains no image.
             if (!IsPublishingImageMarkup(htmlImage))
             {
                 return htmlImage;
@@ -298,14 +281,13 @@ namespace PnP.Core.Modernization.Publishing
         /// Returns the image alternate text of a Publishing Image field value.
         /// </summary>
         /// <param name="htmlImage">PublishingPageImage</param>
-        /// <returns>Image alternate text</returns>
+        /// <returns>Image alternate text, or an empty string for markup without image alternate text</returns>
         [FunctionDocumentation(Description = "Returns the image alternate text of a Publishing Image field value.",
                        Example = "ToImageAltText({PublishingPageImage})")]
         [InputDocumentation(Name = "{PublishingPageImage}", Description = "Publishing Image field value")]
         [OutputDocumentation(Name = "return value", Description = "Image alternate text")]
         public string ToImageAltText(string htmlImage)
         {
-            // If the image string is not a html image representation then simply return the trimmed value. If an image has a link it's wrapped in an anchor tag
             if (!IsPublishingImageMarkup(htmlImage))
             {
                 return htmlImage;
@@ -329,14 +311,13 @@ namespace PnP.Core.Modernization.Publishing
         /// Returns the image anchor url of a Publishing Image field value
         /// </summary>
         /// <param name="htmlImage">Publishing Image field value</param>
-        /// <returns>Image anchor url</returns>
+        /// <returns>Image anchor url, or an empty string for markup without a linked image</returns>
         [FunctionDocumentation(Description = "Returns the image anchor url of a Publishing Image field value.",
                        Example = "ToImageAnchor({PublishingPageImage})")]
         [InputDocumentation(Name = "{PublishingPageImage}", Description = "Publishing Image field value")]
         [OutputDocumentation(Name = "return value", Description = "Image anchor url")]
         public string ToImageAnchor(string htmlImage)
         {
-            // If the image string is not a html image representation then simply return the trimmed value. If an image has a link it's wrapped in an anchor tag
             if (!IsPublishingImageMarkup(htmlImage))
             {
                 return htmlImage;
@@ -344,7 +325,7 @@ namespace PnP.Core.Modernization.Publishing
 
             // Sample input: <img alt="" src="/sites/devportal/PublishingImages/page-travel-instructions.jpg?RenditionID=2" style="BORDER: 0px solid; ">
             var htmlDoc = parser.ParseDocument(htmlImage);
-            var anchorElement = htmlDoc.QuerySelectorAll("a").FirstOrDefault();
+            var anchorElement = htmlDoc.QuerySelectorAll("a").FirstOrDefault(anchor => anchor.QuerySelector("img") != null);
 
             string imageAnchor = "";
 
@@ -408,7 +389,7 @@ namespace PnP.Core.Modernization.Publishing
         /// Returns a page preview image url
         /// </summary>
         /// <param name="image">A publishing image field value or a string containing a server relative image path</param>
-        /// <returns>A formatted preview image url</returns>
+        /// <returns>A formatted preview image url, or an empty string when no image URL is available</returns>
         [FunctionDocumentation(Description = "Returns a page preview image url.",
                                    Example = "ToPreviewImageUrl({PreviewImage})")]
         [InputDocumentation(Name = "{PreviewImage}", Description = "A publishing image field value or a string containing a server relative image path")]
@@ -424,6 +405,11 @@ namespace PnP.Core.Modernization.Publishing
             if (IsPublishingImageMarkup(image))
             {
                 image = ToImageUrl(image);
+            }
+
+            if (string.IsNullOrEmpty(image))
+            {
+                return "";
             }
 
             // The image string should now be a server relative path...trigger asset transfer if needed by calling the builtin function ReturnCrossSiteRelativePath
