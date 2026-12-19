@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
+using System.Text.Json;
 using AngleSharp;
 using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
@@ -176,9 +178,12 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
         {
             const string sourceUrl = "https://contoso.sharepoint.com/sites/source";
             const string targetUrl = "https://contoso.sharepoint.com/sites/target";
-            using (var source = CoreTestContext.Create(sourceUrl, (request, _) =>
+            using (var source = CoreTestContext.Create(sourceUrl, (request, body) =>
             {
-                StringAssert.Contains(request.RequestUri.AbsoluteUri.ToLowerInvariant(), "getthemeshadebyname");
+                Assert.AreEqual(HttpMethod.Post, request.Method);
+                StringAssert.EndsWith(request.RequestUri.AbsolutePath, "/_api/web/ThemeInfo/GetThemeShadeByName");
+                using var payload = JsonDocument.Parse(body);
+                Assert.AreEqual("ContentAccent2", payload.RootElement.GetProperty("name").GetString());
                 return CoreTestContext.Json(new { value = "FF00485B" });
             }))
             using (var target = CoreTestContext.Create(targetUrl))
