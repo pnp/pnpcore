@@ -57,7 +57,7 @@ namespace PnP.Core.Provisioning.Providers.Xml.Serializers.V201909
                     new FromArrayToDictionaryValueResolver<String, String>(
                         fieldDefaultType, fieldDefaultKeySelector, fieldDefaultValueSelector));
 
-                expressions.Add(l => l.Security, new SecurityFromSchemaToModelTypeResolver());
+                expressions.Add(l => l.Security, new SecurityFromSchemaToModelTypeResolver(nullWhenMissing: true));
 
                 expressions.Add(l => l.UserCustomActions[0].CommandUIExtension, new XmlAnyFromSchemaToModelValueResolver("CommandUIExtension"));
                 expressions.Add(l => l.UserCustomActions[0].RegistrationType, new FromStringToEnumValueResolver(typeof(UserCustomActionRegistrationType)));
