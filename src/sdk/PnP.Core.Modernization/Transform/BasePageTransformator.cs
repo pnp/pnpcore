@@ -592,7 +592,7 @@ namespace PnP.Core.Modernization.Transform
                 bool isSourceInitialized = false;
                 IList sourceSitesPagesLibrary = default;
 
-                var sitePagesServerRelativeUrl = UrlUtility.Combine(targetPage.PnPContext.Web.ServerRelativeUrl.TrimEnd(new char[] { '/' }), "sitepages");
+                var sitePagesServerRelativeUrl = MappingUrl.Combine(targetPage.PnPContext.Web.ServerRelativeUrl.TrimEnd(new char[] { '/' }), "sitepages");
                 IList targetSitePagesLibrary = (targetPage.PnPContext as PnPContext).Web.GetList(sitePagesServerRelativeUrl);
                 targetSitePagesLibrary.Fields.LoadBatch(f => f.Id,f => f.Title,f => f.Hidden,f => f.InternalName,f => f.DefaultValue,f => f.Required,f => f.StaticName,f => f.TypeAsString);
                 targetPage.PnPContext.Execute();

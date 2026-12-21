@@ -906,7 +906,7 @@ namespace PnP.Core.Modernization.Publishing
 
         private bool HasWritableSitePagesLibrary(PnPContext context)
         {
-            var sitePagesServerRelativeUrl = UrlUtility.Combine(context.Web.ServerRelativeUrl, "SitePages");
+            var sitePagesServerRelativeUrl = MappingUrl.Combine(context.Web.ServerRelativeUrl, "SitePages");
 
             try
             {
@@ -1005,7 +1005,7 @@ namespace PnP.Core.Modernization.Publishing
                 }
             }
 
-            var sitePagesServerRelativeUrl = UrlUtility.Combine(targetClientContext.Web.ServerRelativeUrl, "sitepages");
+            var sitePagesServerRelativeUrl = MappingUrl.Combine(targetClientContext.Web.ServerRelativeUrl, "sitepages");
             IFile file = null;
             try
             {

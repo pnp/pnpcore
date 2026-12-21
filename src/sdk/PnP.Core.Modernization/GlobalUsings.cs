@@ -8,3 +8,5 @@ global using PnP.Core.QueryModel;
 global using PnP.Core.Services;
 global using BuiltInContentTypeId = PnP.Core.Provisioning.BuiltInContentTypeId;
 global using SortDirection = PnP.Core.Modernization.Transform.SortDirection;
+global using File = System.IO.File;
+global using MappingUrl = PnP.Core.Provisioning.Utilities.UrlUtility;

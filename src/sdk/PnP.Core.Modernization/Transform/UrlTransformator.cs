@@ -140,8 +140,8 @@ namespace PnP.Core.Modernization.Transform
                 // Rewrite url's from pages library to sitepages
                 if (!string.IsNullOrEmpty(pagesLibrary))
                 {
-                    string pagesSourceWebUrl = UrlUtility.Combine(sourceWebUrl, pagesLibrary);
-                    string sitePagesTargetWebUrl = UrlUtility.Combine(targetWebUrl, "sitepages");
+                    string pagesSourceWebUrl = MappingUrl.Combine(sourceWebUrl, pagesLibrary);
+                    string sitePagesTargetWebUrl = MappingUrl.Combine(targetWebUrl, "sitepages");
 
                     if (pagesSourceWebUrl.StartsWith("https://", StringComparison.InvariantCultureIgnoreCase) || pagesSourceWebUrl.StartsWith("http://", StringComparison.InvariantCultureIgnoreCase))
                     {
@@ -183,8 +183,8 @@ namespace PnP.Core.Modernization.Transform
                     // Rewrite url's from pages library to sitepages
                     if (!string.IsNullOrEmpty(pagesLibrary))
                     {
-                        string pagesSourceSiteUrl = UrlUtility.Combine(sourceSiteUrl, pagesLibrary);
-                        string sitePagesTargetWebUrl = UrlUtility.Combine(targetWebUrl, "sitepages");
+                        string pagesSourceSiteUrl = MappingUrl.Combine(sourceSiteUrl, pagesLibrary);
+                        string sitePagesTargetWebUrl = MappingUrl.Combine(targetWebUrl, "sitepages");
 
                         if (pagesSourceSiteUrl.StartsWith("https://", StringComparison.InvariantCultureIgnoreCase) || pagesSourceSiteUrl.StartsWith("http://", StringComparison.InvariantCultureIgnoreCase))
                         {
