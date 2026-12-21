@@ -15,7 +15,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - Added new provisioning schema - added flexible layout support #1883 [adam-it - Adam Wójcik]
 - Added SetViewXml API for list views #1826 [Guflly - Guflly]
 - Migrated SharePoint page modernization to PnP Core #1936 [YifengMao - YifengMao]
-- Added internal support for identity-aware page saves and file property updates #1964 [YifengMao - Yifeng]
+- Added internal support for identity-aware page saves and file property updates #1964 [YifengMao - YifengMao]
 
 ### Changed
 
