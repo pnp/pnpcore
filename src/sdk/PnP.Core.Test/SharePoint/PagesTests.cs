@@ -4,6 +4,7 @@ using PnP.Core.Model;
 using PnP.Core.Model.SharePoint;
 using PnP.Core.QueryModel;
 using PnP.Core.Services;
+using PnP.Core.Test.Common.Utilities;
 using PnP.Core.Test.Utilities;
 using System;
 using System.Collections.Generic;
@@ -2434,6 +2435,75 @@ namespace PnP.Core.Test.SharePoint
                 // Delete the web to cleanup the test artefacts
                 await addedWeb.DeleteAsync();
             }
+        }
+
+        // Replay the same missing-file, create and reload sequence without recording over the public save test.
+        private static Task<PnPContext> GetGuardedSaveContextAsync() =>
+            new TestCommonBase().GetContextAsync(TestCommon.TestSite, testName: nameof(CreateAndUpdatePage));
+
+        [TestMethod]
+        public async Task GuardedUpdateDoesNotCreateMissingPage()
+        {
+            using var context = await GetGuardedSaveContextAsync();
+            var page = (Page)await context.Web.NewPageAsync();
+            var name = TestCommon.GetPnPSdkTestAssetName("CreateAndUpdatePage.aspx");
+
+            await Assert.ThrowsExceptionAsync<InvalidOperationException>(() =>
+                page.SaveGuardedAsync(name, Guid.NewGuid(), _ => Assert.Fail("Created a replacement"), null,
+                    _ => Assert.Fail("Attempted to write a missing page")));
+        }
+
+        [TestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public async Task GuardedSaveRejectsOccupiedDestination(bool createOnly)
+        {
+            using var context = await GetGuardedSaveContextAsync();
+            var page = (Page)await context.Web.NewPageAsync();
+            var name = TestCommon.GetPnPSdkTestAssetName("CreateAndUpdatePage.aspx");
+            await page.SaveAsync(name);
+
+            Guid? expectedId = createOnly ? null : Guid.NewGuid();
+            await Assert.ThrowsExceptionAsync<InvalidOperationException>(() =>
+                page.SaveGuardedAsync(name, expectedId, _ => Assert.Fail("Created a replacement"), null,
+                    _ => Assert.Fail("Attempted to overwrite another page")));
+        }
+
+        [TestMethod]
+        public async Task GuardedCreateRejectsReplacementBeforeContentWrite()
+        {
+            using var context = await GetGuardedSaveContextAsync();
+            var page = (Page)await context.Web.NewPageAsync();
+            var name = TestCommon.GetPnPSdkTestAssetName("CreateAndUpdatePage.aspx");
+            var writes = new List<bool>();
+
+            await Assert.ThrowsExceptionAsync<InvalidOperationException>(() =>
+                page.SaveGuardedAsync(name, null, file =>
+                {
+                    context.Web.WithModule(new GenericRequestModule
+                    {
+                        ResponseHandler = (_, _, body, _) => body.Replace(file.UniqueId.ToString(), Guid.NewGuid().ToString())
+                    });
+                }, null, writes.Add));
+
+            CollectionAssert.AreEqual(new[] { true }, writes);
+        }
+
+        [TestMethod]
+        public async Task GuardedCreateReturnsIdentityForSubsequentUpdate()
+        {
+            using var context = await GetGuardedSaveContextAsync();
+            var page = (Page)await context.Web.NewPageAsync();
+            var name = TestCommon.GetPnPSdkTestAssetName("CreateAndUpdatePage.aspx");
+            var writes = new List<bool>();
+            Guid createdId = Guid.Empty;
+
+            await page.SaveGuardedAsync(name, null, file => createdId = file.UniqueId, null, writes.Add);
+            Assert.AreNotEqual(Guid.Empty, createdId);
+            page.PageTitle = "Updated title";
+            await page.SaveGuardedAsync(name, createdId, _ => Assert.Fail("Created a second page"), null, writes.Add);
+
+            CollectionAssert.AreEqual(new[] { true, false, false }, writes);
         }
 
         [TestMethod]

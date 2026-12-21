@@ -1,11 +1,18 @@
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PnP.Core.Auth;
 using PnP.Core.Model;
 using PnP.Core.Model.SharePoint;
 using PnP.Core.Services;
 using PnP.Core.Test.Utilities;
 using System;
+using System.Linq;
+using System.Net.Http;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace PnP.Core.Test.Base
 {
@@ -16,6 +23,73 @@ namespace PnP.Core.Test.Base
         public static void TestFixtureSetup(TestContext context)
         {
             // All these tests are offline by design - no real SharePoint calls are made.
+        }
+
+        [TestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public async Task FilePropertyUpdateTargetsExpectedIdOrPublicUrl(bool useExpectedId)
+        {
+            var handler = new PropertyUpdateHandler();
+            using var client = new HttpClient(handler);
+            var settings = new PnPGlobalSettingsOptions();
+            var rest = new SharePointRestClient(client, NullLogger<SharePointRestClient>.Instance, Options.Create(settings));
+            using var context = new PnPContext(NullLogger.Instance, new ExternalAuthenticationProvider((_, _) => "offline"),
+                rest, null, new PnPContextFactoryOptions(), settings) { Uri = new Uri("https://example.com") };
+            ((Site)context.Site).Id = Guid.NewGuid();
+            ((Web)context.Web).Id = Guid.NewGuid();
+            var file = new File { PnPContext = context, ServerRelativeUrl = "/SitePages/page.aspx" };
+            var expectedId = Guid.NewGuid();
+            file.Properties["Stamp"] = "1";
+
+            if (useExpectedId)
+            {
+                await ((PropertyValues)file.Properties).UpdateAsync(expectedId);
+            }
+            else
+            {
+                await file.Properties.UpdateAsync();
+            }
+
+            var xml = handler.Request;
+            XNamespace ns = xml.Name.Namespace;
+            var paths = xml.Element(ns + "ObjectPaths");
+            var identity = paths.Elements(ns + "Identity").Single();
+            var web = $":site:{context.Site.Id}:web:{context.Web.Id}";
+            var target = identity;
+            if (useExpectedId)
+            {
+                StringAssert.EndsWith((string)identity.Attribute("Name"), web);
+                target = paths.Elements(ns + "Method").Single();
+                Assert.AreEqual("GetFileById", (string)target.Attribute("Name"));
+                Assert.AreEqual((int)identity.Attribute("Id"), (int)target.Attribute("ParentId"));
+                var parameter = target.Descendants(ns + "Parameter").Single();
+                Assert.AreEqual("Guid", (string)parameter.Attribute("Type"));
+                Assert.AreEqual(expectedId, Guid.Parse(parameter.Value));
+            }
+            else
+            {
+                StringAssert.EndsWith((string)identity.Attribute("Name"), $"{web}:file:{file.ServerRelativeUrl}");
+                Assert.IsFalse(paths.Elements(ns + "Method").Any());
+            }
+
+            var properties = paths.Elements(ns + "Property").Single();
+            Assert.AreEqual("Properties", (string)properties.Attribute("Name"));
+            Assert.AreEqual((int)target.Attribute("Id"), (int)properties.Attribute("ParentId"));
+            var actions = xml.Element(ns + "Actions").Elements(ns + "Method").ToDictionary(a => (string)a.Attribute("Name"));
+            Assert.AreEqual((int)properties.Attribute("Id"), (int)actions["SetFieldValue"].Attribute("ObjectPathId"));
+            Assert.AreEqual((int)target.Attribute("Id"), (int)actions["Update"].Attribute("ObjectPathId"));
+        }
+
+        private sealed class PropertyUpdateHandler : HttpMessageHandler
+        {
+            internal XElement Request { get; private set; }
+
+            protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                Request = XElement.Parse(await request.Content.ReadAsStringAsync(cancellationToken));
+                return new HttpResponseMessage { Content = new StringContent("[{\"ErrorInfo\":null}]") };
+            }
         }
 
         [TestMethod]
