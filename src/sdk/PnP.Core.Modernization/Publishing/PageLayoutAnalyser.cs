@@ -458,15 +458,13 @@ namespace PnP.Core.Modernization.Publishing
 
                 using (var document = this.parser.ParseDocument(fileHtml))
                 {
-                    Regex regex = new Regex("&lt;%@(.*?)%&gt;", RegexOptions.IgnoreCase | RegexOptions.Multiline);
-                    var aspxHeader = document.All.Where(o => o.TagName == "HTML").FirstOrDefault();
-                    var results = regex.Matches(aspxHeader?.InnerHtml);
+                    var registrations = Regex.Matches(document.DocumentElement.InnerHtml,
+                        @"&lt;%@\s*(Register\s+.*?)%&gt;", RegexOptions.IgnoreCase | RegexOptions.Singleline);
 
                     StringBuilder blockHtml = new StringBuilder();
-                    foreach (var match in results)
+                    foreach (Match registration in registrations)
                     {
-                        var matchString = match.ToString().Replace("&lt;%@ ", "<").Replace("%&gt;", " />");
-                        blockHtml.AppendLine(matchString);
+                        blockHtml.Append('<').Append(registration.Groups[1].Value).AppendLine(" />");
                     }
 
                     var fullBlock = blockHtml.ToString();
