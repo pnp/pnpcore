@@ -30,6 +30,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - Fixed batch and CSOM requests hang forever when the response body stalls #1940 [Paxol - Mirko]
 - Fixed hidden user field value not being mapped from the StringId companion #1945 [svermaak - svermaak]
 - Added modernization to Core release steps #1944 [YifengMao - YifengMao]
+- Fixed publishing image handling and page layout analysis in modernization #1951 [YifengMao - YifengMao]
+- Ported missing Framework modernization warnings and fixed publishing version stamp #1953 [YifengMao - YifengMao]
+- Fixed modernization AngleSharp compatibility for PowerShell 3.x and future 4.x #1954 [YifengMao - YifengMao]
+- Fixes field XML cache not being thread safe. #1949 [jeppesc11 - Jeppe Mastrup Spanggaard]
 
 ## [1.19]
 

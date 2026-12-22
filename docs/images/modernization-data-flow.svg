@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="664" viewBox="0 0 1060 664" role="img" aria-labelledby="title desc">
+  <title id="title">PnP Page Modernization data flow</title>
+  <desc id="desc">The customer host obtains tokens from Entra ID, reads classic SharePoint Online pages using REST and CSOM, maps them in memory, and saves modern pages before applying unique permissions. Graph lookups depend on the operation. Caches and observer logs can span jobs. By default, the completion event sends only system metadata, including the tenant ID, to Microsoft-owned Azure Application Insights. It does not include page content. The host, SharePoint or a reader's browser may request external content.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#16649a"/>
+    </marker>
+    <marker id="egress" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#a94a13"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; font-size: 19px; fill: #304961; text-anchor: middle }
+      .heading { font-size: 24px; font-weight: 700; fill: #102f49 }
+      .label { font-size: 16px; font-weight: 700; letter-spacing: 1.4px; fill: #155681 }
+      .service { fill: #f0f7ff; stroke: #93bbda; stroke-width: 1.5 }
+      .flow { fill: none; stroke: #16649a; stroke-width: 3; marker-end: url(#arrow) }
+      .exchange { marker-start: url(#arrow) }
+      .outbound { fill: none; stroke: #a94a13; stroke-width: 3; stroke-dasharray: 8 6; marker-end: url(#egress) }
+      .review { fill: #fff7eb; stroke: #dcaa77; stroke-width: 1.5 }
+      .warning { fill: #94400e }
+      .host { fill: #ffffff }
+    </style>
+  </defs>
+  <rect width="1060" height="664" rx="18" fill="#fff"/>
+  <rect class="service" x="132" y="22" width="376" height="100" rx="12"/>
+  <text class="heading" x="320" y="63">1. Microsoft Entra ID</text>
+  <text x="320" y="94">Sign-in or app credentials</text>
+  <rect class="service" x="552" y="22" width="376" height="100" rx="12"/>
+  <text class="heading" x="740" y="63">Microsoft Graph</text>
+  <text x="740" y="94">Site and term lookups as needed</text>
+  <path class="flow exchange" d="M438 125V199"/>
+  <text x="332" y="168">Token exchange</text>
+  <path class="flow exchange" d="M622 125V199"/>
+  <text x="729" y="168">API requests</text>
+
+  <rect class="service" x="24" y="222" width="256" height="184" rx="12"/>
+  <text class="label" x="152" y="256">SHAREPOINT ONLINE</text>
+  <text class="heading" x="152" y="295">2. Classic source</text>
+  <text x="152" y="332">REST and CSOM</text>
+  <text x="152" y="360">Pages, files, metadata</text>
+  <text x="152" y="386">and access rules</text>
+  <path class="flow" d="M281 316H361"/>
+  <text class="label" x="321" y="299">READ</text>
+
+  <rect x="364" y="202" width="332" height="224" rx="14" fill="#104a53"/>
+  <text class="label host" x="530" y="238">CUSTOMER HOST</text>
+  <text class="heading host" x="530" y="277">3. Transform in memory</text>
+  <text class="host" x="530" y="311">Parse and map content</text>
+  <text class="host" x="530" y="339">Build the modern page</text>
+  <path d="M392 361H668" stroke="#73adb2"/>
+  <text class="host" x="530" y="397">Process-wide cache and logs</text>
+
+  <path class="flow" d="M697 316H777"/>
+  <text class="label" x="737" y="299">WRITE</text>
+  <rect class="service" x="780" y="222" width="256" height="184" rx="12"/>
+  <text class="label" x="908" y="256">SHAREPOINT ONLINE</text>
+  <text class="heading" x="908" y="295">4. Modern target</text>
+  <text x="908" y="332">Save page and assets</text>
+  <text x="908" y="360">Apply permissions later</text>
+  <text x="908" y="386">Optional report pages</text>
+
+  <path class="outbound" d="M438 426V498"/>
+  <path class="outbound" d="M622 426V498"/>
+  <path class="outbound" d="M908 406V498"/>
+  <text class="warning" x="316" y="470">Completion event</text>
+  <text class="warning" x="534" y="470">Resource URL</text>
+  <text class="warning" x="784" y="470">Image URL</text>
+
+  <rect class="review" x="24" y="502" width="484" height="140" rx="12"/>
+  <text class="label warning" x="266" y="532">MICROSOFT-OWNED &#183; ON BY DEFAULT</text>
+  <text class="heading" x="266" y="565">Azure Application Insights</text>
+  <text x="266" y="597">System metadata only (includes tenant ID)</text>
+  <text x="266" y="623">Opt out per page: SkipTelemetry = true</text>
+  <rect class="review" x="552" y="502" width="484" height="140" rx="12"/>
+  <text class="label warning" x="794" y="532">DEPENDS ON CONTENT</text>
+  <text class="heading" x="794" y="565">External resource hosts</text>
+  <text x="794" y="597">URLs and request metadata</text>
+  <text x="794" y="623">Readers' browsers may also fetch content.</text>
+</svg>
