@@ -81,12 +81,14 @@ namespace PnP.Core.Modernization.Transform
         /// </remarks>
         public string Transform(string text, bool usePlaceHolder)
         {
-            // Strip out the "zero width space characters"
-            text = text.Replace("\u200B", string.Empty);
-            text = text.Replace("\u200b", string.Empty);
+            if (text == null)
+            {
+                throw new ArgumentNullException(nameof(text));
+            }
 
             using (var document = this.parser.ParseDocument(text))
             {
+                RemoveProseZeroWidthSpaces(document.Body);
                 PreserveStrikethrough(document.Body, document);
 
                 // Process headings: RTE does h2, h3, h4 while wiki does h1, h2, h3, h4. Wiki h4 to h6 will become (formatted) text
@@ -136,6 +138,27 @@ namespace PnP.Core.Modernization.Transform
                 else
                 {
                     return text;
+                }
+            }
+        }
+
+        private static void RemoveProseZeroWidthSpaces(INode node)
+        {
+            // Editor placeholders can be removed from prose, but code must retain its exact text.
+            if (node is IElement element && (element.TagName == "PRE" || element.TagName == "CODE"))
+            {
+                return;
+            }
+
+            if (node is IText text)
+            {
+                text.Data = text.Data.Replace("\u200B", string.Empty);
+            }
+            else
+            {
+                foreach (var child in node.ChildNodes)
+                {
+                    RemoveProseZeroWidthSpaces(child);
                 }
             }
         }

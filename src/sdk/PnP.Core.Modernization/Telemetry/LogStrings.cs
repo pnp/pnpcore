@@ -240,6 +240,7 @@
         public const string NotTransformingTitleBar = "Not transforming Title Bar - this is not used in modern pages";
         public const string CrossSiteNotSupported = "Skipping this web part's transformation - cross site not supported";
         public const string ContentWebPartBeingTransformed = "Web Part:'{0}' of type '{1}' is being transformed";
+        public const string Warning_HiddenWebPartBecomesVisible = "Hidden Web Part '{0}' of type '{1}' (ID: {2}) is being transformed without its hidden state and may become visible on the modern page. Set SkipHiddenWebParts to true to exclude hidden Web Parts.";
         public const string ProcessingSelectorFunctions = "Processing selector functions";
         public const string ProcessingMappingFunctions = "Processing mapping functions";
         public const string ContentWebPartMappingNotFound = "Web Part Mapping not found";

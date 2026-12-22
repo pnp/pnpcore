@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Net.Http;
@@ -15,6 +16,80 @@ namespace PnP.Core.Modernization.Tests.Transform
     [TestCategory("Offline")]
     public class PageTransformatorTests
     {
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void CriticalFailuresPropagateWithAndWithoutLogObservers(bool logging)
+        {
+            var failure = new InvalidOperationException("Cannot load the source web");
+            using var context = CoreTestContext.Create(respond: (_, _) => throw failure);
+            var transformator = new PageTransformator(context, BasePageTransformator.LoadDefaultWebPartMapping());
+            var observer = new Mock<ILogObserver>();
+            if (logging)
+            {
+                transformator.RegisterObserver(observer.Object);
+            }
+            var information = new PageTransformationInformation(null)
+            {
+                SourceFile = Mock.Of<IFile>(),
+                SkipTelemetry = true
+            };
+
+            var thrown = Assert.ThrowsException<InvalidOperationException>(() => transformator.Transform(information));
+
+            Assert.AreSame(failure, thrown);
+            observer.Verify(log => log.Error(It.Is<LogEntry>(entry =>
+                entry.IsCriticalException && entry.Exception == failure)), logging ? Times.Once() : Times.Never());
+        }
+
+        [TestMethod]
+        public void MetadataProjectionLoadsNamesAndTypesNeededByFieldSelection()
+        {
+            var listId = Guid.NewGuid();
+            var fieldId = Guid.NewGuid();
+            var schemaReads = 0;
+            using var context = CoreTestContext.Create(respond: (request, _) =>
+            {
+                if (request.RequestUri.AbsolutePath.Contains("/GetFileBy", StringComparison.OrdinalIgnoreCase))
+                {
+                    return CoreTestContext.Json(new { Name = "target.aspx", ListItemAllFields = new { Id = 2 } });
+                }
+                if (request.RequestUri.AbsolutePath.Contains("/GetList", StringComparison.OrdinalIgnoreCase) ||
+                    request.RequestUri.AbsolutePath.Contains("/Lists(", StringComparison.OrdinalIgnoreCase))
+                {
+                    var query = Uri.UnescapeDataString(request.RequestUri.Query);
+                    var field = new Dictionary<string, object>
+                    {
+                        ["Id"] = fieldId, ["Title"] = "Custom metadata", ["InternalName"] = "CustomMetadata",
+                        ["Hidden"] = false, ["Required"] = false
+                    };
+                    if (query.Contains("Fields/StaticName")) field["StaticName"] = "CustomMetadata";
+                    if (query.Contains("Fields/TypeAsString")) field["TypeAsString"] = "Text";
+                    if (query.Contains("Fields/")) schemaReads++;
+                    return CoreTestContext.Json(new
+                    {
+                        Id = listId, Title = "Site Pages", RootFolder = new { ServerRelativeUrl = "/sites/test/SitePages" },
+                        Fields = new[] { field }
+                    });
+                }
+                throw new InvalidOperationException($"Unexpected metadata fixture request: {request.RequestUri}");
+            });
+            var transformator = new PageTransformator(context, BasePageTransformator.LoadDefaultWebPartMapping());
+            var information = new PageTransformationInformation(null)
+            {
+                TargetPageName = "target.aspx", CopyPageMetadata = true, KeepPageSpecificPermissions = false
+            };
+
+            transformator.Load(context, information, "WikiPage", out var library);
+            var fields = CacheManager.Instance.GetFieldsToCopy(context.Web, library, "WikiPage");
+
+            Assert.AreEqual(1, schemaReads);
+            Assert.AreEqual(1, fields.Count);
+            Assert.AreEqual(fieldId, fields[0].FieldId);
+            Assert.AreEqual("CustomMetadata", fields[0].FieldName);
+            Assert.AreEqual("Text", fields[0].FieldType);
+        }
+
         [DataTestMethod]
         [DataRow(false)]
         [DataRow(true)]

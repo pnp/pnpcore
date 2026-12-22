@@ -268,7 +268,7 @@ namespace PnP.Core.Modernization.Pages
         internal WebPartEntity CreateWikiTextPart(string wikiTextPartContent, int row, int col, int order)
         {
             Dictionary<string, string> properties = new Dictionary<string, string>();
-            properties.Add("Text", wikiTextPartContent.Trim().Replace("\r\n", string.Empty));
+            properties.Add("Text", wikiTextPartContent.Trim());
 
             return new WebPartEntity()
             {
@@ -331,7 +331,6 @@ namespace PnP.Core.Modernization.Pages
                 tag == "nav" ||
                 tag == "noscript" ||
                 tag == "output" ||
-                tag == "pre" ||
                 tag == "section" ||
                 tag == "tfoot" ||
                 tag == "video" ||

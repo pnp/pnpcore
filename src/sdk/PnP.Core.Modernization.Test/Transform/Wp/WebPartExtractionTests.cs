@@ -99,7 +99,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Wp
         [DataRow("pre", "text-decoration:underline line-through", true)]
         [DataRow("section", "text-decoration-line:line-through", false)]
         [DataRow("article", "text-decoration:line-through solid red", false)]
-        public void UnsupportedBlockReplacementPreservesDecoration(string tag, string style, bool underline)
+        public void BlockTransformationPreservesDecoration(string tag, string style, bool underline)
         {
             Analyze($"<{tag} style='{style}'><code>obsolete --option</code>" +
                 $"<p><a href='/guide'>Retired guidance</a></p></{tag}><p>Current guidance</p>");
@@ -107,7 +107,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Wp
             var html = string.Concat(parts.Select(part => part.Properties["Text"]));
             using (var result = new HtmlParser().ParseDocument(new HtmlTransformator().Transform(html, false)))
             {
-                Assert.AreEqual(0, result.QuerySelectorAll(tag).Length);
+                Assert.AreEqual(tag == "pre" ? 1 : 0, result.QuerySelectorAll(tag).Length);
                 Assert.AreEqual("obsolete --option", result.QuerySelector("code s")?.TextContent);
                 Assert.AreEqual("Retired guidance", result.QuerySelector("a s")?.TextContent);
                 Assert.AreEqual("/guide", result.QuerySelector("a").GetAttribute("href"));
@@ -116,6 +116,38 @@ namespace PnP.Core.Modernization.Tests.Transform.Wp
                 Assert.AreEqual("obsolete --optionRetired guidanceCurrent guidance",
                     result.Body.TextContent.Replace("\n", "").Replace("\r", ""));
             }
+        }
+
+        [DataTestMethod]
+        [DataRow("\n")]
+        [DataRow("\r\n")]
+        public void WikiExtractionPreservesPreformattedAndInlineCode(string newline)
+        {
+            var html = "<p>Run <code>tool --flag</code> before:</p><pre>" +
+                "  first &lt;tag&gt;" + newline + "\tsecond &amp; value" + newline + newline +
+                "    <span style='color:red'>last</span>" + newline + "</pre>" +
+                "<p>After <code>a  b</code>.</p>";
+            Analyze(html);
+
+            var extracted = string.Concat(parts.Select(part => part.Properties["Text"]));
+            using (var source = new HtmlParser().ParseDocument(html))
+            using (var result = new HtmlParser().ParseDocument(new HtmlTransformator().Transform(extracted, false)))
+            {
+                Assert.AreEqual(source.QuerySelector("pre").TextContent, result.QuerySelector("pre")?.TextContent);
+                CollectionAssert.AreEqual(source.QuerySelectorAll("code").Select(code => code.TextContent).ToArray(),
+                    result.QuerySelectorAll("code").Select(code => code.TextContent).ToArray());
+                CollectionAssert.AreEqual(source.QuerySelectorAll("p").Select(paragraph => paragraph.TextContent).ToArray(),
+                    result.QuerySelectorAll("p").Select(paragraph => paragraph.TextContent).ToArray());
+            }
+        }
+
+        [TestMethod]
+        public void WikiTextPartPreservesCrLfInUnstructuredWikiContent()
+        {
+            const string html = "<pre>  first\r\n\tsecond\r\n\r\nlast\r\n</pre>";
+            var part = page.CreateWikiTextPart(html, 1, 1, 1);
+
+            Assert.AreEqual(html, part.Properties["Text"]);
         }
 
         [TestMethod]

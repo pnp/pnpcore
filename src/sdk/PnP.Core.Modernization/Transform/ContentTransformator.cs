@@ -147,6 +147,12 @@ namespace PnP.Core.Modernization.Transform
                     }
                 }
 
+                if (webPart.Hidden)
+                {
+                    LogWarning(string.Format(LogStrings.Warning_HiddenWebPartBecomesVisible,
+                        webPart.Title, webPart.TypeShort(), webPart.Id), LogStrings.Heading_MappingWebParts);
+                }
+
                 if (webPartData != null && webPartData.Mappings != null)
                 {
                     // Add site level (e.g. site) tokens to the web part properties and model so they can be used in the same manner as a web part property

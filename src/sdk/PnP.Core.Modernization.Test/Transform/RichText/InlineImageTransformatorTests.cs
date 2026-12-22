@@ -559,6 +559,39 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
             }
         }
 
+        [DataTestMethod]
+        [DataRow(true, false)]
+        [DataRow(true, true)]
+        [DataRow(false, false)]
+        public void ContentMapping_WarnsBeforeTransformingHiddenContentUnlessSkipped(bool hidden, bool skipHidden)
+        {
+            using (var context = CreateContext())
+            {
+                var page = CreatePage();
+                var controls = ConfigureCanvas(page);
+                var observer = new Mock<ILogObserver>();
+                observer.Setup(log => log.Warning(It.IsAny<LogEntry>()))
+                    .Callback<LogEntry>(_ => Assert.AreEqual(0, controls.Count));
+                var information = new PageTransformationInformation(null) { SkipHiddenWebParts = skipHidden };
+                var part = WikiText("<p>Hidden content</p>");
+                part.Title = "Hidden example";
+                part.Id = Guid.NewGuid();
+                part.Hidden = hidden;
+
+                new ContentTransformator(context, context, page.Object, LoadMapping(), information,
+                    new[] { observer.Object }).Transform(new List<WebPartEntity> { part });
+
+                var skipped = hidden && skipHidden;
+                Assert.AreEqual(skipped ? 0 : 1, controls.Count);
+                observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                    entry.Message.Contains("Hidden example") && entry.Message.Contains(part.Id.ToString()) &&
+                    entry.Message.Contains("may become visible") && entry.Message.Contains("SkipHiddenWebParts"))),
+                    hidden && !skipHidden ? Times.Once() : Times.Never());
+                observer.Verify(log => log.Warning(It.IsAny<LogEntry>()),
+                    hidden && !skipHidden ? Times.Once() : Times.Never());
+            }
+        }
+
         [TestMethod]
         public void ContentMapping_RemovesFourSourcelessImagesAndConvertsFourValidImages()
         {
