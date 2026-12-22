@@ -2,3 +2,4 @@
 
 /src/sdk/PnP.Core.Modernization/ @pnp/pnp-page-transformation-team
 /src/sdk/PnP.Core.Modernization.Test/ @pnp/pnp-page-transformation-team
+/src/sdk/CHANGELOG.md @pnp/pnp-net-crew @pnp/pnp-page-transformation-team
