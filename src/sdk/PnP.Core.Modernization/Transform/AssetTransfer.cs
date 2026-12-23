@@ -14,6 +14,7 @@ namespace PnP.Core.Modernization.Transform
     /// </summary>
     public class AssetTransfer : BaseTransform
     {
+        private static readonly object assetTransferCacheLock = new object();
         private PnPContext _sourceClientContext;
         private PnPContext _targetClientContext;
         private bool inSameSite;
@@ -83,7 +84,7 @@ namespace PnP.Core.Modernization.Transform
                     // _layouts based images automatically exist on the target site, so let's build a server relative url for the _layout image on the target site
                     var targetRelativeSiteUrl = this._targetClientContext.Web.EnsureProperty(p => p.ServerRelativeUrl);
 
-                    return $"{targetRelativeSiteUrl}/{sourceAssetRelativeUrl.Substring(sourceAssetRelativeUrl.IndexOf("_layouts/", StringComparison.InvariantCultureIgnoreCase))}";
+                    return Uri.UnescapeDataString($"{targetRelativeSiteUrl}/{sourceAssetRelativeUrl.Substring(sourceAssetRelativeUrl.IndexOf("_layouts/", StringComparison.InvariantCultureIgnoreCase))}");
                 }
 
                 // Check the target library exists
@@ -101,7 +102,10 @@ namespace PnP.Core.Modernization.Transform
                     assetDetails.TargetAssetTransferredUrl = newLocationUrl;
 
                     // Store a reference in the cache manager - ensure a test exists with multiple identical web parts
-                    StoreAssetTransferred(assetDetails);
+                    if (!string.IsNullOrEmpty(newLocationUrl))
+                    {
+                        StoreAssetTransferred(assetDetails);
+                    }
 
                 }
 
@@ -216,7 +220,7 @@ namespace PnP.Core.Modernization.Transform
         }
 
         /// <summary>
-        /// Copy the file from the source to the target location
+        /// Copy the file without overwriting existing assets, choosing a distinct name on collision.
         /// </summary>
         /// <param name="sourceFileUrl"></param>
         /// <param name="targetLocationUrl"></param>
@@ -231,7 +235,7 @@ namespace PnP.Core.Modernization.Transform
             try
             {
                 EnsureAssetContextIfRequired(sourceFileUrl);
-                sourceAssetFile = _sourceClientContext.Web.GetFileByServerRelativeUrl(sourceFileUrl);
+                sourceAssetFile = _sourceClientContext.Web.GetFileByServerRelativeUrl(Uri.UnescapeDataString(sourceFileUrl));
             }
             catch (ServiceException ex) when (ex.IsNotFound())
             {
@@ -249,46 +253,64 @@ namespace PnP.Core.Modernization.Transform
                     throw new InvalidOperationException($"Downloaded asset length does not match the source file: {sourceFileUrl}.");
                 }
                 // Core automatically uses chunked uploads for large streams, with its configured retry policy.
-                var uploaded = targetFolder.Files.Add(fileName, stream, overwrite: true);
+                IFile uploaded;
+                try
+                {
+                    // The server enforces this atomically, including concurrent same-title conversions.
+                    uploaded = targetFolder.Files.Add(fileName, stream, overwrite: false);
+                }
+                catch (ServiceException ex) when (ex.Error is SharePointRestError error && error.ServerErrorCode == -2130575257)
+                {
+                    var distinctName = $"{Path.GetFileNameWithoutExtension(fileName)}-{Guid.NewGuid():N}{Path.GetExtension(fileName)}";
+                    LogWarning($"Asset '{targetLocationUrl}/{fileName}' already exists and its source ownership is unknown. " +
+                        $"Uploading '{sourceFileUrl}' as '{distinctName}' without overwriting it.", LogStrings.Heading_AssetTransfer);
+                    stream.Position = 0;
+                    uploaded = targetFolder.Files.Add(distinctName, stream, overwrite: false);
+                }
                 LogInfo(string.Format(LogStrings.AssetTransferUploadComplete, fileName), LogStrings.Heading_AssetTransfer);
                 return uploaded.EnsureProperty(f => f.ServerRelativeUrl);
             }
         }
 
         /// <summary>
-        /// Stores an asset transfer reference
+        /// Stores a successful transfer using absolute source and destination identities, including their hosts.
         /// </summary>
         /// <param name="assetTransferredEntity"></param>
         public void StoreAssetTransferred(AssetTransferredEntity assetTransferredEntity)
         {
-            // Using the Cache Manager store the asset transfer references
-            // If update - treat the source URL as unique, if multiple web parts reference to this, then it will still refer to the single resource
-            var cache = CacheManager.Instance;
-                    
-            if (!cache.GetAssetsTransferred().Any(asset =>
-                 string.Equals(asset.TargetAssetTransferredUrl, assetTransferredEntity.TargetAssetFolderUrl, StringComparison.InvariantCultureIgnoreCase)))
+            assetTransferredEntity.SourceAssetUrl = new Uri(_sourceClientContext.Uri, assetTransferredEntity.SourceAssetUrl).AbsoluteUri;
+            assetTransferredEntity.TargetAssetFolderUrl = new Uri(_targetClientContext.Uri, assetTransferredEntity.TargetAssetFolderUrl).AbsoluteUri;
+            lock (assetTransferCacheLock)
             {
-                cache.AddAssetTransferredEntity(assetTransferredEntity);
+                var assets = CacheManager.Instance.GetAssetsTransferred();
+                if (!assets.Any(asset =>
+                    string.Equals(asset.SourceAssetUrl, assetTransferredEntity.SourceAssetUrl, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(asset.TargetAssetFolderUrl, assetTransferredEntity.TargetAssetFolderUrl, StringComparison.OrdinalIgnoreCase)))
+                {
+                    CacheManager.Instance.AddAssetTransferredEntity(assetTransferredEntity);
+                }
             }
 
         }
 
         /// <summary>
-        /// Get asset transfer details if they already exist
+        /// Get a previously recorded transfer for the same absolute source and destination identities.
         /// </summary>
         public AssetTransferredEntity GetAssetTransferredIfExists(AssetTransferredEntity assetTransferredEntity)
         {
             try
             {
                 // Using the Cache Manager retrieve asset transfer references (all)
-                var cache = CacheManager.Instance;
-
-                var result = cache.GetAssetsTransferred().SingleOrDefault(
-                    asset => string.Equals(asset.TargetAssetFolderUrl, assetTransferredEntity.TargetAssetFolderUrl, StringComparison.InvariantCultureIgnoreCase) &&
-                    string.Equals(asset.SourceAssetUrl, assetTransferredEntity.SourceAssetUrl, StringComparison.InvariantCultureIgnoreCase));
-
-                // Return the cached details if found, if not return original search 
-                return result != default(AssetTransferredEntity) ? result : assetTransferredEntity;
+                var sourceUrl = new Uri(_sourceClientContext.Uri, assetTransferredEntity.SourceAssetUrl).AbsoluteUri;
+                var targetUrl = new Uri(_targetClientContext.Uri, assetTransferredEntity.TargetAssetFolderUrl).AbsoluteUri;
+                lock (assetTransferCacheLock)
+                {
+                    var assets = CacheManager.Instance.GetAssetsTransferred();
+                    var result = assets.SingleOrDefault(
+                        asset => string.Equals(asset.TargetAssetFolderUrl, targetUrl, StringComparison.OrdinalIgnoreCase) &&
+                        string.Equals(asset.SourceAssetUrl, sourceUrl, StringComparison.OrdinalIgnoreCase));
+                    return result ?? assetTransferredEntity;
+                }
             }
             catch (Exception ex)
             {

@@ -723,6 +723,35 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
         }
 
         [TestMethod]
+        public void SavePage_PreservesLiteralWikiExamplesAndExistingLinksAcrossImageImport()
+        {
+            using var context = CreateContext();
+            var page = CreatePage();
+            var controls = ConfigureCanvas(page);
+            var information = new PageTransformationInformation(null);
+            const string examples = @"Type [[, then ]]. [[Topic|Label]] \[[ or \]] ";
+            const string link = "<a class='ms-wikilink' href='/SitePages/Topic.aspx'>Topic</a>";
+            new ContentTransformator(context, context, page.Object, LoadMapping(), information)
+                .Transform(new List<WebPartEntity>
+                {
+                    WikiText($"<p>{examples}{link}<img src='https://images.example/photo.png' width='160' height='80'></p>")
+                });
+            page.Setup(value => value.Save("target.aspx")).Callback(() =>
+            {
+                var html = ((IPageText)controls.Single()).Text;
+                Assert.IsFalse(html.Contains("[[") || html.Contains("]]"), "Raw delimiters trigger wiki parsing on save.");
+                using var document = new HtmlParser().ParseDocument(html);
+                Assert.AreEqual(examples + "Topic", document.Body.TextContent);
+                Assert.AreEqual("/SitePages/Topic.aspx", document.QuerySelectorAll("a").Single().GetAttribute("href"));
+            }).Returns("target.aspx");
+
+            var transformator = new TestPageTransformator { sourceClientContext = context };
+            transformator.SavePage(page.Object, "target.aspx", information, context, _ => TargetImageUrl);
+
+            page.Verify(value => value.Save("target.aspx"), Times.Exactly(2));
+        }
+
+        [TestMethod]
         public void SavePage_ImportsExternalImagesBetweenInitialAndFinalSave()
         {
             using (var context = CreateContext())

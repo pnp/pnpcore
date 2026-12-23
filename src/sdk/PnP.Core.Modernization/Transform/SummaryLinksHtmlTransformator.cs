@@ -145,6 +145,15 @@ namespace PnP.Core.Modernization.Transform
                                     item.AppendChild(link);
                                 }
 
+                                var description = div.Children.FirstOrDefault(p => p.GetAttribute("title") == "_description");
+                                if (!string.IsNullOrWhiteSpace(description?.TextContent))
+                                {
+                                    item.AppendChild(newDocument.CreateElement("br"));
+                                    var descriptionText = newDocument.CreateElement("span");
+                                    descriptionText.TextContent = description.TextContent;
+                                    item.AppendChild(descriptionText);
+                                }
+
                                 list.AppendChild(item);
                             }
                         }

@@ -1077,6 +1077,26 @@ namespace PnP.Core.Modernization.Functions
         #endregion
 
         #region Picture library slideshow functions
+        [FunctionDocumentation(Description = "Resolves the slideshow library at the destination and warns when its dependency is unavailable.",
+                               Example = "{LibraryGuid} = PictureLibrarySlideshowCrossSiteCheck({LibraryGuid})")]
+        [InputDocumentation(Name = "{LibraryGuid}", Description = "Source picture library ID")]
+        [OutputDocumentation(Name = "{LibraryGuid}", Description = "Destination picture library ID")]
+        public string PictureLibrarySlideshowCrossSiteCheck(Guid libraryGuid)
+        {
+            try
+            {
+                return ListCrossSiteCheck(libraryGuid);
+            }
+            catch (NotAvailableAtTargetException ex)
+            {
+                LogWarning($"Picture library slideshow skipped: {ex.Message} " +
+                    $"Destination: {this.clientContext.Uri}. Make the picture library available at the destination with the same title, " +
+                    "or configure an Image Gallery there after conversion. Page conversion does not migrate the library or its pictures.",
+                    LogStrings.Heading_BuiltInFunctions);
+                throw;
+            }
+        }
+
         [FunctionDocumentation(Description = "Builds a dynamic Image Gallery carousel from a picture library slideshow. View filtering and random ordering are not preserved.",
                                Example = "{ImageGalleryJson} = PictureLibrarySlideshowToImageGalleryProperties({LibraryGuid},{Layout},{Speed},{ShowToolbar},{ViewGuid},{Mode},{Title},{ChromeType})")]
         [InputDocumentation(Name = "{LibraryGuid}", Description = "Picture library ID in the destination web")]
@@ -1691,18 +1711,40 @@ namespace PnP.Core.Modernization.Functions
                 }
             }
 
-            // Rewrite url's if needed
-            if (!this.baseTransformationInformation.SkipUrlRewrite)
-            {
-                text = this.urlTransformator.Transform(text);
-            }
-
             var summaryLinksHtmlTransformator = new SummaryLinksHtmlTransformator(base.RegisteredLogObservers)
             {
                 WebPartTitle = webPartTitle
             };
 
-            return summaryLinksHtmlTransformator.Transform(text, false);
+            text = summaryLinksHtmlTransformator.Transform(text, false);
+            using (var document = new HtmlParser().ParseDocument(text))
+            {
+                var assetTransfer = IsCrossSiteTransfer()
+                    ? new AssetTransfer(this.sourceClientContext, this.clientContext, base.RegisteredLogObservers)
+                    : null;
+                foreach (var anchor in document.QuerySelectorAll("a[href]"))
+                {
+                    var url = anchor.GetAttribute("href");
+                    var suffixIndex = url.IndexOfAny(new[] { '?', '#' });
+                    var suffix = suffixIndex < 0 ? "" : url.Substring(suffixIndex);
+                    var assetPath = ReturnServerRelativePath(suffixIndex < 0 ? url : url.Substring(0, suffixIndex));
+                    if (assetTransfer != null && assetTransfer.ValidateAssetInSupportedLocation(assetPath))
+                    {
+                        var transferred = assetTransfer.TransferAsset(assetPath, this.clientSidePage?.PageTitle);
+                        if (!string.IsNullOrEmpty(transferred) && !string.Equals(transferred, assetPath, StringComparison.Ordinal))
+                        {
+                            anchor.SetAttribute("href", string.Join("/", transferred.Split('/').Select(Uri.EscapeDataString)) + suffix);
+                        }
+                        // A failed transfer must not rewrite the retained source link to a nonexistent target.
+                        continue;
+                    }
+                    if (!this.baseTransformationInformation.SkipUrlRewrite)
+                    {
+                        anchor.SetAttribute("href", this.urlTransformator.Transform(url));
+                    }
+                }
+                return document.Body.InnerHtml;
+            }
         }
 
         /// <summary>
@@ -1798,6 +1840,18 @@ namespace PnP.Core.Modernization.Functions
         #endregion
 
         #region Contact functions
+        [SelectorDocumentation(Description = "Distinguishes an unassigned contact from a failed user lookup.",
+                               Example = "ContactSelector({ContactLoginName},{PersonEmail})")]
+        [InputDocumentation(Name = "{ContactLoginName}", Description = "Configured contact account")]
+        [InputDocumentation(Name = "{PersonEmail}", Description = "Resolved email or account name")]
+        [OutputDocumentation(Name = "Unassigned", Description = "No contact configured")]
+        [OutputDocumentation(Name = "InvalidUser", Description = "Configured contact could not be resolved")]
+        [OutputDocumentation(Name = "ValidUser", Description = "User info is valid")]
+        public string ContactSelector(string loginName, string person)
+        {
+            return string.IsNullOrWhiteSpace(loginName) ? "Unassigned" : UserExistsSelector(person);
+        }
+
         /// <summary>
         /// Checks if the passed value is a user or not
         /// </summary>
@@ -1839,7 +1893,7 @@ namespace PnP.Core.Modernization.Functions
             //TODO: On-Prem User Mapping
             Dictionary<string, string> result = new Dictionary<string, string>();
 
-            if (string.IsNullOrEmpty(person))
+            if (string.IsNullOrWhiteSpace(person))
             {
                 result.Add("PersonName", "");
                 result.Add("PersonEmail", "");

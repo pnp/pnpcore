@@ -49,6 +49,29 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
         }
 
         [DataTestMethod]
+        [DataRow("", "300", "150")]
+        [DataRow("width='640'", "640", "150")]
+        [DataRow("height='360'", "300", "360")]
+        [DataRow("width='0' height='-1'", "300", "150")]
+        [DataRow("width='100%' height='auto'", "300", "150")]
+        public void EmbedWithoutUsableDimensionsUsesClassicBrowserDefaults(string dimensions, string width, string height)
+        {
+            using var context = CreateContext(SourceUrl, out var requests);
+            var data = Transform(context, context, new Dictionary<string, string>
+            {
+                ["VideoSetEmbedCode"] = $"<iframe src='https://example.org/embed' {dimensions} allowfullscreen></iframe>"
+            }, requests);
+            using var document = new HtmlParser().ParseDocument((string)data["properties"]["embedCode"]);
+            var frame = document.QuerySelector("iframe");
+            Assert.AreEqual(width, frame.GetAttribute("width"));
+            Assert.AreEqual(height, frame.GetAttribute("height"));
+            Assert.AreEqual("https://example.org/embed", frame.GetAttribute("src"));
+            Assert.IsTrue(frame.HasAttribute("allowfullscreen"));
+            Assert.AreEqual("", (string)data["properties"]["cachedEmbedCode"]);
+            Assert.AreEqual("", (string)data["properties"]["cachedEmbedCodeHtml"]);
+        }
+
+        [DataTestMethod]
         [DataRow(false, false)]
         [DataRow(false, true)]
         [DataRow(true, false)]
@@ -110,7 +133,9 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
         {
             var asset = new AssetTransferredEntity
             {
-                SourceAssetUrl = SourcePath, TargetAssetFolderUrl = TargetFolder, TargetAssetTransferredUrl = TargetPath
+                SourceAssetUrl = new Uri(new Uri(SourceUrl), SourcePath).AbsoluteUri,
+                TargetAssetFolderUrl = new Uri(new Uri(TargetUrl), TargetFolder).AbsoluteUri,
+                TargetAssetTransferredUrl = TargetPath
             };
             CacheManager.Instance.AddAssetTransferredEntity(asset);
             try

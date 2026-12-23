@@ -100,7 +100,21 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
         }
 
         [DataTestMethod]
+        [DataRow(null)]
+        [DataRow("")]
+        [DataRow(" \t ")]
+        public void ContactMapping_UnassignedContactSkipsLookupAndProducesNoControl(string login)
+        {
+            using var context = CoreTestContext.Create(SourceUrl, (request, _) =>
+                throw new AssertFailedException($"Unexpected lookup: {request.RequestUri}"));
+
+            Assert.IsNull(Transform(context, context, WebParts.ContactField.Split(',')[0],
+                new Dictionary<string, string> { ["ContactLoginName"] = login }));
+        }
+
+        [DataTestMethod]
         [DataRow("contact")]
+        [DataRow("contact-no-address")]
         [DataRow("cached-upn")]
         [DataRow("cached-id")]
         public void UserLookup_LoadsTheUserInformationListBeforeQuerying(string lookup)
@@ -121,7 +135,8 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
                     return CoreTestContext.Json(new { value = new[] { new
                     {
                         Id = 7, Name = "i:0#.f|membership|lookup@contoso.com", Title = "Test contact",
-                        UserName = "lookup@contoso.com", EMail = "lookup@contoso.com",
+                        UserName = lookup == "contact-no-address" ? "" : "lookup@contoso.com",
+                        EMail = lookup == "contact-no-address" ? "" : "lookup@contoso.com",
                         JobTitle = "Coordinator", Department = "Workplace", WorkPhone = "555-0100", SipAddress = ""
                     } } });
                 }
@@ -133,11 +148,14 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
             }))
             {
                 Assert.IsFalse(context.Web.SiteUserInfoList.IsPropertyAvailable(list => list.Id));
-                if (lookup == "contact")
+                if (lookup == "contact" || lookup == "contact-no-address")
                 {
                     var functions = new BuiltIn(new PageTransformationInformation(null) { SkipUserMapping = true }, context);
-                    var person = functions.LookupPerson("i:0#.f|membership|lookup@contoso.com");
-                    Assert.AreEqual("lookup@contoso.com", person["PersonEmail"]);
+                    const string login = "i:0#.f|membership|lookup@contoso.com";
+                    var person = functions.LookupPerson(login);
+                    Assert.AreEqual(lookup == "contact" ? "lookup@contoso.com" : "", person["PersonEmail"]);
+                    Assert.AreEqual(lookup == "contact" ? "ValidUser" : "InvalidUser",
+                        functions.ContactSelector(login, person["PersonEmail"]));
                     Assert.AreEqual("Coordinator", person["PersonRole"]);
                 }
                 else
@@ -396,6 +414,29 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
                     Transform(context, context, Slideshow, values));
                 Assert.IsInstanceOfType(exception.InnerException, typeof(NotAvailableAtTargetException));
             }
+        }
+
+        [TestMethod]
+        public void SlideshowMapping_MissingTargetLibraryWarnsAndStillSkipsWithoutWriting()
+        {
+            using var source = CreateContext(SourceUrl);
+            using var target = CoreTestContext.Create(TargetUrl, (request, _) =>
+            {
+                Assert.AreEqual("GET", request.Method.Method, "Conversion must not migrate the library.");
+                return new System.Net.Http.HttpResponseMessage(HttpStatusCode.NotFound)
+                {
+                    Content = new System.Net.Http.StringContent("{\"error\":{\"code\":\"-1\",\"message\":\"List not found\"}}")
+                };
+            });
+            var observer = new Mock<ILogObserver>();
+            var exception = Assert.ThrowsException<TargetInvocationException>(() =>
+                Transform(source, target, Slideshow, SlideshowProperties(), observer.Object));
+            Assert.IsInstanceOfType(exception.InnerException, typeof(NotAvailableAtTargetException));
+            observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                entry.Message.Contains("Picture library slideshow skipped") &&
+                entry.Message.Contains(SourceLibraryId.ToString()) &&
+                entry.Message.Contains("Pictures") && entry.Message.Contains(TargetUrl) &&
+                entry.Message.Contains("same title") && entry.Message.Contains("does not migrate"))), Times.Once);
         }
 
         [TestMethod]
