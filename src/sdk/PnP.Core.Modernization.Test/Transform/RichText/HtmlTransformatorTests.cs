@@ -11,6 +11,20 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
     {
         private const string Indent = "<blockquote style='margin:0px 0px 0px 40px;border:none;padding:0px;'>";
 
+        [TestMethod]
+        public void Transform_PreservesFourthLevelHeadingsInThePageOutline()
+        {
+            const string html = "<h1>Guide</h1><h2>Setup</h2><h3>Steps</h3>" +
+                "<h4 id='first'><em>First</em></h4><p>Details</p><h4 id='spacer'>&nbsp;<br></h4><h4>Next</h4><h2>Summary</h2>";
+            using (var result = new HtmlParser().ParseDocument(new HtmlTransformator().Transform(html, false)))
+            {
+                CollectionAssert.AreEqual(new[] { "h2:Guide", "h3:Setup", "h4:Steps", "h5:First", "p:Details", "h5:Next", "h3:Summary" },
+                    result.QuerySelectorAll("h2,h3,h4,h5,p").Select(element => $"{element.LocalName}:{element.TextContent}").ToArray());
+                Assert.AreEqual("First", result.QuerySelector("h5 span#first em").TextContent);
+                Assert.IsNotNull(result.QuerySelector("div#spacer br"));
+            }
+        }
+
         [DataTestMethod]
         [DataRow("A plain text answer.")]
         [DataRow("Remove KeyContainer from the .inf file.<br>The system creates a unique container.")]
