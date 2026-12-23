@@ -99,7 +99,21 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
         }
 
         [DataTestMethod]
+        [DataRow(null)]
+        [DataRow("")]
+        [DataRow(" \t ")]
+        public void ContactMapping_UnassignedContactSkipsLookupAndProducesNoControl(string login)
+        {
+            using var context = CoreTestContext.Create(SourceUrl, (request, _) =>
+                throw new AssertFailedException($"Unexpected lookup: {request.RequestUri}"));
+
+            Assert.IsNull(Transform(context, context, WebParts.ContactField.Split(',')[0],
+                new Dictionary<string, string> { ["ContactLoginName"] = login }));
+        }
+
+        [DataTestMethod]
         [DataRow("contact")]
+        [DataRow("contact-no-address")]
         [DataRow("cached-upn")]
         [DataRow("cached-id")]
         public void UserLookup_LoadsTheUserInformationListBeforeQuerying(string lookup)
@@ -120,7 +134,8 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
                     return CoreTestContext.Json(new { value = new[] { new
                     {
                         Id = 7, Name = "i:0#.f|membership|lookup@contoso.com", Title = "Test contact",
-                        UserName = "lookup@contoso.com", EMail = "lookup@contoso.com",
+                        UserName = lookup == "contact-no-address" ? "" : "lookup@contoso.com",
+                        EMail = lookup == "contact-no-address" ? "" : "lookup@contoso.com",
                         JobTitle = "Coordinator", Department = "Workplace", WorkPhone = "555-0100", SipAddress = ""
                     } } });
                 }
@@ -132,11 +147,14 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
             }))
             {
                 Assert.IsFalse(context.Web.SiteUserInfoList.IsPropertyAvailable(list => list.Id));
-                if (lookup == "contact")
+                if (lookup == "contact" || lookup == "contact-no-address")
                 {
                     var functions = new BuiltIn(new PageTransformationInformation(null) { SkipUserMapping = true }, context);
-                    var person = functions.LookupPerson("i:0#.f|membership|lookup@contoso.com");
-                    Assert.AreEqual("lookup@contoso.com", person["PersonEmail"]);
+                    const string login = "i:0#.f|membership|lookup@contoso.com";
+                    var person = functions.LookupPerson(login);
+                    Assert.AreEqual(lookup == "contact" ? "lookup@contoso.com" : "", person["PersonEmail"]);
+                    Assert.AreEqual(lookup == "contact" ? "ValidUser" : "InvalidUser",
+                        functions.ContactSelector(login, person["PersonEmail"]));
                     Assert.AreEqual("Coordinator", person["PersonRole"]);
                 }
                 else

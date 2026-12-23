@@ -901,7 +901,8 @@ configure the page transformation engine to use the community script editor. You
           <Property Name="CacheTimeout" Type="integer" />
           <Property Name="ContactLoginName" Type="string" Functions="LookupPerson({ContactLoginName})"/>
         </Properties>
-        <Mappings Selector="UserExistsSelector({PersonEmail})">
+        <Mappings Selector="ContactSelector({ContactLoginName},{PersonEmail})">
+          <Mapping Name="Unassigned" Default="false" />
           <Mapping Name="ValidUser" Default="true">
             <ClientSideWebPart Type="People" Order="10" JsonControlData="&#123;&quot;serverProcessedContent&quot;&#58;&#123;&quot;htmlStrings&quot;&#58;&#123;&#125;,&quot;searchablePlainTexts&quot;&#58;&#123;&quot;title&quot;&#58;&quot;{Title}&quot;,&quot;persons[0].name&quot;&#58;&quot;{PersonName}&quot;,&quot;persons[0].email&quot;&#58;&quot;{PersonEmail}&quot;&#125;,&quot;imageSources&quot;&#58;&#123;&#125;,&quot;links&quot;&#58;&#123;&#125;&#125;,&quot;dataVersion&quot;&#58;&quot;1.2&quot;,&quot;properties&quot;&#58;&#123;&quot;layout&quot;&#58;1,&quot;persons&quot;&#58;[&#123;&quot;id&quot;&#58;&quot;{PersonEmail}&quot;,&quot;upn&quot;&#58;&quot;{PersonUPN}&quot;,&quot;role&quot;&#58;&quot;{PersonRole}&quot;,&quot;department&quot;&#58;&quot;{PersonDepartment}&quot;,&quot;phone&quot;&#58;&quot;{PersonPhone}&quot;,&quot;sip&quot;&#58;&quot;{PersonSip}&quot;&#125;]&#125;&#125;"/>
           </Mapping>

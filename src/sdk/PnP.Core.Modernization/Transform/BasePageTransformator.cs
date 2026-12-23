@@ -42,6 +42,14 @@ namespace PnP.Core.Modernization.Transform
         internal void SavePage(IPage page, string pageName, BaseTransformationInformation information,
             PnPContext context, Func<Uri, string> importExternalImage = null)
         {
+            // Classic wiki links are already anchors. SharePoint otherwise reparses literal brackets on save.
+            static string PreserveLiteralBrackets(string html) => html?.Replace("[[", "&#91;&#91;").Replace("]]", "&#93;&#93;");
+
+            foreach (var part in page.Controls.OfType<IPageText>())
+            {
+                part.Text = PreserveLiteralBrackets(part.Text);
+            }
+
             // A saved page ID is needed for SharePoint to select and retain the page-owned asset folder.
             page.Save(pageName);
             var textParts = page.Controls.OfType<IPageText>()
@@ -67,7 +75,7 @@ namespace PnP.Core.Modernization.Transform
                 var updated = functions.TransformInlineImages(part.Text, externalImagesOnly: true, importExternalImage: importExternalImage);
                 if (!string.Equals(updated, part.Text, StringComparison.Ordinal))
                 {
-                    part.Text = updated;
+                    part.Text = PreserveLiteralBrackets(updated);
                     changed = true;
                 }
             }
