@@ -39,6 +39,41 @@ namespace PnP.Core.Modernization.Transform
 
         #region Helper methods
 
+        internal bool StampAndPublishPage(PnPContext context, IFile savedTargetPage, BaseTransformationInformation information)
+        {
+            // Creation metadata and news publication are handled at the end of the transformation.
+            bool publishImmediately = information.PublishCreatedPage &&
+                !information.KeepPageCreationModificationInformation && !information.PostAsNews;
+            string warning = publishImmediately
+                ? LogStrings.Warning_PageVersionStampPublicationSkipped
+                : LogStrings.Warning_PageVersionStamp;
+            try
+            {
+                IFile targetPageFile = context.Web.GetFileByServerRelativeUrl(savedTargetPage.ServerRelativeUrl,
+                    file => file.Properties, file => file.ServerRelativeUrl);
+                targetPageFile.Properties["sharepointpnp_pagemodernization"] = version;
+                targetPageFile.Properties.Update();
+
+                if (publishImmediately)
+                {
+                    warning = LogStrings.Warning_PagePublication;
+                    targetPageFile.Publish(LogStrings.PublishMessage);
+                }
+
+                warning = LogStrings.Warning_PageItemReload;
+                savedTargetPage.ListItemAllFields.LoadBatch();
+                context.Execute();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                var errorMessage = ex is ServiceException serviceException && serviceException.Error is ServiceError serviceError &&
+                    !string.IsNullOrEmpty(serviceError.Message) ? serviceError.Message : ex.Message;
+                LogWarning(string.Format(warning, errorMessage), LogStrings.Heading_ArticlePageHandling);
+                return false;
+            }
+        }
+
         internal void SavePage(IPage page, string pageName, BaseTransformationInformation information,
             PnPContext context, Func<Uri, string> importExternalImage = null)
         {

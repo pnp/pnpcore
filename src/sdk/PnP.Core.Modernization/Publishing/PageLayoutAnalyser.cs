@@ -81,9 +81,9 @@ namespace PnP.Core.Modernization.Publishing
             // part can be used in point 2 for customers to generate a starting layout mapping file which they then can edit
             // Don't assume that you are in a top level site, you maybe in a sub site
 
-            IListItemCollection spPageLayouts = GetAllPageLayouts();
+            var spPageLayouts = GetAllPageLayouts();
 
-            if (spPageLayouts != null)
+            if (spPageLayouts.Count > 0)
             {
                 foreach (IListItem layout in spPageLayouts)
                 {
@@ -146,6 +146,12 @@ namespace PnP.Core.Modernization.Publishing
 
                 // Load content type fields in memory once
                 IFieldCollection contentTypeFields = LoadContentTypeFields(assocContentTypeParts[1]);
+                if (contentTypeFields == null)
+                {
+                    LogWarning(string.Format(LogStrings.Warning_MissingLayoutContentType,
+                        pageLayoutItem[Constants.FileLeafRefField], assocContentTypeParts[1]), LogStrings.Heading_PageLayoutAnalyser);
+                    return null;
+                }
 
                 // Extact page header
                 var extractedHeader = ExtractPageHeaderFromPageLayoutAssociatedContentType(contentTypeFields);
@@ -302,12 +308,11 @@ namespace PnP.Core.Modernization.Publishing
         /// <summary>
         /// Determines the page layouts in the current web
         /// </summary>
-        internal IListItemCollection GetAllPageLayouts()
+        internal IReadOnlyList<IListItem> GetAllPageLayouts()
         {
             try
             {
                 var masterPageGallery = _siteCollContext.Web.Lists.AsQueryable().First(l => l.TemplateType == ListTemplateType.MasterPageCatalog);
-                masterPageGallery.LoadBatch(x => x.RootFolder.QueryProperties(f => f.ServerRelativeUrl));
 
                 CamlQueryOptions query = new CamlQueryOptions
                 {
@@ -344,32 +349,31 @@ namespace PnP.Core.Modernization.Publishing
                         $"</Query>" +
                         $"<ViewFields>" +
                             $"<FieldRef Name='{Constants.PublishingAssociatedContentTypeField}' />" +
-                            $"<FieldRef Name='PublishingHidden' />" +
-                            $"<FieldRef Name='Title' />" +
+                            $"<FieldRef Name='{Constants.FileLeafRefField}' />" +
+                            $"<FieldRef Name='{Constants.FileRefField}' />" +
                         $"</ViewFields>" +
+                        $"<RowLimit Paged='TRUE'>500</RowLimit>" +
                       $"</View>"
                 };
 
-                IListItemCollection galleryItems = masterPageGallery.GetItems(query);
-                masterPageGallery.LoadBatch();
-                foreach (var item in galleryItems.AsRequested())
+                // REST omits native publishing fields. Use only this query's rows, not the cumulative list collection.
+                var galleryItems = new List<IListItem>();
+                do
                 {
-                    item.LoadBatch(i => i.File.QueryProperties(f => f.ServerRelativeUrl));
+                    var result = masterPageGallery.LoadItemsByCamlQueryViaCsom(query);
+                    galleryItems.AddRange(result.Items);
+                    query.PagingInfo = result.PagingInfo;
                 }
+                while (!string.IsNullOrEmpty(query.PagingInfo));
 
-                _siteCollContext.Execute();
-
-                var galleryItemsCount = galleryItems.Length;
-                LogInfo(String.Format(LogStrings.AnalyserFoundItems, galleryItemsCount), LogStrings.Heading_PageLayoutAnalyser);
-
-                return galleryItemsCount > 0 ? galleryItems : null;
-
-            }catch(Exception ex)
+                LogInfo(String.Format(LogStrings.AnalyserFoundItems, galleryItems.Count), LogStrings.Heading_PageLayoutAnalyser);
+                return galleryItems;
+            }
+            catch (Exception ex)
             {
                 LogError(LogStrings.Error_AnalyserCouldNotFindLayouts, LogStrings.Heading_PageLayoutAnalyser, ex);
+                throw;
             }
-
-            return null;
         }
 
         /// <summary>
@@ -452,9 +456,7 @@ namespace PnP.Core.Modernization.Publishing
 
             try
             {
-                pageLayout.EnsureProperties(o => o.File.QueryProperties(f => f.ServerRelativeUrl));
-                var fileUrl = pageLayout.File.ServerRelativeUrl;
-                string fileHtml = LoadPageLayoutFile(fileUrl);
+                string fileHtml = LoadPageLayoutFile(pageLayout);
 
                 using (var document = this.parser.ParseDocument(fileHtml))
                 {
@@ -506,9 +508,7 @@ namespace PnP.Core.Modernization.Publishing
             try
             {
                 // Data from SharePoint
-                pageLayout.EnsureProperties(o => o.File.QueryProperties(f => f.ServerRelativeUrl));
-                var fileUrl = pageLayout.File.ServerRelativeUrl;
-                var fileHtml = LoadPageLayoutFile(fileUrl);
+                var fileHtml = LoadPageLayoutFile(pageLayout);
 
                 // replace cdata tags to 'fool' AngleSharp
                 fileHtml = fileHtml.Replace("<![CDATA[", "<encodeddata>");
@@ -696,8 +696,15 @@ namespace PnP.Core.Modernization.Publishing
         #endregion
 
         #region Helper methods
-        private string LoadPageLayoutFile(string fileUrl)
+        private string LoadPageLayoutFile(IListItem pageLayout)
         {
+            pageLayout.Values.TryGetValue(Constants.FileRefField, out var fileRef);
+            string fileUrl = fileRef?.ToString();
+            if (string.IsNullOrEmpty(fileUrl))
+            {
+                pageLayout.EnsureProperties(o => o.File.QueryProperties(f => f.ServerRelativeUrl));
+                fileUrl = pageLayout.File.ServerRelativeUrl;
+            }
 
             // Try to get from cache
             if (_pageLayoutFileCache.TryGetValue(fileUrl, out string fileContentsFromCache))
@@ -733,8 +740,8 @@ namespace PnP.Core.Modernization.Publishing
                 var queryContentTypeId = "0x" + contentTypeId.Substring(2).ToUpperInvariant();
                 IContentType cType = _siteCollContext.Web.ContentTypes
                     .QueryProperties(type => type.Fields)
-                    .First(type => type.StringId == queryContentTypeId);
-                IFieldCollection spFields = cType.Fields;
+                    .FirstOrDefault(type => type.StringId == queryContentTypeId);
+                IFieldCollection spFields = cType?.Fields;
 
                 // Add to cache
                 _contentTypeFieldCache.Add(contentTypeId, spFields);

@@ -40,7 +40,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
 
                 //This will need option for target output location
                 Assert.IsNotNull(result);
-                Assert.IsTrue(result.AsRequested().Any());
+                Assert.IsTrue(result.Any());
 
             }
         }

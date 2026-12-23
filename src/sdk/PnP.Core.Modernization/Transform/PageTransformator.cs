@@ -912,33 +912,7 @@ namespace PnP.Core.Modernization.Transform
                 #region Page Publishing
                 // Tag the file with a page modernization version stamp
                 string serverRelativePathForModernPage = savedTargetPage.ServerRelativeUrl;
-                bool pageListItemWasReloaded = false;
-                try
-                {
-                    IFile targetPageFile = context.Web.GetFileByServerRelativeUrl(serverRelativePathForModernPage);
-                    targetPageFile.LoadBatch(p => p.Properties);
-                    targetPageFile.Properties["sharepointpnp_pagemodernization"] = this.version;
-                    targetPageFile.Update();
-
-                    if (!pageTransformationInformation.KeepPageCreationModificationInformation &&
-                        !pageTransformationInformation.PostAsNews &&
-                        pageTransformationInformation.PublishCreatedPage)
-                    {
-                        // Try to publish, if publish is not needed/possible (e.g. when no minor/major versioning set) then this will return an error that we'll be ignoring
-                        targetPageFile.Publish(LogStrings.PublishMessage);
-                    }
-
-                    // Ensure we've the most recent page list item loaded, must be last statement before calling ExecuteQuery
-                    savedTargetPage.ListItemAllFields.LoadBatch();
-                    // Send both the property update and publish as a single operation to SharePoint
-                    context.Execute();
-                    pageListItemWasReloaded = true;
-                }
-                catch (Exception)
-                {
-                    // Eat exceptions as this is not critical for the generated page
-                    LogWarning(LogStrings.Warning_NonCriticalErrorDuringVersionStampAndPublish, LogStrings.Heading_ArticlePageHandling);
-                }
+                bool pageListItemWasReloaded = StampAndPublishPage(context, savedTargetPage, pageTransformationInformation);
 
                 // Update flags field to indicate this is a "migrated" page
                 try

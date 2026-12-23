@@ -119,6 +119,10 @@
         #region Warning messages
 
         public const string Warning_NonCriticalErrorDuringVersionStampAndPublish = "Page could not be published as versioning is not enabled or version stamp could not be set.";
+        internal const string Warning_PageVersionStamp = "Could not set the non-critical page modernization version stamp. Returned error: {0}";
+        internal const string Warning_PageVersionStampPublicationSkipped = "Requested publication was not attempted. " + Warning_PageVersionStamp;
+        internal const string Warning_PagePublication = "Could not complete the non-critical explicit publication. Check the destination page's publication status before retrying. Returned error: {0}. If this error states that the target page library requires minor versions, enable minor versioning and retry.";
+        internal const string Warning_PageItemReload = "Could not complete the non-critical page item reload. Returned error: {0}";
         public const string Warning_NonCriticalErrorDuringPublishingPageVersionStampAndPublish = "Could not complete the non-critical page modernization version stamp, explicit publication or page item reload. The page might still be published. Check the destination page's publication status before retrying. Returned error: {0}. If this error states that the target page library requires minor versions, enable minor versioning and retry.";
         public const string Warning_NonCriticalErrorDuringPublish = "There was a non critical issue during page update/publish. Returned error message: {0}";
         public const string Warning_PostingAPageAsNewsRequiresPagePublishing = "Posting a page as news requires the page to be published. Turning on the PublishCreatedPage flag.";
@@ -126,6 +130,7 @@
         public const string Warning_FieldNotFoundInSourcePage = "You specified field {0} in your page layout mapping, but that field is not available in the source page.";
         public const string Warning_FieldNotFoundInTargetPage = "You specified field {0} in your page layout mapping, but that field is not available in the target page.";
         public const string Warning_PageLayoutsCannotBeDetermined = "Page layout could not be determined by the publishing page.";
+        internal const string Warning_MissingLayoutContentType = "Skipped page layout '{0}' because its associated content type '{1}' was not found in the site collection.";
         public const string Warning_PageHeaderAuthorNotSet = "The page author header could not be set. Error = {0}.";
         public const string Warning_UserIsNotResolving = "User {0} can't be found, skipped assigning this user. Error: {1}";
         public const string Warning_UserIsNotMappedOrResolving = "User {0} can't be found, skipped assigning this user to field {1}";
