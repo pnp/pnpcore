@@ -41,7 +41,12 @@ namespace PnP.Core.Modernization.Transform
 
         internal bool StampAndPublishPage(PnPContext context, IFile savedTargetPage, BaseTransformationInformation information)
         {
-            string warning = LogStrings.Warning_PageVersionStamp;
+            // Creation metadata and news publication are handled at the end of the transformation.
+            bool publishImmediately = information.PublishCreatedPage &&
+                !information.KeepPageCreationModificationInformation && !information.PostAsNews;
+            string warning = publishImmediately
+                ? LogStrings.Warning_PageVersionStampPublicationSkipped
+                : LogStrings.Warning_PageVersionStamp;
             try
             {
                 IFile targetPageFile = context.Web.GetFileByServerRelativeUrl(savedTargetPage.ServerRelativeUrl,
@@ -49,10 +54,7 @@ namespace PnP.Core.Modernization.Transform
                 targetPageFile.Properties["sharepointpnp_pagemodernization"] = version;
                 targetPageFile.Properties.Update();
 
-                // Creation metadata and news publication are handled at the end of the transformation.
-                if (!information.KeepPageCreationModificationInformation &&
-                    !information.PostAsNews &&
-                    information.PublishCreatedPage)
+                if (publishImmediately)
                 {
                     warning = LogStrings.Warning_PagePublication;
                     targetPageFile.Publish(LogStrings.PublishMessage);

@@ -40,6 +40,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                 Assert.IsFalse(transformator.StampAndPublishPage(context, fixture.SavedPage,
                     new PublishingPageTransformationInformation(null) { PublishCreatedPage = true }));
 
+                bool publicationSkipped = failure == "lookup" || failure == "stamp" || failure == "client";
                 observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
                     entry.Heading == LogStrings.Heading_ArticlePageHandling &&
                     entry.Message.Contains(errorMessage) &&
@@ -47,7 +48,8 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                     entry.Message.Contains("Check the destination page's publication status") == (failure == "publish") &&
                     entry.Message.Contains("If this error states") == (failure == "publish") &&
                     entry.Message.Contains("page item reload") == (failure == "reload") &&
-                    entry.Message.Contains("version stamp") == (failure != "publish" && failure != "reload") &&
+                    entry.Message.Contains("version stamp") == publicationSkipped &&
+                    entry.Message.Contains("Requested publication was not attempted") == publicationSkipped &&
                     !entry.Message.Contains("Page could not be published") &&
                     !entry.Message.Contains("one request"))), Times.Once);
                 observer.Verify(log => log.Error(It.IsAny<LogEntry>()), Times.Never);
@@ -58,9 +60,12 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
         }
 
         [DataTestMethod]
-        [DataRow(null)]
-        [DataRow("stamp")]
-        public void ArticleDraftUpdatesFilePropertiesWithoutAttemptingPublication(string failure)
+        [DataRow(null, false, false, false)]
+        [DataRow("stamp", false, false, false)]
+        [DataRow("stamp", true, true, false)]
+        [DataRow("stamp", true, false, true)]
+        public void ArticleDraftOrDeferredPublicationDoesNotReportSkippedPublication(
+            string failure, bool publish, bool keepCreationInformation, bool postAsNews)
         {
             var fixture = new PublishingFixture { Failure = failure, ErrorMessage = "Property bag access denied" };
             using var context = fixture.CreateContext();
@@ -69,7 +74,12 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
             transformator.RegisterObserver(observer.Object);
 
             var reloaded = transformator.StampAndPublishPage(context, fixture.SavedPage,
-                new PageTransformationInformation(null) { PublishCreatedPage = false });
+                new PageTransformationInformation(null)
+                {
+                    PublishCreatedPage = publish,
+                    KeepPageCreationModificationInformation = keepCreationInformation,
+                    PostAsNews = postAsNews
+                });
 
             Assert.AreEqual(failure == null, reloaded);
             Assert.AreEqual(1, fixture.StampRequests);
@@ -79,7 +89,8 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
             if (failure != null)
             {
                 observer.Verify(log => log.Warning(It.Is<LogEntry>(entry => entry.Message.Contains("version stamp") &&
-                    entry.Message.Contains(fixture.ErrorMessage) && !entry.Message.Contains("publish"))), Times.Once);
+                    entry.Message.Contains(fixture.ErrorMessage) && !entry.Message.Contains("publish") &&
+                    !entry.Message.Contains("publication"))), Times.Once);
             }
         }
 

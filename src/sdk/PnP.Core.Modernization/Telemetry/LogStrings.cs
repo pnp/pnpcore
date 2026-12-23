@@ -120,6 +120,7 @@
 
         public const string Warning_NonCriticalErrorDuringVersionStampAndPublish = "Page could not be published as versioning is not enabled or version stamp could not be set.";
         internal const string Warning_PageVersionStamp = "Could not set the non-critical page modernization version stamp. Returned error: {0}";
+        internal const string Warning_PageVersionStampPublicationSkipped = "Requested publication was not attempted. " + Warning_PageVersionStamp;
         internal const string Warning_PagePublication = "Could not complete the non-critical explicit publication. Check the destination page's publication status before retrying. Returned error: {0}. If this error states that the target page library requires minor versions, enable minor versioning and retry.";
         internal const string Warning_PageItemReload = "Could not complete the non-critical page item reload. Returned error: {0}";
         public const string Warning_NonCriticalErrorDuringPublishingPageVersionStampAndPublish = "Could not complete the non-critical page modernization version stamp, explicit publication or page item reload. The page might still be published. Check the destination page's publication status before retrying. Returned error: {0}. If this error states that the target page library requires minor versions, enable minor versioning and retry.";
