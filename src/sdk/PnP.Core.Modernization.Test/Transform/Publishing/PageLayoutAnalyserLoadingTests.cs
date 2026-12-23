@@ -8,6 +8,7 @@ using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using PnP.Core.Modernization.Publishing;
+using PnP.Core.Modernization.Telemetry;
 
 namespace PnP.Core.Modernization.Tests.Transform.Publishing
 {
@@ -15,6 +16,84 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
     [TestCategory("Offline")]
     public class PageLayoutAnalyserLoadingTests
     {
+        [TestMethod]
+        public void MissingAssociatedContentTypeIdentifiesSkippedLayout()
+        {
+            using var context = CoreTestContext.Create(respond: (request, _) =>
+            {
+                StringAssert.EndsWith(request.RequestUri.AbsolutePath.ToLowerInvariant(), "/contenttypes");
+                return CoreTestContext.Json(new { value = Array.Empty<object>() });
+            });
+            var item = CoreTestContext.Item(context);
+            item[Constants.FileLeafRefField] = "Unresolved.aspx";
+            item[Constants.PublishingAssociatedContentTypeField] = ";#Missing;#0x0101;#";
+            var observer = new Mock<ILogObserver>();
+            var analyser = new PageLayoutAnalyser(context, new[] { observer.Object });
+
+            Assert.IsNull(analyser.AnalysePageLayout(item));
+            observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                entry.Message.Contains("Unresolved.aspx") && entry.Message.Contains("0x0101"))), Times.Once);
+            observer.Verify(log => log.Error(It.IsAny<LogEntry>()), Times.Never);
+        }
+
+        [TestMethod]
+        public void GalleryAnalysisLoadsNativeLayoutFieldsAcrossCamlPages()
+        {
+            var galleryId = Guid.NewGuid();
+            const string association = ";#Custom Page;#0x0101;#";
+            const string cursor = "Paged=TRUE&p_ID=7";
+            int reads = 0;
+            using var context = CoreTestContext.Create(respond: (request, body) =>
+            {
+                var path = request.RequestUri.AbsolutePath;
+                if (path.EndsWith("/lists", StringComparison.OrdinalIgnoreCase))
+                {
+                    return CoreTestContext.Json(new { value = new[] { new { Id = galleryId, BaseTemplate = 116 } } });
+                }
+                if (path.EndsWith("/client.svc/ProcessQuery", StringComparison.OrdinalIgnoreCase))
+                {
+                    var xml = XDocument.Parse(body);
+                    var properties = xml.Descendants().Where(e => e.Name.LocalName == "Property");
+                    var view = XElement.Parse(properties.Single(e => (string)e.Attribute("Name") == "ViewXml").Value);
+                    Assert.AreEqual("RecursiveAll", (string)view.Attribute("Scope"));
+                    CollectionAssert.IsSubsetOf(new[] { "FileLeafRef", "FileRef", "PublishingAssociatedContentType" },
+                        view.Element("ViewFields").Elements("FieldRef").Select(f => (string)f.Attribute("Name")).ToArray());
+                    Assert.AreEqual(reads == 0 ? null : cursor,
+                        properties.SingleOrDefault(e => (string)e.Attribute("Name") == "PagingInfo")?.Value);
+                    var queryId = (int)xml.Descendants().Single(e => e.Name.LocalName == "Query" && e.Attribute("Id") != null).Attribute("Id");
+                    string name = ++reads == 1 ? "EnterpriseWiki.aspx" : "Custom.aspx";
+                    return CoreTestContext.Json(new object[]
+                    {
+                        new { ErrorInfo = (object)null, TraceCorrelationId = Guid.NewGuid() }, queryId,
+                        new
+                        {
+                            ListItemCollectionPosition = reads == 1 ? new { PagingInfo = cursor } : null,
+                            _Child_Items_ = new[] { new { Id = reads + 6, FileLeafRef = name,
+                                FileRef = "/sites/test/_catalogs/masterpage/" + name, PublishingAssociatedContentType = association } }
+                        }
+                    });
+                }
+                if (path.Contains(galleryId.ToString(), StringComparison.OrdinalIgnoreCase))
+                {
+                    var fields = new[]
+                    {
+                        new { Id = Guid.NewGuid(), InternalName = "PublishingAssociatedContentType", TypeAsString = "ContentTypeId", FieldTypeKind = 25 },
+                        new { Id = Guid.NewGuid(), InternalName = "FileLeafRef", TypeAsString = "File", FieldTypeKind = 18 },
+                        new { Id = Guid.NewGuid(), InternalName = "FileRef", TypeAsString = "Lookup", FieldTypeKind = 7 }
+                    };
+                    return CoreTestContext.Json(new { Id = galleryId, Fields = fields });
+                }
+                throw new InvalidOperationException($"Unexpected gallery request: {request.RequestUri}");
+            });
+
+            var layouts = new PageLayoutAnalyser(context).GetAllPageLayouts();
+
+            CollectionAssert.AreEqual(new[] { "EnterpriseWiki.aspx", "Custom.aspx" },
+                layouts.Select(layout => layout[Constants.FileLeafRefField]).ToArray());
+            Assert.AreEqual(association, layouts[1][Constants.PublishingAssociatedContentTypeField]);
+            Assert.IsFalse(context.HasPendingRequests);
+        }
+
         [DataTestMethod]
         [DataRow(false, false, "<%@ Register")]
         [DataRow(true, false, "<%@Register")]

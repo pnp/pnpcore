@@ -44,14 +44,42 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                     entry.Heading == LogStrings.Heading_ArticlePageHandling &&
                     entry.Message.Contains(errorMessage) &&
                     entry.Message.Contains("non-critical") &&
-                    entry.Message.Contains("Check the destination page's publication status") &&
-                    entry.Message.Contains("If this error states") &&
+                    entry.Message.Contains("Check the destination page's publication status") == (failure == "publish") &&
+                    entry.Message.Contains("If this error states") == (failure == "publish") &&
+                    entry.Message.Contains("page item reload") == (failure == "reload") &&
+                    entry.Message.Contains("version stamp") == (failure != "publish" && failure != "reload") &&
                     !entry.Message.Contains("Page could not be published") &&
                     !entry.Message.Contains("one request"))), Times.Once);
                 observer.Verify(log => log.Error(It.IsAny<LogEntry>()), Times.Never);
                 Assert.AreEqual(failure == "lookup" || failure == "client" ? 0 : 1, fixture.StampRequests);
                 Assert.AreEqual(failure == "publish" || failure == "reload" ? 1 : 0, fixture.PublishRequests);
                 Assert.AreEqual(failure == "reload" ? 1 : 0, fixture.ReloadRequests);
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow(null)]
+        [DataRow("stamp")]
+        public void ArticleDraftUpdatesFilePropertiesWithoutAttemptingPublication(string failure)
+        {
+            var fixture = new PublishingFixture { Failure = failure, ErrorMessage = "Property bag access denied" };
+            using var context = fixture.CreateContext();
+            var transformator = new PageTransformator(context, new PageTransformation());
+            var observer = new Mock<ILogObserver>();
+            transformator.RegisterObserver(observer.Object);
+
+            var reloaded = transformator.StampAndPublishPage(context, fixture.SavedPage,
+                new PageTransformationInformation(null) { PublishCreatedPage = false });
+
+            Assert.AreEqual(failure == null, reloaded);
+            Assert.AreEqual(1, fixture.StampRequests);
+            Assert.AreEqual(0, fixture.PublishRequests);
+            Assert.AreEqual(failure == null ? 1 : 0, fixture.ReloadRequests);
+            observer.Verify(log => log.Warning(It.IsAny<LogEntry>()), Times.Exactly(failure == null ? 0 : 1));
+            if (failure != null)
+            {
+                observer.Verify(log => log.Warning(It.Is<LogEntry>(entry => entry.Message.Contains("version stamp") &&
+                    entry.Message.Contains(fixture.ErrorMessage) && !entry.Message.Contains("publish"))), Times.Once);
             }
         }
 

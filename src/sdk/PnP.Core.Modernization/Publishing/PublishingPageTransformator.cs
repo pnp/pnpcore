@@ -694,37 +694,6 @@ namespace PnP.Core.Modernization.Publishing
         }
 
         #region Helper methods
-        internal bool StampAndPublishPage(PnPContext context, IFile savedTargetPage, PublishingPageTransformationInformation information)
-        {
-            try
-            {
-                IFile targetPageFile = context.Web.GetFileByServerRelativeUrl(savedTargetPage.ServerRelativeUrl,
-                    file => file.Properties, file => file.ServerRelativeUrl);
-                targetPageFile.Properties["sharepointpnp_pagemodernization"] = this.version;
-                targetPageFile.Properties.Update();
-
-                // Creation metadata and news publication are handled at the end of the transformation.
-                if (!information.KeepPageCreationModificationInformation &&
-                    !information.PostAsNews &&
-                    information.PublishCreatedPage)
-                {
-                    targetPageFile.Publish(LogStrings.PublishMessage);
-                }
-
-                savedTargetPage.ListItemAllFields.LoadBatch();
-                context.Execute();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                var errorMessage = ex is ServiceException serviceException && serviceException.Error is ServiceError serviceError &&
-                    !string.IsNullOrEmpty(serviceError.Message) ? serviceError.Message : ex.Message;
-                LogWarning(string.Format(LogStrings.Warning_NonCriticalErrorDuringPublishingPageVersionStampAndPublish, errorMessage),
-                    LogStrings.Heading_ArticlePageHandling);
-                return false;
-            }
-        }
-
         internal PublishingPageTransformation GetPublishingModel(PublishingPageTransformationInformation information)
         {
             return information.EnableEnterpriseWikiCapabilities ? enterpriseWikiPublishingPageTransformation : publishingPageTransformation;
