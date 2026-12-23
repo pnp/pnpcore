@@ -75344,6 +75344,19 @@ references:
   isSpec: "True"
   fullName: PnP.Core.Modernization.Functions.BuiltIn.PageViewerToEmbedProperties
   nameWithType: BuiltIn.PageViewerToEmbedProperties
+- uid: PnP.Core.Modernization.Functions.BuiltIn.PictureLibrarySlideshowCrossSiteCheck(System.Guid)
+  name: PictureLibrarySlideshowCrossSiteCheck(Guid)
+  href: api/PnP.Core.Modernization.Functions.BuiltIn.html#PnP_Core_Modernization_Functions_BuiltIn_PictureLibrarySlideshowCrossSiteCheck_System_Guid_
+  commentId: M:PnP.Core.Modernization.Functions.BuiltIn.PictureLibrarySlideshowCrossSiteCheck(System.Guid)
+  fullName: PnP.Core.Modernization.Functions.BuiltIn.PictureLibrarySlideshowCrossSiteCheck(System.Guid)
+  nameWithType: BuiltIn.PictureLibrarySlideshowCrossSiteCheck(Guid)
+- uid: PnP.Core.Modernization.Functions.BuiltIn.PictureLibrarySlideshowCrossSiteCheck*
+  name: PictureLibrarySlideshowCrossSiteCheck
+  href: api/PnP.Core.Modernization.Functions.BuiltIn.html#PnP_Core_Modernization_Functions_BuiltIn_PictureLibrarySlideshowCrossSiteCheck_
+  commentId: Overload:PnP.Core.Modernization.Functions.BuiltIn.PictureLibrarySlideshowCrossSiteCheck
+  isSpec: "True"
+  fullName: PnP.Core.Modernization.Functions.BuiltIn.PictureLibrarySlideshowCrossSiteCheck
+  nameWithType: BuiltIn.PictureLibrarySlideshowCrossSiteCheck
 - uid: PnP.Core.Modernization.Functions.BuiltIn.PictureLibrarySlideshowToImageGalleryProperties(System.Guid,System.String,System.Int32,System.Boolean,System.Guid,System.String,System.String,System.Int32)
   name: PictureLibrarySlideshowToImageGalleryProperties(Guid, string, int, bool, Guid, string, string, int)
   href: api/PnP.Core.Modernization.Functions.BuiltIn.html#PnP_Core_Modernization_Functions_BuiltIn_PictureLibrarySlideshowToImageGalleryProperties_System_Guid_System_String_System_Int32_System_Boolean_System_Guid_System_String_System_String_System_Int32_
