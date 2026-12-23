@@ -358,6 +358,8 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
         [DataRow("alt='icon' role='presentation'")]
         [DataRow("alt='icon' role='none'")]
         [DataRow("alt='icon' aria-hidden='true'")]
+        [DataRow("alt='icon' hidden")]
+        [DataRow("alt='icon' hidden='false' src=' '")]
         public void Transform_DecorativeSourcelessImageDoesNotAddText(string attributes)
         {
             Assert.AreEqual("<p>Before after</p>",

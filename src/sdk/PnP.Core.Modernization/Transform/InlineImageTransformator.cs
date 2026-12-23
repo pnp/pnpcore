@@ -111,6 +111,7 @@ namespace PnP.Core.Modernization.Transform
                         var alt = image.GetAttribute("alt");
                         var role = image.GetAttribute("role");
                         if (string.IsNullOrWhiteSpace(alt) ||
+                            image.HasAttribute("hidden") ||
                             string.Equals(role, "presentation", StringComparison.OrdinalIgnoreCase) ||
                             string.Equals(role, "none", StringComparison.OrdinalIgnoreCase) ||
                             string.Equals(image.GetAttribute("aria-hidden"), "true", StringComparison.OrdinalIgnoreCase))

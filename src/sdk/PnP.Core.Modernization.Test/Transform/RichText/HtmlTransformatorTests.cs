@@ -12,6 +12,24 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
         private const string Indent = "<blockquote style='margin:0px 0px 0px 40px;border:none;padding:0px;'>";
 
         [TestMethod]
+        public void Transform_LeadingFourthLevelHeadingSerializesWithoutExtraParagraphs()
+        {
+            using var context = CoreTestContext.Create(respond: (_, _) => CoreTestContext.Json(new
+            {
+                value = new[] { new { Id = System.Guid.NewGuid(), BaseTemplate = 119, Title = "Site Pages" } }
+            }));
+            var page = context.Web.NewPage();
+            var text = new HtmlTransformator().Transform("<h4>First</h4>", false);
+            page.AddControl(page.NewTextPart(text));
+
+            // Page.ToHtml is not exposed on IPage. Exercise the save serializer without saving a page.
+            var canvas = (string)page.GetType().GetMethod("ToHtml").Invoke(page, null);
+            StringAssert.Contains(canvas, "<div data-sp-rte=\"\"><h5>First</h5></div>");
+            using var document = new HtmlParser().ParseDocument(canvas);
+            Assert.AreEqual("<h5>First</h5>", document.QuerySelector("[data-sp-rte]").InnerHtml);
+        }
+
+        [TestMethod]
         public void Transform_PreservesFourthLevelHeadingsInThePageOutline()
         {
             const string html = "<h1>Guide</h1><h2>Setup</h2><h3>Steps</h3>" +
