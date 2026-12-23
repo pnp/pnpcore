@@ -1695,13 +1695,15 @@ namespace PnP.Core.Modernization.Functions
                 foreach (var anchor in document.QuerySelectorAll("a[href]"))
                 {
                     var url = anchor.GetAttribute("href");
-                    var assetPath = ReturnServerRelativePath(url);
+                    var suffixIndex = url.IndexOfAny(new[] { '?', '#' });
+                    var suffix = suffixIndex < 0 ? "" : url.Substring(suffixIndex);
+                    var assetPath = ReturnServerRelativePath(suffixIndex < 0 ? url : url.Substring(0, suffixIndex));
                     if (assetTransfer != null && assetTransfer.ValidateAssetInSupportedLocation(assetPath))
                     {
                         var transferred = assetTransfer.TransferAsset(assetPath, this.clientSidePage?.PageTitle);
-                        if (!string.IsNullOrEmpty(transferred))
+                        if (!string.IsNullOrEmpty(transferred) && !string.Equals(transferred, assetPath, StringComparison.Ordinal))
                         {
-                            anchor.SetAttribute("href", transferred);
+                            anchor.SetAttribute("href", string.Join("/", transferred.Split('/').Select(Uri.EscapeDataString)) + suffix);
                         }
                         // A failed transfer must not rewrite the retained source link to a nonexistent target.
                         continue;

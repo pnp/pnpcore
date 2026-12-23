@@ -133,7 +133,9 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
         {
             var asset = new AssetTransferredEntity
             {
-                SourceAssetUrl = SourcePath, TargetAssetFolderUrl = TargetFolder, TargetAssetTransferredUrl = TargetPath
+                SourceAssetUrl = new Uri(new Uri(SourceUrl), SourcePath).AbsoluteUri,
+                TargetAssetFolderUrl = new Uri(new Uri(TargetUrl), TargetFolder).AbsoluteUri,
+                TargetAssetTransferredUrl = TargetPath
             };
             CacheManager.Instance.AddAssetTransferredEntity(asset);
             try

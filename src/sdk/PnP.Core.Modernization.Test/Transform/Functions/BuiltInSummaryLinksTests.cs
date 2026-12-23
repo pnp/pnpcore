@@ -2,6 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
+using System.Reflection;
+using System.Text;
+using System.Text.RegularExpressions;
 using AngleSharp.Html.Parser;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -313,6 +317,322 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
                 using var document = new HtmlParser().ParseDocument(output);
                 Assert.AreEqual(crossSite ? transferred : original, document.QuerySelector("a").GetAttribute("href"));
                 StringAssert.Contains(document.QuerySelector("li").TextContent, "Accessible arrival");
+            }
+        }
+
+        [TestMethod]
+        public void TextMapping_UncachedSameNameAssetsKeepDistinctContentsAndReuseOnlyTheSameSource()
+        {
+            using var fixture = new SummaryAssetFixture();
+            var first = fixture.AddSource("A/logo.png", "first image");
+            var second = fixture.AddSource("B/logo.png", "different image");
+            var observer = new Mock<ILogObserver>();
+
+            var links = fixture.Convert(Link("First", first) + Link("Second", second) + Link("Again", first), observer);
+
+            Assert.AreNotEqual(links[0], links[1]);
+            Assert.AreEqual(links[0], links[2]);
+            fixture.AssertContents(links[0], "first image");
+            fixture.AssertContents(links[1], "different image");
+            Assert.AreEqual(2, fixture.Downloads);
+            Assert.AreEqual(3, fixture.Uploads);
+            observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                entry.Message.Contains("already exists") && entry.Message.Contains("without overwriting"))), Times.Once);
+        }
+
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void TextMapping_SameTitleDraftAndRacingUploadCannotOverwriteUnownedAsset(bool race)
+        {
+            using var fixture = new SummaryAssetFixture();
+            var source = fixture.AddSource("new/logo.png", "new image");
+            if (race)
+            {
+                fixture.RaceOnNextUpload = true;
+            }
+            else
+            {
+                fixture.TargetFiles[SummaryAssetFixture.Folder + "/logo.png"] = Encoding.UTF8.GetBytes("existing image");
+            }
+
+            const string suffix = "?rev=%2fA+%20#legend";
+            var link = fixture.Convert(Link("New", source + suffix)).Single();
+
+            Assert.AreNotEqual(SummaryAssetFixture.Folder + "/logo.png" + suffix, link);
+            Assert.IsTrue(link.EndsWith(suffix, StringComparison.Ordinal));
+            fixture.AssertContents(SummaryAssetFixture.Folder + "/logo.png", "existing image");
+            fixture.AssertContents(link, "new image");
+            Assert.AreEqual(2, fixture.Uploads);
+        }
+
+        [TestMethod]
+        public void TextMapping_EmptyCacheDoesNotClaimOwnershipOfExistingSameSourceFile()
+        {
+            using var fixture = new SummaryAssetFixture();
+            var source = fixture.AddSource("logo.png", "image");
+            var first = fixture.Convert(Link("First draft", source)).Single();
+            fixture.ClearTransfers();
+
+            var second = fixture.Convert(Link("Second draft", source)).Single();
+
+            Assert.AreNotEqual(first, second);
+            fixture.AssertContents(first, "image");
+            fixture.AssertContents(second, "image");
+        }
+
+        [DataTestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void TextMapping_TransferCacheDoesNotReuseAnotherHostsAsset(bool differentSourceHost)
+        {
+            using var fixture = new SummaryAssetFixture();
+            var source = fixture.AddSource("logo.png", "correct image");
+            var other = new AssetTransferredEntity
+            {
+                SourceAssetUrl = (differentSourceHost ? "https://other.sharepoint.com" : Host) + source,
+                TargetAssetFolderUrl = (differentSourceHost ? Host : "https://other.sharepoint.com") + SummaryAssetFixture.Folder,
+                TargetAssetTransferredUrl = SummaryAssetFixture.Folder + "/unrelated.png"
+            };
+            CacheManager.Instance.AddAssetTransferredEntity(other);
+            try
+            {
+                var link = fixture.Convert(Link("Image", source)).Single();
+                fixture.AssertContents(link, "correct image");
+                Assert.AreEqual(1, fixture.Uploads);
+            }
+            finally
+            {
+                fixture.ClearTransfers();
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow(false, "map.png", "?rev=2#legend", false)]
+        [DataRow(true, "map.png", "?rev=%2fA+%20&lang=en#Legend%2fA", false)]
+        [DataRow(false, "map.png", "#legend?unchanged=1", false)]
+        [DataRow(true, "map.png", "?rev=2", true)]
+        [DataRow(false, "map%23room.png", "?rev=2#legend", false)]
+        [DataRow(true, "map%3Froom.png", "?rev=2#legend", false)]
+        [DataRow(false, "map%2523room.png", "?rev=2#legend", false)]
+        public void TextMapping_UncachedUploadSeparatesSuffixAndEscapedFilename(
+            bool absolute, string filename, string suffix, bool skipUrlRewrite)
+        {
+            using var fixture = new SummaryAssetFixture();
+            var source = fixture.AddSource(filename, "image with suffix");
+            var url = (absolute ? Host : "") + source;
+
+            var links = fixture.Convert(Link("First", url + WebUtility.HtmlEncode(suffix)) +
+                Link("Second", url + "#other"), skipUrlRewrite: skipUrlRewrite);
+
+            Assert.AreEqual(SummaryAssetFixture.Folder + "/" + filename + suffix, links[0]);
+            Assert.AreEqual(SummaryAssetFixture.Folder + "/" + filename + "#other", links[1]);
+            fixture.AssertContents(links[0], "image with suffix");
+            Assert.AreEqual(1, fixture.Uploads);
+            Assert.AreEqual(1, fixture.Downloads);
+            CollectionAssert.AreEqual(new[] { Uri.UnescapeDataString(source) }, fixture.SourceLookups.ToArray());
+        }
+
+        [TestMethod]
+        public void TextMapping_LayoutsAssetKeepsEscapedFilenameAndSuffixWithoutUploading()
+        {
+            using var fixture = new SummaryAssetFixture();
+            const string path = "/_layouts/15/images/icon%23logo.png?rev=2#legend";
+            var link = fixture.Convert(Link("Icon", "/sites/summary-source" + path)).Single();
+            Assert.AreEqual("/sites/summary-target" + path, link);
+            Assert.AreEqual(0, fixture.Uploads);
+            Assert.AreEqual(0, fixture.SourceLookups.Count);
+        }
+
+        [TestMethod]
+        public void TextMapping_MissingAssetRetainsExactSourceAndSuffixAndCanBeRetried()
+        {
+            using var fixture = new SummaryAssetFixture();
+            var source = fixture.SourcePrefix + "/missing.png";
+            var url = Host + source + "?rev=2#legend";
+            var observer = new Mock<ILogObserver>();
+            Assert.AreEqual(url, fixture.Convert(Link("Missing", url), observer).Single());
+            Assert.AreEqual(0, fixture.Uploads);
+            observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                entry.Message.Contains("not found in the source web"))), Times.Once);
+
+            fixture.AddSource("missing.png", "now available");
+            var transferred = fixture.Convert(Link("Available", url)).Single();
+            fixture.AssertContents(transferred, "now available");
+            Assert.IsTrue(transferred.EndsWith("?rev=2#legend", StringComparison.Ordinal));
+            Assert.AreEqual(1, fixture.Uploads);
+        }
+
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void TextMapping_InPlaceAndExternalUrlsWithSuffixesAreNotTransferred(bool skipUrlRewrite)
+        {
+            using var fixture = new SummaryAssetFixture();
+            var source = fixture.AddSource("map%23room.png", "image");
+            const string external = "https://example.org/map.png?rev=2#legend";
+            var original = Host + source + "?rev=2#legend";
+            var observer = new Mock<ILogObserver>();
+            using var document = new HtmlParser().ParseDocument(ProcessMapping(fixture.Source, fixture.Source,
+                observer, Link("In place", original) + Link("External", external), false, skipUrlRewrite));
+            CollectionAssert.AreEqual(new[] { original, external },
+                document.QuerySelectorAll("a").Select(anchor => anchor.GetAttribute("href")).ToArray());
+            Assert.AreEqual(external, fixture.Convert(Link("External", external), skipUrlRewrite: skipUrlRewrite).Single());
+            Assert.AreEqual(0, fixture.Uploads);
+            Assert.AreEqual(0, fixture.SourceLookups.Count);
+        }
+
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void TextMapping_UploadFailuresSurfaceWithoutOverwriteOrUnboundedRetry(bool collision)
+        {
+            using var fixture = new SummaryAssetFixture { RejectUploads = true, RejectAsCollision = collision };
+            var source = fixture.AddSource("logo.png", "image");
+            var exception = Assert.ThrowsException<TargetInvocationException>(() => fixture.Convert(Link("Image", source)));
+            Assert.IsInstanceOfType(exception.InnerException, typeof(ServiceException));
+            Assert.AreEqual(collision ? 2 : 1, fixture.Uploads);
+            Assert.AreEqual(0, fixture.TargetFiles.Count);
+        }
+
+        private sealed class SummaryAssetFixture : IDisposable
+        {
+            internal const string Folder = "/sites/summary-target/SiteAssets/SitePages/summary-links-test";
+            internal string SourcePrefix { get; } = "/sites/summary-source/SiteAssets/" + Guid.NewGuid().ToString("N");
+            internal PnPContext Source { get; }
+            internal PnPContext Target { get; }
+            internal Dictionary<string, byte[]> TargetFiles { get; } = new(StringComparer.OrdinalIgnoreCase);
+            internal List<string> SourceLookups { get; } = new();
+            internal int Uploads { get; private set; }
+            internal int Downloads { get; private set; }
+            internal bool RaceOnNextUpload { get; set; }
+            internal bool RejectUploads { get; set; }
+            internal bool RejectAsCollision { get; set; }
+            private readonly Dictionary<string, (Guid Id, byte[] Content)> sources = new(StringComparer.OrdinalIgnoreCase);
+            private readonly Guid libraryId = Guid.NewGuid();
+            private readonly Guid folderId = Guid.NewGuid();
+
+            internal SummaryAssetFixture()
+            {
+                CacheManager.Instance.SetSharePointVersion(new Uri(SourceUrl), SPVersion.SPO);
+                CacheManager.Instance.SetSharePointVersion(new Uri(TargetUrl), SPVersion.SPO);
+                Source = CoreTestContext.Create(SourceUrl, (request, _) =>
+                {
+                    var path = request.RequestUri.AbsolutePath;
+                    if (path.Contains("GetWebUrlFromPageUrl", StringComparison.OrdinalIgnoreCase))
+                        return CoreTestContext.Json(new { value = SourceUrl });
+                    if (path.Contains("GetFileBy", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var source = Regex.Match(Uri.UnescapeDataString(request.RequestUri.Query), "@u='(.*)'").Groups[1].Value.Replace("''", "'");
+                        SourceLookups.Add(source);
+                        if (!sources.TryGetValue(source, out var file))
+                            return CoreTestContext.Error("System.IO.FileNotFoundException", "File not found.", -2147024894);
+                        return CoreTestContext.Json(new
+                        {
+                            UniqueId = file.Id, Name = source.Split('/').Last(), ServerRelativeUrl = source, Length = file.Content.Length
+                        });
+                    }
+                    if (path.EndsWith("/download.aspx", StringComparison.OrdinalIgnoreCase))
+                    {
+                        Downloads++;
+                        var id = Guid.Parse(request.RequestUri.Query.Substring("?UniqueId=".Length));
+                        return new HttpResponseMessage(HttpStatusCode.OK)
+                        {
+                            Content = new ByteArrayContent(sources.Values.Single(file => file.Id == id).Content)
+                        };
+                    }
+                    throw new InvalidOperationException("Unexpected source request: " + request.RequestUri);
+                });
+                Target = CoreTestContext.Create(TargetUrl, (request, _) =>
+                {
+                    var path = Uri.UnescapeDataString(request.RequestUri.AbsolutePath);
+                    var library = new
+                    {
+                        Id = libraryId, Title = "Site Assets",
+                        RootFolder = new { UniqueId = libraryId, ServerRelativeUrl = "/sites/summary-target/SiteAssets" }
+                    };
+                    var folders = new[]
+                    {
+                        new { UniqueId = libraryId, Name = "SitePages", ServerRelativeUrl = "/sites/summary-target/SiteAssets/SitePages" },
+                        new { UniqueId = folderId, Name = "summary-links-test", ServerRelativeUrl = Folder }
+                    };
+                    if (path.Contains("/files/addusingpath(", StringComparison.OrdinalIgnoreCase))
+                    {
+                        Uploads++;
+                        StringAssert.Contains(path, "overwrite=false", "Asset writes must be atomically non-overwriting.");
+                        var name = Regex.Match(path, "decodedUrl='(.*)',overwrite=").Groups[1].Value.Replace("''", "'");
+                        var destination = Folder + "/" + name;
+                        var content = request.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+                        if (RaceOnNextUpload)
+                        {
+                            TargetFiles.Add(destination, Encoding.UTF8.GetBytes("existing image"));
+                            RaceOnNextUpload = false;
+                        }
+                        if (TargetFiles.ContainsKey(destination) || RejectUploads && RejectAsCollision)
+                        {
+                            return CoreTestContext.Json(new Dictionary<string, object>
+                            {
+                                ["odata.error"] = new
+                                {
+                                    code = "-2130575257, Microsoft.SharePoint.SPException",
+                                    message = new { lang = "en-US", value = "A file or folder with the name already exists." }
+                                }
+                            }, HttpStatusCode.BadRequest);
+                        }
+                        if (RejectUploads)
+                            return CoreTestContext.Error("System.UnauthorizedAccessException", "Access denied.", -2147024891);
+                        TargetFiles.Add(destination, content);
+                        return CoreTestContext.Json(new { UniqueId = Guid.NewGuid(), Name = name, ServerRelativeUrl = destination });
+                    }
+                    if (path.Contains("EnsureSiteAssetsLibrary", StringComparison.OrdinalIgnoreCase))
+                        return CoreTestContext.Json(library);
+                    Assert.AreEqual(HttpMethod.Get, request.Method);
+                    if (path.EndsWith("/lists", StringComparison.OrdinalIgnoreCase))
+                        return CoreTestContext.Json(new { value = new[] { library } });
+                    if (path.Contains("/lists", StringComparison.OrdinalIgnoreCase))
+                        return CoreTestContext.Json(library);
+                    if (path.EndsWith("/folders", StringComparison.OrdinalIgnoreCase))
+                        return CoreTestContext.Json(new { value = folders });
+                    if (path.Contains("GetFolderBy", StringComparison.OrdinalIgnoreCase))
+                        return CoreTestContext.Json(folders.Last());
+                    throw new InvalidOperationException("Unexpected target request: " + request.RequestUri);
+                });
+            }
+
+            internal string AddSource(string name, string content)
+            {
+                var path = SourcePrefix + "/" + name;
+                sources.Add(Uri.UnescapeDataString(path), (Guid.NewGuid(), Encoding.UTF8.GetBytes(content)));
+                return path;
+            }
+
+            internal string[] Convert(string html, Mock<ILogObserver> observer = null, bool skipUrlRewrite = false)
+            {
+                using var document = new HtmlParser().ParseDocument(
+                    ProcessMapping(Source, Target, observer ?? new Mock<ILogObserver>(), html, false, skipUrlRewrite));
+                return document.QuerySelectorAll("a").Select(anchor => anchor.GetAttribute("href")).ToArray();
+            }
+
+            internal void AssertContents(string url, string expected)
+            {
+                var suffixIndex = url.IndexOfAny(new[] { '?', '#' });
+                var path = Uri.UnescapeDataString(suffixIndex < 0 ? url : url.Substring(0, suffixIndex));
+                CollectionAssert.AreEqual(Encoding.UTF8.GetBytes(expected), TargetFiles[path]);
+            }
+
+            internal void ClearTransfers()
+            {
+                var cache = CacheManager.Instance;
+                var assets = cache.GetAssetsTransferred();
+                assets.RemoveAll(asset => asset.SourceAssetUrl.Contains(SourcePrefix, StringComparison.Ordinal));
+                cache.Store.Set(cache.StoreOptions.GetKey("assetsTransferred"), assets, cache.StoreOptions.EntryOptions);
+            }
+
+            public void Dispose()
+            {
+                ClearTransfers();
+                Source.Dispose();
+                Target.Dispose();
             }
         }
 
