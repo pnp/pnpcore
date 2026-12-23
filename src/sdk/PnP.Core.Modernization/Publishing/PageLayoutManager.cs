@@ -150,8 +150,8 @@ namespace PnP.Core.Modernization.Publishing
             // No layout provided via either the default mapping or custom mapping file provided
             if (publishingPageTransformationModel == null)
             {
-                publishingPageTransformationModel = CacheManager.Instance.GetPageLayoutMapping(page);
                 LogInfo(string.Format(LogStrings.PageLayoutMappingGeneration, usedPageLayout), LogStrings.Heading_PageLayoutManager);
+                publishingPageTransformationModel = CacheManager.Instance.GetPageLayoutMapping(page, RegisteredLogObservers);
             }
 
             // Still no layout...can't continue...

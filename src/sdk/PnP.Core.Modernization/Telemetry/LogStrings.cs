@@ -313,6 +313,9 @@
         #region PageLayoutAnalyser
 
         public const string Heading_PageLayoutAnalyser = "Page Layout Analyser";
+        internal const string Warning_NoLayoutSchema = "Cannot analyse layout '{0}': PublishingAssociatedContentType is missing or invalid and no usable schema was selected. Supply an explicit page layout mapping.";
+        internal const string Warning_UsingPageContentType = "Layout '{0}' has no PublishingAssociatedContentType. Using the source page's library content type to map fields. Review the generated mapping.";
+        internal const string Warning_NoLayoutControls = "No content fields, Web Part zones or fixed Web Parts could be mapped for layout '{0}'. Supply an explicit page layout mapping.";
 
         public const string Error_CannotWriteToXmlFile = "Error writing to mapping file: {0} {1}";
         public const string Error_CannotGetSiteCollContext = "Cannot get site collection context";

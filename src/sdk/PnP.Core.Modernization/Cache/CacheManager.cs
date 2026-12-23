@@ -770,22 +770,32 @@ namespace PnP.Core.Modernization.Cache
         /// <returns>Page layout mapping model</returns>
         public PageLayout GetPageLayoutMapping(IListItem page)
         {
+            return GetPageLayoutMapping(page, null);
+        }
+
+        internal PageLayout GetPageLayoutMapping(IListItem page, IList<ILogObserver> logObservers)
+        {
             string key = page.PageLayoutFile();
 
             // Try get the page layout from cache
             var generatedPageLayoutMappings = Store.GetAndInitialize<Dictionary<string, PageLayout>>(StoreOptions.GetKey(keyGeneratedPageLayoutMappings));
-            if (generatedPageLayoutMappings.TryGetValue(key, out PageLayout pageLayoutFromCache))
+            if (generatedPageLayoutMappings.TryGetValue(key, out PageLayout pageLayoutFromCache) && pageLayoutFromCache != null)
             {
                 return pageLayoutFromCache;
             }
 
-            PageLayoutAnalyser pageLayoutAnalyzer = new PageLayoutAnalyser(page.PnPContext as PnPContext);
+            PageLayoutAnalyser pageLayoutAnalyzer = new PageLayoutAnalyser(page.PnPContext as PnPContext, logObservers);
 
             // Let's try to generate a 'basic' model and use that...not optimal, but better than bailing out.
-            var newPageLayoutMapping = pageLayoutAnalyzer.AnalysePageLayoutFromPublishingPage(page);
+            var newPageLayoutMapping = pageLayoutAnalyzer.AnalysePageLayoutFromPublishingPage(page, out bool usesPageSchema);
 
-            // Add to cache for future reuse
-            generatedPageLayoutMappings.Add(key, newPageLayoutMapping);
+            // The same layout can serve pages with different library content types.
+            if (newPageLayoutMapping == null || usesPageSchema)
+            {
+                return newPageLayoutMapping;
+            }
+
+            generatedPageLayoutMappings[key] = newPageLayoutMapping;
             Store.Set(StoreOptions.GetKey(keyGeneratedPageLayoutMappings), generatedPageLayoutMappings, StoreOptions.EntryOptions);
 
             // Return to requestor
