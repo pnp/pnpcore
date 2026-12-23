@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
+using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
 using PnP.Core.Modernization.Cache;
 using PnP.Core.Modernization.Entities;
 using PnP.Core.Modernization.Telemetry;
@@ -95,6 +98,47 @@ namespace PnP.Core.Modernization.Transform
             }
 
             return ReWriteUrls(input, this.sourceSiteUrl, this.sourceWebUrl, this.targetWebUrl, this.pagesLibrary);
+        }
+
+        internal string TransformHtml(string html)
+        {
+            using (var document = new HtmlParser().ParseDocument(html))
+            {
+                if (document.QuerySelector("pre, code") == null)
+                {
+                    return Transform(html);
+                }
+
+                TransformHtmlNode(document.Body, false);
+                return document.Body.InnerHtml;
+            }
+        }
+
+        private void TransformHtmlNode(INode node, bool preserveLiteralText)
+        {
+            if (node is IText text)
+            {
+                if (!preserveLiteralText)
+                {
+                    text.Data = Transform(text.Data);
+                }
+                return;
+            }
+
+            if (node is IElement element)
+            {
+                preserveLiteralText |= element.TagName == "PRE" || element.TagName == "CODE";
+                // Links inside code still have destinations; only their literal text is protected.
+                foreach (var attribute in element.Attributes.ToArray())
+                {
+                    element.SetAttribute(attribute.Name, Transform(attribute.Value));
+                }
+            }
+
+            foreach (var child in node.ChildNodes)
+            {
+                TransformHtmlNode(child, preserveLiteralText);
+            }
         }
 
         internal string ReWriteUrls(string input, string sourceSiteUrl, string sourceWebUrl, string targetWebUrl, string pagesLibrary)

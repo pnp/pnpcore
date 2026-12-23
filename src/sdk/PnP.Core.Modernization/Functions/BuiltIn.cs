@@ -310,7 +310,7 @@ namespace PnP.Core.Modernization.Functions
             {
                 if (!this.baseTransformationInformation.SkipUrlRewrite)
                 {
-                    html = this.urlTransformator.Transform(html);
+                    html = this.urlTransformator.TransformHtml(html);
                 }
                 return new HtmlTransformator(base.RegisteredLogObservers, ResolveSourceThemeColor).Transform(html, usePlaceHolder);
             });

@@ -318,6 +318,17 @@ namespace PnP.Core.Modernization.Transform
                         // reset counter for next wiki zone
                         splitCounter = 1;
 
+                        foreach (var replacement in replacedWebParts)
+                        {
+                            replacement.Hidden = wp.Hidden;
+                            replacement.IsClosed = wp.IsClosed;
+                            replacement.Id = wp.Id;
+                            replacement.ServerControlId = wp.ServerControlId;
+                            replacement.ZoneId = wp.ZoneId;
+                            replacement.ZoneIndex = wp.ZoneIndex;
+                            replacement.OriginalWebPart = wp.OriginalWebPart ?? wp;
+                        }
+
                         // Insert into updated web parts list
                         updatedWebParts.AddRange(replacedWebParts);
                     }

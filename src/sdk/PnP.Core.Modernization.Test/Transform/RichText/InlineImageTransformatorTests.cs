@@ -592,6 +592,88 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
             }
         }
 
+        [DataTestMethod]
+        [DataRow(true, true, false, false)]
+        [DataRow(false, true, false, false)]
+        [DataRow(true, true, false, true)]
+        [DataRow(false, true, false, true)]
+        [DataRow(true, false, true, false)]
+        [DataRow(false, false, true, false)]
+        [DataRow(true, false, false, true)]
+        [DataRow(false, false, false, true)]
+        public void ContentEditorSplit_PreservesVisibilityAndWarnsOnceForOriginal(
+            bool splitVideo, bool hidden, bool closed, bool skipHidden)
+        {
+            using (var context = CreateContext())
+            {
+                coreContext = CoreTestContext.Create($"{SiteUrl}/split-{Guid.NewGuid():N}");
+                var page = CreatePage();
+                var controls = ConfigureCanvas(page);
+                var embed = Mock.Of<IPageComponent>(component =>
+                    component.Name == "Embed" && component.Id == "c4c3c5bf-4ac0-4c50-ad12-64e3b8df9990");
+                page.Setup(p => p.AvailablePageComponentsAsync(null)).ReturnsAsync(new List<IPageComponent> { embed });
+                page.Setup(p => p.DefaultWebPartToWebPartId(DefaultWebPart.ContentEmbed)).Returns("Embed");
+                page.Setup(p => p.NewWebPart(It.IsAny<IPageComponent>())).Returns(() =>
+                {
+                    var part = new Mock<IPageWebPart>();
+                    part.SetupAllProperties();
+                    return part.Object;
+                });
+                var observer = new Mock<ILogObserver>();
+                observer.Setup(log => log.Warning(It.IsAny<LogEntry>()))
+                    .Callback<LogEntry>(_ => Assert.AreEqual(0, controls.Count));
+                var information = new PageTransformationInformation(null) { SkipHiddenWebParts = skipHidden };
+                var original = new WebPartEntity
+                {
+                    Type = WebParts.ContentEditor, Title = "Original content editor", Id = Guid.NewGuid(),
+                    ServerControlId = "original-control", ZoneId = "Main", ZoneIndex = 3,
+                    Hidden = hidden, IsClosed = closed, Row = 1, Column = 1, Order = 1,
+                    Properties = new Dictionary<string, string>
+                    {
+                        ["Content"] = "<p>Before</p><iframe src='https://video.example/embed'></iframe><p>After</p>",
+                        ["ContentLink"] = "", ["ChromeType"] = "2"
+                    }
+                };
+                var visible = WikiText("<p>Visible control</p>");
+                visible.Order = 10;
+                var parts = new WikiHtmlTransformator(context, context, page.Object, information)
+                    .TransformPlusSplit(new List<WebPartEntity> { original, visible }, splitVideo, true);
+                var replacements = parts.Where(part => part != visible).ToList();
+
+                Assert.AreEqual(splitVideo ? 3 : 2, replacements.Count);
+                Assert.IsTrue(replacements.All(part => part.Hidden == hidden && part.IsClosed == closed));
+                Assert.IsTrue(replacements.All(part => part.Id == original.Id &&
+                    part.ServerControlId == original.ServerControlId &&
+                    part.ZoneId == original.ZoneId && part.ZoneIndex == original.ZoneIndex));
+
+                new ContentTransformator(context, context, page.Object, LoadMapping(), information,
+                    new[] { observer.Object }).Transform(parts);
+
+                var excluded = closed || (hidden && skipHidden);
+                Assert.AreEqual(excluded ? 1 : replacements.Count + 1, controls.Count);
+                var text = string.Concat(controls.OfType<IPageText>().Select(part => part.Text));
+                StringAssert.Contains(text, "Visible control");
+                if (excluded)
+                {
+                    Assert.IsFalse(text.Contains("Before"));
+                    Assert.IsFalse(text.Contains("After"));
+                    Assert.AreEqual(0, controls.OfType<IPageWebPart>().Count());
+                }
+                else
+                {
+                    StringAssert.Contains(text, "Before");
+                    StringAssert.Contains(text, "After");
+                    StringAssert.Contains(controls.OfType<IPageWebPart>().Single().PropertiesJson, "https://video.example/embed");
+                }
+                observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                    entry.Message.Contains(original.Title) && entry.Message.Contains(original.TypeShort()) &&
+                    entry.Message.Contains(original.Id.ToString()) && entry.Message.Contains("may become visible"))),
+                    hidden && !excluded ? Times.Once() : Times.Never());
+                observer.Verify(log => log.Warning(It.IsAny<LogEntry>()),
+                    hidden && !excluded ? Times.Once() : Times.Never());
+            }
+        }
+
         [TestMethod]
         public void ContentMapping_RemovesFourSourcelessImagesAndConvertsFourValidImages()
         {
@@ -736,6 +818,79 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
                     Assert.AreEqual(2, document.QuerySelectorAll("td .imagePlugin").Length);
                     Assert.AreEqual(1, document.QuerySelectorAll("li > .imagePlugin").Length);
                 }
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow(false, false, false)]
+        [DataRow(true, false, false)]
+        [DataRow(false, true, false)]
+        [DataRow(true, true, false)]
+        [DataRow(false, false, true)]
+        [DataRow(true, false, true)]
+        public void ContentMapping_RewritesLinksWithoutChangingLiteralCode(
+            bool contentEditor, bool skipUrlRewrite, bool customMapping)
+        {
+            var mappingPath = Path.Combine(Path.GetTempPath(), $"code-urls-{Guid.NewGuid():N}.csv");
+            try
+            {
+                if (customMapping)
+                {
+                    File.WriteAllText(mappingPath, $"{SiteUrl},https://mapped.example/docs");
+                }
+                using (var source = CreateContext())
+                using (var target = CreateContext(customMapping ? SiteUrl : "https://contoso.sharepoint.com/sites/target"))
+                {
+                    var page = CreatePage();
+                    var controls = ConfigureCanvas(page);
+                    var information = new PageTransformationInformation(null)
+                    {
+                        SkipUrlRewrite = skipUrlRewrite,
+                        SkipDefaultUrlRewrite = customMapping,
+                        UrlMappingFile = customMapping ? mappingPath : null
+                    };
+                    const string url = SiteUrl + "/file?a=1&amp;b=2#example";
+                    var html = "<pre title='" + url + "'>\n\n  curl <span>" + url + "</span>\n" +
+                        "\t<code>&lt;sample&gt; " + url + "\u200B</code>\n" +
+                        "<a href='" + url + "'>" + url + "</a></pre>" +
+                        "<p>Run <code>" + url + "</code> then <a href='" + url + "'>open the file</a>.</p>" +
+                        "<p class='prose'>" + url + "</p><iframe src='" + url + "'></iframe>";
+                    var part = contentEditor
+                        ? new WebPartEntity
+                        {
+                            Type = WebParts.ContentEditor, Row = 1, Column = 1, Order = 1,
+                            Properties = new Dictionary<string, string>
+                            {
+                                ["Content"] = html, ["ContentLink"] = "", ["ChromeType"] = "2"
+                            }
+                        }
+                        : WikiText(html);
+
+                    new ContentTransformator(source, target, page.Object, LoadMapping(), information)
+                        .Transform(new List<WebPartEntity> { part });
+
+                    Assert.AreEqual(1, controls.Count);
+                    using (var before = new HtmlParser().ParseDocument(html))
+                    using (var after = new HtmlParser().ParseDocument(((IPageText)controls.Single()).Text))
+                    {
+                        Assert.AreEqual(before.QuerySelector("pre").TextContent, after.QuerySelector("pre").TextContent);
+                        CollectionAssert.AreEqual(before.QuerySelectorAll("code").Select(code => code.TextContent).ToArray(),
+                            after.QuerySelectorAll("code").Select(code => code.TextContent).ToArray());
+                        var expectedUrl = (skipUrlRewrite ? SiteUrl : customMapping
+                            ? "https://mapped.example/docs" : "https://contoso.sharepoint.com/sites/target") +
+                            "/file?a=1&b=2#example";
+                        Assert.AreEqual(2, after.QuerySelectorAll("a").Length);
+                        Assert.IsTrue(after.QuerySelectorAll("a").All(anchor => anchor.GetAttribute("href") == expectedUrl));
+                        Assert.AreEqual(expectedUrl, after.QuerySelector("pre").GetAttribute("title"));
+                        Assert.AreEqual(expectedUrl, after.QuerySelector("iframe").GetAttribute("src"));
+                        Assert.AreEqual(expectedUrl, after.QuerySelector(".prose").TextContent);
+                        Assert.AreEqual("open the file", after.QuerySelector("p a").TextContent);
+                    }
+                }
+            }
+            finally
+            {
+                File.Delete(mappingPath);
             }
         }
 
