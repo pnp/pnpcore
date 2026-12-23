@@ -85,10 +85,7 @@ namespace PnP.Core.Modernization.Transform
                 return;
             }
 
-            if (transformationInformation.SkipHiddenWebParts)
-            {
-                webParts = webParts.Where(c => !c.Hidden).ToList();
-            }
+            webParts = webParts.Where(c => !c.IsClosed && (!transformationInformation.SkipHiddenWebParts || !c.Hidden)).ToList();
 
             // find the default mapping, will be used for webparts for which the model does not contain a mapping
             var defaultMapping = pageTransformation.BaseWebPart.Mappings.Mapping.Where(p => p.Default == true).FirstOrDefault();
@@ -119,6 +116,7 @@ namespace PnP.Core.Modernization.Transform
             }
 
             // Iterate over the web parts, important to order them by row, column and zoneindex
+            var warnedWebParts = new HashSet<WebPartEntity>();
             foreach (var webPart in webParts.OrderBy(p => p.Row).ThenBy(p => p.Column).ThenBy(p => p.Order))
             {
                 LogInfo(string.Format(LogStrings.ContentWebPartBeingTransformed, webPart.Title, webPart.TypeShort()), LogStrings.Heading_MappingWebParts);
@@ -145,6 +143,13 @@ namespace PnP.Core.Modernization.Transform
                         LogWarning(LogStrings.CrossSiteNotSupported, LogStrings.Heading_MappingWebParts);
                         continue;
                     }
+                }
+
+                var originalWebPart = webPart.OriginalWebPart ?? webPart;
+                if (webPart.Hidden && warnedWebParts.Add(originalWebPart))
+                {
+                    LogWarning(string.Format(LogStrings.Warning_HiddenWebPartBecomesVisible,
+                        originalWebPart.Title, originalWebPart.TypeShort(), originalWebPart.Id), LogStrings.Heading_MappingWebParts);
                 }
 
                 if (webPartData != null && webPartData.Mappings != null)

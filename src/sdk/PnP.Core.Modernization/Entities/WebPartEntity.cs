@@ -47,6 +47,9 @@ namespace PnP.Core.Modernization.Entities
         /// </summary>
         public bool IsClosed { get; set; }
 
+        // Split text/video parts share their source for diagnostics without changing their mapping type.
+        internal WebPartEntity OriginalWebPart { get; set; }
+
         /// <summary>
         /// Title of the web part
         /// </summary>

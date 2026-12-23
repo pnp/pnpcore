@@ -12,6 +12,22 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
         private const string Indent = "<blockquote style='margin:0px 0px 0px 40px;border:none;padding:0px;'>";
 
         [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void Transform_PreservesExactCodeTextWhileRemovingProsePlaceholders(bool usePlaceHolder)
+        {
+            const string html = "<p>Prose\u200B <span>text\u200B</span> <code>a\u200Bb</code>.</p>" +
+                "<pre>  first\u200B\n\t<span>second\u200B</span>\n\u200B\nlast</pre>";
+            using (var source = new HtmlParser().ParseDocument(html))
+            using (var result = new HtmlParser().ParseDocument(new HtmlTransformator().Transform(html, usePlaceHolder)))
+            {
+                Assert.AreEqual(source.QuerySelector("pre").TextContent, result.QuerySelector("pre").TextContent);
+                Assert.AreEqual(source.QuerySelector("code").TextContent, result.QuerySelector("code").TextContent);
+                Assert.AreEqual("Prose text a\u200Bb.", result.QuerySelector("p").TextContent);
+            }
+        }
+
+        [DataTestMethod]
         [DataRow("A plain text answer.")]
         [DataRow("Remove KeyContainer from the .inf file.<br>The system creates a unique container.")]
         [DataRow("<strong>Signing error.</strong> Use an approved keycode <span>and retry</span>.")]

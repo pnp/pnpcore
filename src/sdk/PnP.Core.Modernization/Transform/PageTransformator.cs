@@ -1039,14 +1039,8 @@ namespace PnP.Core.Modernization.Transform
             {
                 LogError(LogStrings.CriticalError_ErrorOccurred, LogStrings.Heading_Summary, ex, isCriticalException: true);
 
-                // Throw exception if there's no registered log observers
-                if (base.RegisteredLogObservers.Count == 0)
-                {
-                    throw;
-                }
+                throw;
             }
-
-            return string.Empty;
         }
 
         internal Tuple<PageLayout, List<WebPartEntity>> AnalyzeWebPartPage(
@@ -1239,7 +1233,7 @@ namespace PnP.Core.Modernization.Transform
             }
         }
 
-        private IFile Load(PnPContext sourceContext, PageTransformationInformation pageTransformationInformation, string pageType, out IList pagesLibrary, PnPContext targetContext = null)
+        internal IFile Load(PnPContext sourceContext, PageTransformationInformation pageTransformationInformation, string pageType, out IList pagesLibrary, PnPContext targetContext = null)
         {
             sourceContext.Web.EnsureProperty(w => w.ServerRelativeUrl);
 
@@ -1272,7 +1266,7 @@ namespace PnP.Core.Modernization.Transform
 
             if (pageTransformationInformation.CopyPageMetadata)
             {
-                pagesLibrary.LoadBatch(l => l.DefaultViewUrl,l => l.Id,l => l.TemplateType,l => l.OnQuickLaunch,l => l.Title, l => l.Hidden,l => l.RootFolder, l => l.Fields.QueryProperties(f => f.Id, f => f.Title, f => f.Hidden, f => f.InternalName, f => f.DefaultValue, f => f.Required));
+                pagesLibrary.LoadBatch(l => l.DefaultViewUrl,l => l.Id,l => l.TemplateType,l => l.OnQuickLaunch,l => l.Title, l => l.Hidden,l => l.RootFolder, l => l.Fields.QueryProperties(f => f.Id, f => f.Title, f => f.Hidden, f => f.InternalName, f => f.DefaultValue, f => f.Required, f => f.StaticName, f => f.TypeAsString));
             }
             else
             {
