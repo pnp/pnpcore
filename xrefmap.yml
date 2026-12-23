@@ -80986,6 +80986,12 @@ references:
   commentId: F:PnP.Core.Modernization.Telemetry.LogStrings.Warning_ContextValidationFailWithKeepPermissionsEnabled
   fullName: PnP.Core.Modernization.Telemetry.LogStrings.Warning_ContextValidationFailWithKeepPermissionsEnabled
   nameWithType: LogStrings.Warning_ContextValidationFailWithKeepPermissionsEnabled
+- uid: PnP.Core.Modernization.Telemetry.LogStrings.Warning_CrossSiteQuerySkipped
+  name: Warning_CrossSiteQuerySkipped
+  href: api/PnP.Core.Modernization.Telemetry.LogStrings.html#PnP_Core_Modernization_Telemetry_LogStrings_Warning_CrossSiteQuerySkipped
+  commentId: F:PnP.Core.Modernization.Telemetry.LogStrings.Warning_CrossSiteQuerySkipped
+  fullName: PnP.Core.Modernization.Telemetry.LogStrings.Warning_CrossSiteQuerySkipped
+  nameWithType: LogStrings.Warning_CrossSiteQuerySkipped
 - uid: PnP.Core.Modernization.Telemetry.LogStrings.Warning_DocumentEmbedLookupFileNotFound
   name: Warning_DocumentEmbedLookupFileNotFound
   href: api/PnP.Core.Modernization.Telemetry.LogStrings.html#PnP_Core_Modernization_Telemetry_LogStrings_Warning_DocumentEmbedLookupFileNotFound
@@ -81004,6 +81010,18 @@ references:
   commentId: F:PnP.Core.Modernization.Telemetry.LogStrings.Warning_FieldNotFoundInTargetPage
   fullName: PnP.Core.Modernization.Telemetry.LogStrings.Warning_FieldNotFoundInTargetPage
   nameWithType: LogStrings.Warning_FieldNotFoundInTargetPage
+- uid: PnP.Core.Modernization.Telemetry.LogStrings.Warning_HiddenWebPartBecomesVisible
+  name: Warning_HiddenWebPartBecomesVisible
+  href: api/PnP.Core.Modernization.Telemetry.LogStrings.html#PnP_Core_Modernization_Telemetry_LogStrings_Warning_HiddenWebPartBecomesVisible
+  commentId: F:PnP.Core.Modernization.Telemetry.LogStrings.Warning_HiddenWebPartBecomesVisible
+  fullName: PnP.Core.Modernization.Telemetry.LogStrings.Warning_HiddenWebPartBecomesVisible
+  nameWithType: LogStrings.Warning_HiddenWebPartBecomesVisible
+- uid: PnP.Core.Modernization.Telemetry.LogStrings.Warning_ListViewSkipped
+  name: Warning_ListViewSkipped
+  href: api/PnP.Core.Modernization.Telemetry.LogStrings.html#PnP_Core_Modernization_Telemetry_LogStrings_Warning_ListViewSkipped
+  commentId: F:PnP.Core.Modernization.Telemetry.LogStrings.Warning_ListViewSkipped
+  fullName: PnP.Core.Modernization.Telemetry.LogStrings.Warning_ListViewSkipped
+  nameWithType: LogStrings.Warning_ListViewSkipped
 - uid: PnP.Core.Modernization.Telemetry.LogStrings.Warning_MultipleMatchFound
   name: Warning_MultipleMatchFound
   href: api/PnP.Core.Modernization.Telemetry.LogStrings.html#PnP_Core_Modernization_Telemetry_LogStrings_Warning_MultipleMatchFound
@@ -81064,6 +81082,18 @@ references:
   commentId: F:PnP.Core.Modernization.Telemetry.LogStrings.Warning_PostingAPageAsNewsRequiresPagePublishing
   fullName: PnP.Core.Modernization.Telemetry.LogStrings.Warning_PostingAPageAsNewsRequiresPagePublishing
   nameWithType: LogStrings.Warning_PostingAPageAsNewsRequiresPagePublishing
+- uid: PnP.Core.Modernization.Telemetry.LogStrings.Warning_SimpleFormOmitted
+  name: Warning_SimpleFormOmitted
+  href: api/PnP.Core.Modernization.Telemetry.LogStrings.html#PnP_Core_Modernization_Telemetry_LogStrings_Warning_SimpleFormOmitted
+  commentId: F:PnP.Core.Modernization.Telemetry.LogStrings.Warning_SimpleFormOmitted
+  fullName: PnP.Core.Modernization.Telemetry.LogStrings.Warning_SimpleFormOmitted
+  nameWithType: LogStrings.Warning_SimpleFormOmitted
+- uid: PnP.Core.Modernization.Telemetry.LogStrings.Warning_SiteFeedReplacedByNews
+  name: Warning_SiteFeedReplacedByNews
+  href: api/PnP.Core.Modernization.Telemetry.LogStrings.html#PnP_Core_Modernization_Telemetry_LogStrings_Warning_SiteFeedReplacedByNews
+  commentId: F:PnP.Core.Modernization.Telemetry.LogStrings.Warning_SiteFeedReplacedByNews
+  fullName: PnP.Core.Modernization.Telemetry.LogStrings.Warning_SiteFeedReplacedByNews
+  nameWithType: LogStrings.Warning_SiteFeedReplacedByNews
 - uid: PnP.Core.Modernization.Telemetry.LogStrings.Warning_SkippedWebPartDueToEmptyInSourcee
   name: Warning_SkippedWebPartDueToEmptyInSourcee
   href: api/PnP.Core.Modernization.Telemetry.LogStrings.html#PnP_Core_Modernization_Telemetry_LogStrings_Warning_SkippedWebPartDueToEmptyInSourcee
