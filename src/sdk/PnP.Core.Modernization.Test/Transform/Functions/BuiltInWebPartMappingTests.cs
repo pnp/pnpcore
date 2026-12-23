@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
@@ -195,11 +196,93 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
             using (var source = CreateContext(SourceUrl))
             using (var target = CreateContext(TargetUrl))
             {
+                CoreTestContext.SetResponse(target, (request, _) =>
+                {
+                    Assert.IsTrue(request.RequestUri.AbsolutePath.Contains("/GetFileBy", StringComparison.OrdinalIgnoreCase));
+                    Assert.IsFalse(skipRewrite, "Skipping rewriting must not probe a destination file.");
+                    return CoreTestContext.Json(new { UniqueId = Guid.NewGuid() });
+                });
                 var data = Transform(source, target, PageViewer, new Dictionary<string, string>
                 {
                     ["ContentLink"] = "SitePages/test.aspx?x=1#section", ["SourceType"] = "8"
                 }, skipRewrite: skipRewrite);
                 AssertEmbed(data, expected);
+            }
+        }
+
+        [TestMethod]
+        public void PageViewerMapping_RetainsSourceWhenRewrittenFileIsMissing()
+        {
+            using (var source = CreateContext(SourceUrl))
+            using (var target = CreateContext(TargetUrl))
+            {
+                CoreTestContext.SetResponse(target, (request, _) =>
+                {
+                    Assert.AreEqual("GET", request.Method.Method);
+                    var url = Uri.UnescapeDataString(request.RequestUri.AbsoluteUri);
+                    Assert.IsTrue(url.Contains("/sites/target/Shared Documents/reference.aspx"));
+                    Assert.IsFalse(url.Contains("first=1"));
+                    return CoreTestContext.Error("System.IO.FileNotFoundException", "Missing", -2147024894);
+                });
+                var observer = new Mock<ILogObserver>();
+                var data = Transform(source, target, PageViewer, new Dictionary<string, string>
+                {
+                    ["ContentLink"] = "Shared Documents/reference.aspx?first=1&second=2#section", ["SourceType"] = "8"
+                }, observer.Object);
+                AssertEmbed(data, SourceUrl + "/Shared%20Documents/reference.aspx?first=1&second=2#section");
+                observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                    entry.Message.Contains("not found") && entry.Message.Contains("Retaining the source URL"))), Times.Once);
+            }
+        }
+
+        [TestMethod]
+        public void PageViewerMapping_DoesNotTreatDeniedLookupAsMissing()
+        {
+            using (var source = CreateContext(SourceUrl))
+            using (var target = CreateContext(TargetUrl))
+            {
+                CoreTestContext.SetResponse(target, (_, _) =>
+                    CoreTestContext.Error("System.UnauthorizedAccessException", "Access denied", -2147024891));
+                var error = Assert.ThrowsException<TargetInvocationException>(() => Transform(source, target, PageViewer,
+                    new Dictionary<string, string> { ["ContentLink"] = "SitePages/test.aspx", ["SourceType"] = "8" }));
+                Assert.IsInstanceOfType(error.InnerException, typeof(ServiceException));
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow(false, TargetUrl + "/SitePages/renamed.aspx?x=1#section")]
+        [DataRow(true, SourceUrl + "/SitePages/test.aspx?x=1#section")]
+        public void PageViewerMapping_HonorsCustomMappingAndSkipAll(bool skipAll, string expected)
+        {
+            var mapping = Path.GetTempFileName();
+            try
+            {
+                File.WriteAllText(mapping, SourceUrl + "/SitePages/test.aspx," + TargetUrl + "/SitePages/renamed.aspx");
+                CacheManager.Instance.ClearAllCaches();
+                using (var source = CreateContext(SourceUrl))
+                using (var target = CreateContext(TargetUrl))
+                {
+                    CoreTestContext.SetResponse(target, (request, _) =>
+                    {
+                        Assert.IsFalse(skipAll);
+                        Assert.IsTrue(Uri.UnescapeDataString(request.RequestUri.AbsoluteUri).Contains("/SitePages/renamed.aspx"));
+                        return CoreTestContext.Json(new { UniqueId = Guid.NewGuid() });
+                    });
+                    var information = new PageTransformationInformation(null)
+                    {
+                        UrlMappingFile = mapping, SkipDefaultUrlRewrite = true, SkipUrlRewrite = skipAll
+                    };
+                    var data = Transform(source, target, PageViewer, new Dictionary<string, string>
+                    {
+                        ["ContentLink"] = "SitePages/test.aspx?x=1#section", ["SourceType"] = "8"
+                    }, information: information);
+                    AssertEmbed(data, expected);
+                }
+            }
+            finally
+            {
+                File.Delete(mapping);
+                CacheManager.Instance.ClearAllCaches();
             }
         }
 
@@ -433,7 +516,8 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
         }
 
         private static JObject Transform(PnPContext source, PnPContext target, string type,
-            Dictionary<string, string> values, ILogObserver observer = null, bool skipRewrite = false)
+            Dictionary<string, string> values, ILogObserver observer = null, bool skipRewrite = false,
+            PageTransformationInformation information = null)
         {
             var assembly = typeof(BuiltIn).Assembly;
             var resourceName = assembly.GetManifestResourceNames()
@@ -451,7 +535,7 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
             {
                 webPart.Properties[property.Name] = values.TryGetValue(property.Name, out var value) ? value : "";
             }
-            var information = new PageTransformationInformation(null) { SkipTelemetry = true, SkipDefaultUrlRewrite = skipRewrite };
+            information ??= new PageTransformationInformation(null) { SkipTelemetry = true, SkipDefaultUrlRewrite = skipRewrite };
             var processor = new FunctionProcessor(source, target, null, transformation, information,
                 observer == null ? null : new[] { observer });
             var selected = processor.Process(ref mapping, webPart);

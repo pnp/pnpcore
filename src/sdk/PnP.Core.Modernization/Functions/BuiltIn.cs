@@ -1231,12 +1231,21 @@ namespace PnP.Core.Modernization.Functions
             }
 
             // Default URL rewriting applies to source-site references, never to an unrelated external host.
-            if (string.Equals(resolved.GetLeftPart(UriPartial.Authority), sourceWeb.GetLeftPart(UriPartial.Authority), StringComparison.OrdinalIgnoreCase))
+            if (!baseTransformationInformation.SkipUrlRewrite &&
+                string.Equals(resolved.GetLeftPart(UriPartial.Authority), sourceWeb.GetLeftPart(UriPartial.Authority), StringComparison.OrdinalIgnoreCase))
             {
                 var rewritten = this.urlTransformator.Transform(resolved.AbsoluteUri);
-                if (!Uri.TryCreate(sourceWeb, rewritten, out resolved) || !IsHttpUrl(resolved))
+                if (!Uri.TryCreate(sourceWeb, rewritten, out var candidate) || !IsHttpUrl(candidate))
                 {
                     throw new NotAvailableAtTargetException("The rewritten Page Viewer URL is not an HTTP(S) URL. This web part will be skipped.");
+                }
+                if (candidate != resolved && IsMissingPageViewerTarget(candidate))
+                {
+                    LogWarning($"The rewritten Page Viewer file '{candidate.AbsoluteUri}' was not found. Retaining the source URL '{resolved.AbsoluteUri}'; verify source access and framing permissions.", LogStrings.Heading_BuiltInFunctions);
+                }
+                else
+                {
+                    resolved = candidate;
                 }
             }
 
@@ -1261,6 +1270,27 @@ namespace PnP.Core.Modernization.Functions
                 }
             };
             return EncodeWebPartMappingJson(data);
+        }
+
+        private bool IsMissingPageViewerTarget(Uri candidate)
+        {
+            var targetWeb = new Uri(targetClientContext.Web.GetUrl().TrimEnd('/') + "/");
+            if (!targetWeb.IsBaseOf(candidate) || string.IsNullOrEmpty(Path.GetExtension(candidate.AbsolutePath)) ||
+                candidate.AbsolutePath.IndexOf("/_layouts/", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return false;
+            }
+
+            try
+            {
+                targetClientContext.Web.GetFileByServerRelativeUrl(
+                    Uri.UnescapeDataString(candidate.AbsolutePath), file => file.UniqueId);
+                return false;
+            }
+            catch (ServiceException exception) when (exception.IsNotFound())
+            {
+                return true;
+            }
         }
 
         [SelectorDocumentation(Description = "Content editor can be transformed in various ways depending on whether a link was used, what file type was used, if script is used or not...",

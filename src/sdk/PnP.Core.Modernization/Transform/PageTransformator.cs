@@ -631,6 +631,7 @@ namespace PnP.Core.Modernization.Transform
 #endif
                     // Analyze the source page
                     Tuple<PageLayout, List<WebPartEntity>> pageData = null;
+                    WebPartPageLayout structuralLayout = null;
 
                     if (IsWikiPage(pageType))
                     {
@@ -649,7 +650,7 @@ namespace PnP.Core.Modernization.Transform
                     {
                         LogInfo($"{LogStrings.TransformSourcePageIsWebPartPage} {LogStrings.TransformSourcePageAnalysing}", LogStrings.Heading_ArticlePageHandling);
 
-                        pageData = new WebPartPage(pageTransformationInformation.SourcePage, pageTransformationInformation.SourceFile, pageTransformation, base.RegisteredLogObservers).Analyze(true);
+                        pageData = AnalyzeWebPartPage(pageTransformationInformation, out structuralLayout);
                     }
 
                     // Analyze the "text" parts (wikitext parts and text in content editor web parts)
@@ -716,7 +717,7 @@ namespace PnP.Core.Modernization.Transform
                 Start();
 #endif
                     // Use the default layout transformator
-                    ILayoutTransformator layoutTransformator = new LayoutTransformator(targetPage);
+                    ILayoutTransformator layoutTransformator = new LayoutTransformator(targetPage, structuralLayout);
 
                     // Do we have an override?
                     if (pageTransformationInformation.LayoutTransformatorOverride != null)
@@ -1046,6 +1047,18 @@ namespace PnP.Core.Modernization.Transform
             }
 
             return string.Empty;
+        }
+
+        internal Tuple<PageLayout, List<WebPartEntity>> AnalyzeWebPartPage(
+            PageTransformationInformation information, out WebPartPageLayout structuralLayout)
+        {
+            var webPartPage = new WebPartPage(information.SourcePage, information.SourceFile, pageTransformation, RegisteredLogObservers);
+            var pageData = webPartPage.Analyze(true);
+            // Overrides keep the legacy coordinates; inferred placement requires the matching renderer.
+            // Apply before splitting content so generated text and embed parts inherit its placement and order.
+            structuralLayout = information.LayoutTransformatorOverride == null ? webPartPage.StructuralLayout : null;
+            structuralLayout?.Apply(pageData.Item2);
+            return pageData;
         }
 
         public string SwapPages(PageTransformationInformation pageTransformationInformation)

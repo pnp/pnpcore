@@ -12,6 +12,7 @@ namespace PnP.Core.Modernization.Pages
     /// </summary>
     public class WebPartPage: BasePage
     {
+        internal WebPartPageLayout StructuralLayout { get; private set; }
 
         #region construction
         /// <summary>
@@ -64,6 +65,20 @@ namespace PnP.Core.Modernization.Pages
 
             // Check page type
             var layout = GetLayout(pageProperties);
+            StructuralLayout = null;
+            if (layout == PageLayout.WebPart_Custom)
+            {
+                var markup = cc.Web.GetFileByServerRelativeUrlAsString(webPartPageUrl);
+                StructuralLayout = WebPartPageLayout.Parse(markup, webParts.Select(part => part.ZoneId));
+                if (StructuralLayout == null)
+                {
+                    LogWarning("The Web Part page layout is not recognized. Using the single-column fallback.", LogStrings.Heading_ArticlePageHandling);
+                }
+                else
+                {
+                    LogInfo("Using the Web Part zones' table rows and columns because no supported template layout was found.", LogStrings.Heading_ArticlePageHandling);
+                }
+            }
             
             if (webParts.Any())
             {
