@@ -53,17 +53,4 @@ covers cross-site transformations, Enterprise Wiki prerequisites, custom mapping
 metadata and permission options, and transformation reports. Review the generated
 pages alongside the warnings and errors reported by the log observers.
 
-Hidden web parts are still transformed by default. The content transformator
-warns registered log observers before transforming them without their hidden
-state; set `SkipHiddenWebParts = true` to exclude them. Applications must connect
-an observer to their user-facing warning channel to display these warnings.
-
-`PageTransformator.Transform` logs and rethrows critical conversion errors even
-when observers are registered. A failure after saving can leave a partial draft;
-inspect the destination and conversion report before retrying. Enabling file
-logging does not turn such a failure into a successful conversion.
-
-Wiki extraction retains preformatted blocks, indentation, line breaks and
-inline code rather than flattening code examples into ordinary text.
-
 The package includes the MIT license and CAML attribution.
