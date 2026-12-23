@@ -12,6 +12,7 @@ namespace PnP.Core.Modernization.Transform
     public class LayoutTransformator: ILayoutTransformator
     {
         private IPage page;
+        private readonly WebPartPageLayout structuralLayout;
 
         #region Construction
         /// <summary>
@@ -22,6 +23,11 @@ namespace PnP.Core.Modernization.Transform
         {
             this.page = page;
         }
+
+        internal LayoutTransformator(IPage page, WebPartPageLayout structuralLayout) : this(page)
+        {
+            this.structuralLayout = structuralLayout;
+        }
         #endregion
 
         /// <summary>
@@ -30,6 +36,15 @@ namespace PnP.Core.Modernization.Transform
         /// <param name="pageData">Information about the analyed page</param>
         public virtual void Transform(Tuple<PageLayout, List<WebPartEntity>> pageData)
         {
+            if (pageData.Item1 == PageLayout.WebPart_Custom && structuralLayout != null)
+            {
+                for (var row = 0; row < structuralLayout.Sections.Count; row++)
+                {
+                    page.AddSection(structuralLayout.Sections[row], row + 1);
+                }
+                return;
+            }
+
             switch (pageData.Item1)
             {
                 // In case of a custom layout let's stick with one column as model

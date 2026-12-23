@@ -62,6 +62,10 @@ var transformator = new PageTransformator(
     sourceContext, targetContext, BasePageTransformator.LoadDefaultWebPartMapping());
 ```
 
+For Web Part pages, recognized template metadata takes precedence. Without a supported template, the engine can preserve declared Web Part zones in a simple table with one to three cells per row, including empty zones. Complex or ambiguous grids retain the single-column fallback. Set `RemoveEmptySectionsAndColumns` to `false` to retain empty sections and columns; the default removes them after conversion.
+
+Page Viewer URLs are resolved relative to the source web. When cross-site rewriting points an embed at a missing file in the destination web, the engine warns and retains the source URL instead. Existing destination files and custom URL mappings are still supported. `SkipUrlRewrite` disables rewriting, while `SkipDefaultUrlRewrite` keeps custom mappings enabled. Source access and both sites' framing policies still apply.
+
 ## Transforming publishing pages
 
 `PublishingPageTransformator` uses page layout mappings to turn publishing fields into modern content. This example reads articles from the source site's Pages library and creates modern pages in the destination site's Site Pages library.

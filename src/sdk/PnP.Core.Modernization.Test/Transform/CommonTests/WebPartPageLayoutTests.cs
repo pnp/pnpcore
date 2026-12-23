@@ -81,7 +81,7 @@ namespace PnP.Core.Modernization.Tests.Transform.CommonTests
         }
 
         [TestMethod]
-        public void MissingSetupPathDoesNotInferLayoutFromPageContent()
+        public void MissingSetupPathLeavesTemplateUnknown()
         {
             using (var context = CreateContext())
             {
@@ -92,6 +92,118 @@ namespace PnP.Core.Modernization.Tests.Transform.CommonTests
                 Assert.AreEqual(PageLayout.WebPart_Custom, analyzer.GetLayout(file.Properties));
             }
             Assert.AreEqual(PageLayout.WebPart_FullPageVertical, WebPartPage.GetLayoutFromSetupPath("bpstd.aspx"));
+        }
+
+        [DataTestMethod]
+        [DataRow("1,3,1")]
+        [DataRow("1,2")]
+        [DataRow("1,3,1,1,1,1")]
+        [DataRow("1,3,2,1")]
+        [DataRow("2,1,3,1")]
+        [DataRow("2")]
+        [DataRow("2,2")]
+        public void CopiedTablesUseDeclaredRowsAndColumnsEvenWhenOnlyTheLastZoneIsOccupied(string shape)
+        {
+            var widths = shape.Split(',').Select(int.Parse).ToArray();
+            var rows = widths.Select((width, row) => "<tr>" + string.Concat(Enumerable.Range(1, width)
+                .Select(column => $"<td><wp:WebPartZone ID='zone-{row + 1}-{column}' runat='server' /></td>")) + "</tr>");
+            var zoneId = $"zone-{widths.Length}-{widths.Last()}";
+            var layout = WebPartPageLayout.Parse("<%@ Page Language='C#' %><table>" + string.Concat(rows) + "</table>", new[] { zoneId });
+            Assert.IsNotNull(layout);
+            var parts = new List<WebPartEntity> { new WebPartEntity { ZoneId = zoneId, ZoneIndex = 7 } };
+            layout.Apply(parts);
+            Assert.AreEqual(widths.Length, parts[0].Row);
+            Assert.AreEqual(widths.Last(), parts[0].Column);
+            Assert.AreEqual(7u, parts[0].ZoneIndex);
+            CollectionAssert.AreEqual(widths.Select(width => width == 3 ? CanvasSectionTemplate.ThreeColumn :
+                width == 2 ? CanvasSectionTemplate.TwoColumn : CanvasSectionTemplate.OneColumn).ToArray(), layout.Sections);
+            var sections = new List<(CanvasSectionTemplate, float)>();
+            var page = new Mock<IPage>(MockBehavior.Strict);
+            page.Setup(p => p.AddSection(It.IsAny<CanvasSectionTemplate>(), It.IsAny<float>(), It.IsAny<ZoneReflowStrategy?>()))
+                .Callback<CanvasSectionTemplate, float, ZoneReflowStrategy?>((template, order, _) => sections.Add((template, order)));
+            new LayoutTransformator(page.Object, layout).Transform(Tuple.Create(PageLayout.WebPart_Custom, parts));
+            Assert.AreEqual(widths.Length, sections.Count, "Empty rows must exist before optional pruning.");
+            CollectionAssert.AreEqual(Enumerable.Range(1, widths.Length).Select(i => (float)i).ToArray(), sections.Select(s => s.Item2).ToArray());
+        }
+
+        [TestMethod]
+        public void StructuralPlacementPreservesZoneOrderThenWebPartIndex()
+        {
+            var layout = WebPartPageLayout.Parse(
+                "<table><tr><td><wp:WebPartZone ID='A' runat='server'/><wp:WebPartZone ID='B' runat='server'/></td>" +
+                "<td><wp:WebPartZone ID='C' runat='server'/></td></tr></table>", new[] { "a", "B", "C" });
+            Assert.IsNotNull(layout);
+            var parts = new List<WebPartEntity>
+            {
+                new WebPartEntity { ZoneId = "B", ZoneIndex = 0 },
+                new WebPartEntity { ZoneId = "a", ZoneIndex = 4 },
+                new WebPartEntity { ZoneId = "C", ZoneIndex = 9 },
+                new WebPartEntity { ZoneId = "A", ZoneIndex = 0 }
+            };
+            layout.Apply(parts);
+            CollectionAssert.AreEqual(new[] { 2, 1, 0, 0 }, parts.Select(p => p.Order).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 1, 2, 1 }, parts.Select(p => p.Column).ToArray());
+        }
+
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void SparseStructuralLayoutIsOnlyCollapsedWhenPruningIsEnabled(bool prune)
+        {
+            var layout = WebPartPageLayout.Parse("<table><tr><td><wp:WebPartZone ID='Header' runat='server'/></td></tr>" +
+                "<tr><td><wp:WebPartZone ID='Left' runat='server'/></td><td><wp:WebPartZone ID='Middle' runat='server'/></td>" +
+                "<td><wp:WebPartZone ID='Right' runat='server'/></td></tr><tr><td><wp:WebPartZone ID='Footer' runat='server'/></td></tr></table>",
+                new[] { "Right" });
+            var parts = new List<WebPartEntity> { new WebPartEntity { ZoneId = "Right" } };
+            layout.Apply(parts);
+            Assert.AreEqual(2, parts[0].Row);
+            Assert.AreEqual(3, parts[0].Column);
+            var page = new Mock<IPage>();
+            var sections = new List<ICanvasSection>();
+            var control = new Mock<ICanvasControl>().Object;
+            page.SetupGet(p => p.Sections).Returns(sections);
+            page.Setup(p => p.AddSection(It.IsAny<CanvasSectionTemplate>(), It.IsAny<float>(), It.IsAny<ZoneReflowStrategy?>()))
+                .Callback<CanvasSectionTemplate, float, ZoneReflowStrategy?>((template, row, _) =>
+                {
+                    var section = new Mock<ICanvasSection>();
+                    section.SetupAllProperties();
+                    section.Object.Type = template;
+                    var columns = Enumerable.Range(1, template == CanvasSectionTemplate.ThreeColumn ? 3 : 1)
+                        .Select(column =>
+                        {
+                            var mock = new Mock<ICanvasColumn>();
+                            mock.SetupGet(c => c.Controls).Returns(row == 2 && column == 3 ?
+                                new List<ICanvasControl> { control } : new List<ICanvasControl>());
+                            return mock.Object;
+                        }).ToList();
+                    section.SetupGet(s => s.Columns).Returns(columns);
+                    section.SetupGet(s => s.Controls).Returns(() => columns.SelectMany(c => c.Controls).ToList());
+                    sections.Add(section.Object);
+                });
+            new LayoutTransformator(page.Object, layout).Transform(Tuple.Create(PageLayout.WebPart_Custom, parts));
+            if (prune)
+            {
+                new PruningTransformator().RemoveEmptySectionsAndColumns(page.Object);
+            }
+            Assert.AreEqual(prune ? 1 : 3, sections.Count);
+            var body = sections[prune ? 0 : 1];
+            Assert.AreEqual(prune ? CanvasSectionTemplate.OneColumn : CanvasSectionTemplate.ThreeColumn, body.Type);
+            Assert.AreEqual(prune ? 1 : 3, body.Columns.Count);
+            Assert.AreSame(control, body.Columns.Last().Controls.Single());
+        }
+
+        private sealed class PruningTransformator : BasePageTransformator { }
+
+        [DataTestMethod]
+        [DataRow("<div><wp:WebPartZone ID='A' runat='server'/></div>")]
+        [DataRow("<table><tr><td rowspan='2'><wp:WebPartZone ID='A' runat='server'/></td></tr></table>")]
+        [DataRow("<table><tr><td><wp:WebPartZone ID='A' runat='server'/></td><td/><td/><td/></tr></table>")]
+        [DataRow("<table><tr><td><wp:WebPartZone ID='A' runat='server'/></td><td><wp:WebPartZone ID='a' runat='server'/></td></tr></table>")]
+        [DataRow("<table><tr><td><wp:WebPartZone ID='A' runat='server'/></td><td><table><tr><td><wp:WebPartZone ID='B' runat='server'/></td></tr></table></td></tr></table>")]
+        [DataRow("<table><tr><td><wp:WebPartZone ID='Other' runat='server'/></td></tr></table>")]
+        public void UnrecognizedStructuresAndUnmappedOccupiedZonesKeepTheFallback(string markup)
+        {
+            Assert.IsNull(WebPartPageLayout.Parse(markup, new[] { "A" }));
         }
 
         [DataTestMethod]

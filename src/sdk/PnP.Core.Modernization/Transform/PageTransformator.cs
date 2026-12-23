@@ -631,6 +631,7 @@ namespace PnP.Core.Modernization.Transform
 #endif
                     // Analyze the source page
                     Tuple<PageLayout, List<WebPartEntity>> pageData = null;
+                    WebPartPageLayout structuralLayout = null;
 
                     if (IsWikiPage(pageType))
                     {
@@ -649,7 +650,9 @@ namespace PnP.Core.Modernization.Transform
                     {
                         LogInfo($"{LogStrings.TransformSourcePageIsWebPartPage} {LogStrings.TransformSourcePageAnalysing}", LogStrings.Heading_ArticlePageHandling);
 
-                        pageData = new WebPartPage(pageTransformationInformation.SourcePage, pageTransformationInformation.SourceFile, pageTransformation, base.RegisteredLogObservers).Analyze(true);
+                        var webPartPage = new WebPartPage(pageTransformationInformation.SourcePage, pageTransformationInformation.SourceFile, pageTransformation, base.RegisteredLogObservers);
+                        pageData = webPartPage.Analyze(true);
+                        structuralLayout = webPartPage.StructuralLayout;
                     }
 
                     // Analyze the "text" parts (wikitext parts and text in content editor web parts)
@@ -716,7 +719,7 @@ namespace PnP.Core.Modernization.Transform
                 Start();
 #endif
                     // Use the default layout transformator
-                    ILayoutTransformator layoutTransformator = new LayoutTransformator(targetPage);
+                    ILayoutTransformator layoutTransformator = new LayoutTransformator(targetPage, structuralLayout);
 
                     // Do we have an override?
                     if (pageTransformationInformation.LayoutTransformatorOverride != null)
