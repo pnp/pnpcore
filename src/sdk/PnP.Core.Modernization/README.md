@@ -53,12 +53,4 @@ covers cross-site transformations, Enterprise Wiki prerequisites, custom mapping
 metadata and permission options, and transformation reports. Review the generated
 pages alongside the warnings and errors reported by the log observers.
 
-HTML Summary Links retain descriptions and transfer supported cross-site linked
-assets before writing their destination URLs. In-place links are retained.
-Media iframe embeds without positive numeric dimensions use the browser defaults
-of 300 by 150 pixels; destination HTML Field Security and browser framing policies
-still apply. Cross-site picture library slideshows require a destination library
-with the same title. If it cannot be resolved, conversion warns and skips the
-slideshow; it does not migrate the library or its pictures.
-
 The package includes the MIT license and CAML attribution.
