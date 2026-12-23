@@ -74953,6 +74953,22 @@ references:
   isSpec: "True"
   fullName: PnP.Core.Modernization.Functions.BuiltIn.ConcatenateWithSemiColonDelimiter
   nameWithType: BuiltIn.ConcatenateWithSemiColonDelimiter
+- uid: PnP.Core.Modernization.Functions.BuiltIn.ContactSelector(System.String,System.String)
+  name: ContactSelector(string, string)
+  href: api/PnP.Core.Modernization.Functions.BuiltIn.html#PnP_Core_Modernization_Functions_BuiltIn_ContactSelector_System_String_System_String_
+  commentId: M:PnP.Core.Modernization.Functions.BuiltIn.ContactSelector(System.String,System.String)
+  name.vb: ContactSelector(String, String)
+  fullName: PnP.Core.Modernization.Functions.BuiltIn.ContactSelector(string, string)
+  fullName.vb: PnP.Core.Modernization.Functions.BuiltIn.ContactSelector(String, String)
+  nameWithType: BuiltIn.ContactSelector(string, string)
+  nameWithType.vb: BuiltIn.ContactSelector(String, String)
+- uid: PnP.Core.Modernization.Functions.BuiltIn.ContactSelector*
+  name: ContactSelector
+  href: api/PnP.Core.Modernization.Functions.BuiltIn.html#PnP_Core_Modernization_Functions_BuiltIn_ContactSelector_
+  commentId: Overload:PnP.Core.Modernization.Functions.BuiltIn.ContactSelector
+  isSpec: "True"
+  fullName: PnP.Core.Modernization.Functions.BuiltIn.ContactSelector
+  nameWithType: BuiltIn.ContactSelector
 - uid: PnP.Core.Modernization.Functions.BuiltIn.ContainsScript(System.String)
   name: ContainsScript(string)
   href: api/PnP.Core.Modernization.Functions.BuiltIn.html#PnP_Core_Modernization_Functions_BuiltIn_ContainsScript_System_String_
