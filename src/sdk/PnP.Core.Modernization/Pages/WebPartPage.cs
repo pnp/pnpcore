@@ -156,7 +156,6 @@ namespace PnP.Core.Modernization.Pages
                 LogInfo(LogStrings.AnalysingNoWebPartsFound, LogStrings.Heading_ArticlePageHandling);
             }
 
-            StructuralLayout?.Apply(webparts);
             AddTemplateContent(layout, webparts);
             return new Tuple<PageLayout, List<WebPartEntity>>(layout, webparts);
         }

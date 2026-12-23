@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using PnP.Core.Modernization.Cache;
 using PnP.Core.Modernization.Entities;
 using PnP.Core.Modernization.Pages;
 using PnP.Core.Modernization.Transform;
@@ -193,6 +195,207 @@ namespace PnP.Core.Modernization.Tests.Transform.CommonTests
         }
 
         private sealed class PruningTransformator : BasePageTransformator { }
+
+        [DataTestMethod]
+        [DataRow(false, false, false)]
+        [DataRow(false, false, true)]
+        [DataRow(false, true, false)]
+        [DataRow(false, true, true)]
+        [DataRow(true, false, false)]
+        [DataRow(true, false, true)]
+        [DataRow(true, true, false)]
+        [DataRow(true, true, true)]
+        public void SparseLayoutSelectionKeepsSplitContentAndOverridesCompatible(bool header, bool useOverride, bool prune)
+        {
+            using var context = CreateSparsePageContext(header);
+            var mapping = BasePageTransformator.LoadDefaultWebPartMapping();
+            var file = context.Web.GetFileByServerRelativeUrl("/sites/source/custom.aspx");
+            var information = new PageTransformationInformation(null)
+            {
+                SourceFile = file, RemoveEmptySectionsAndColumns = prune, SkipTelemetry = true
+            };
+            var page = CreateCanvas(context);
+            var legacyOrders = Array.Empty<int>();
+            if (useOverride)
+            {
+                information.LayoutTransformatorOverride = target =>
+                {
+                    var renderer = new Mock<ILayoutTransformator>();
+                    renderer.Setup(value => value.Transform(It.IsAny<Tuple<PageLayout, List<WebPartEntity>>>()))
+                        .Callback<Tuple<PageLayout, List<WebPartEntity>>>(data =>
+                        {
+                            legacyOrders = data.Item2.OrderBy(part => part.Order).Select(part => part.Order).ToArray();
+                            new LayoutTransformator(target).Transform(data);
+                        });
+                    return renderer.Object;
+                };
+            }
+
+            var transformator = new PageTransformator(context, mapping);
+            var analyzed = transformator.AnalyzeWebPartPage(information, out var structuralLayout);
+            var parts = new WikiHtmlTransformator(context, context, page.Object, information)
+                .TransformPlusSplit(analyzed.Item2, true, true);
+            var renderer = information.LayoutTransformatorOverride?.Invoke(page.Object) ??
+                new LayoutTransformator(page.Object, structuralLayout);
+            renderer.Transform(Tuple.Create(analyzed.Item1, parts));
+
+            // Exercise LastColumnOrder and AddControl against the renderer's actual sections and columns.
+            new ContentTransformator(context, context, page.Object, mapping, information).Transform(parts);
+            transformator.RemoveEmptyTextParts(page.Object);
+            if (information.RemoveEmptySectionsAndColumns)
+            {
+                transformator.RemoveEmptySectionsAndColumns(page.Object);
+            }
+
+            var controls = page.Object.Controls;
+            Assert.AreEqual(4, controls.Count);
+            StringAssert.Contains(((IPageText)controls[0]).Text, "Before embed");
+            StringAssert.Contains(((IPageWebPart)controls[1]).PropertiesJson, "https://video.example/embed");
+            StringAssert.Contains(((IPageText)controls[2]).Text, "After embed");
+            StringAssert.Contains(((IPageText)controls[3]).Text, "Following part");
+            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3 }, controls.Select(control => control.Order).ToArray());
+            Assert.IsTrue(controls.All(control => control.Column == controls[0].Column));
+            Assert.IsTrue(parts.All(part => part.Row == (useOverride ? 1 : header ? 2 : 1) &&
+                part.Column == (useOverride ? 1 : header ? 3 : 2)));
+            Assert.AreEqual(!prune && !useOverride && header ? 2 : 1, page.Object.Sections.Count);
+            Assert.AreEqual(prune || useOverride ? 1 : header ? 3 : 2, page.Object.Sections.Last().Columns.Count);
+            Assert.AreSame(page.Object.Sections.Last().Columns.Last(), controls[0].Column);
+            if (useOverride)
+            {
+                Assert.IsNull(structuralLayout);
+                CollectionAssert.AreEqual(new[] { 7000, 7001, 7002, 11000 }, legacyOrders);
+            }
+            else
+            {
+                Assert.IsNotNull(structuralLayout);
+            }
+        }
+
+        [TestMethod]
+        public void PublicAnalyzerKeepsCustomLayoutAndLegacyCoordinatesTogether()
+        {
+            using var context = CreateSparsePageContext(true);
+            var analyzer = new WebPartPage(null, context.Web.GetFileByServerRelativeUrl("/sites/source/custom.aspx"),
+                BasePageTransformator.LoadDefaultWebPartMapping());
+            var data = analyzer.Analyze();
+
+            Assert.AreEqual(PageLayout.WebPart_Custom, data.Item1);
+            Assert.IsNotNull(analyzer.StructuralLayout);
+            Assert.IsTrue(data.Item2.All(part => part.Row == 1 && part.Column == 1));
+            CollectionAssert.AreEqual(new[] { 11, 7 }, data.Item2.Select(part => part.Order).ToArray());
+        }
+
+        private static PnPContext CreateSparsePageContext(bool header)
+        {
+            const string url = "https://contoso.sharepoint.com/sites/source";
+            const string path = "/sites/source/custom.aspx";
+            var partId = Guid.NewGuid();
+            var followingId = Guid.NewGuid();
+            var markup = "<table>" + (header ? "<tr><td><wp:WebPartZone ID='Header' runat='server'/></td></tr>" : "") +
+                "<tr><td><wp:WebPartZone ID='Left' runat='server'/></td>" +
+                (header ? "<td><wp:WebPartZone ID='Middle' runat='server'/></td>" : "") +
+                "<td><wp:WebPartZone ID='Right' runat='server'/></td></tr></table>";
+            var web = new { Id = Guid.NewGuid(), Url = url, ServerRelativeUrl = "/sites/source" };
+            CacheManager.Instance.ClearClientSideComponents();
+            CacheManager.Instance.SetSharePointVersion(new Uri(url), SPVersion.SPO);
+            return CoreTestContext.Create(url, (request, body) =>
+            {
+                var requestPath = request.RequestUri.AbsolutePath;
+                if (requestPath.EndsWith("/WebParts", StringComparison.Ordinal))
+                {
+                    return CoreTestContext.Json(new
+                    {
+                        value = new[] { (followingId, 11), (partId, 7) }.Select(part => new
+                        {
+                            Id = part.Item1, ZoneId = "Right",
+                            WebPart = new
+                            {
+                                Title = "Content", ZoneIndex = part.Item2, Hidden = false, IsClosed = false,
+                                ExportMode = 1, Properties = new { ChromeType = "2" }
+                            }
+                        }).ToArray()
+                    });
+                }
+                if (requestPath.EndsWith("/ExportWebPart", StringComparison.Ordinal))
+                {
+                    var content = body.Contains(partId.ToString()) ?
+                        "<p>Before embed</p><iframe src='https://video.example/embed' width='300' height='150'></iframe><p>After embed</p>" :
+                        "<p>Following part</p>";
+                    return CoreTestContext.Json(new
+                    {
+                        value = "<WebPart xmlns='http://schemas.microsoft.com/WebPart/v2'>" +
+                            "<Assembly>Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c</Assembly>" +
+                            "<TypeName>Microsoft.SharePoint.WebPartPages.ContentEditorWebPart</TypeName>" +
+                            $"<Content xmlns='http://schemas.microsoft.com/WebPart/v2/ContentEditor'><![CDATA[{content}]]></Content></WebPart>"
+                    });
+                }
+                if (requestPath.EndsWith("/_layouts/15/download.aspx", StringComparison.Ordinal))
+                {
+                    return new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new StringContent(markup) };
+                }
+                if (requestPath.Contains("/GetFileBy", StringComparison.OrdinalIgnoreCase))
+                {
+                    return CoreTestContext.Json(new
+                    {
+                        UniqueId = partId, ServerRelativeUrl = path, Properties = new Dictionary<string, object>()
+                    });
+                }
+                throw new InvalidOperationException($"Unexpected layout fixture request: {request.Method} {request.RequestUri}");
+            }, siteProperties: new Dictionary<string, object> { ["RootWeb"] = web });
+        }
+
+        private static Mock<IPage> CreateCanvas(PnPContext context)
+        {
+            var page = new Mock<IPage>();
+            var controls = new List<ICanvasControl>();
+            var sections = new List<ICanvasSection>();
+            var locations = new Dictionary<ICanvasControl, ICanvasColumn>();
+            page.SetupGet(value => value.PnPContext).Returns(context);
+            page.SetupGet(value => value.Controls).Returns(controls);
+            page.SetupGet(value => value.Sections).Returns(sections);
+            var embed = Mock.Of<IPageComponent>(component => component.Id == "d1d91016-032f-456d-98a4-721247c305e8" &&
+                component.Name == "Embed");
+            page.Setup(value => value.AvailablePageComponentsAsync(null)).ReturnsAsync(new List<IPageComponent> { embed });
+            page.Setup(value => value.DefaultWebPartToWebPartId(DefaultWebPart.ContentEmbed)).Returns("Embed");
+            page.Setup(value => value.NewTextPart(It.IsAny<string>())).Returns(() => CreateControl<IPageText>());
+            page.Setup(value => value.NewWebPart(It.IsAny<IPageComponent>())).Returns(() => CreateControl<IPageWebPart>());
+            page.Setup(value => value.AddSection(It.IsAny<CanvasSectionTemplate>(), It.IsAny<float>(), It.IsAny<ZoneReflowStrategy?>()))
+                .Callback<CanvasSectionTemplate, float, ZoneReflowStrategy?>((template, order, _) =>
+                {
+                    var section = new Mock<ICanvasSection>();
+                    section.SetupAllProperties();
+                    section.Object.Type = template;
+                    section.Object.Order = order;
+                    var count = template == CanvasSectionTemplate.ThreeColumn ? 3 : template == CanvasSectionTemplate.TwoColumn ? 2 : 1;
+                    var columns = Enumerable.Range(0, count).Select(_ =>
+                    {
+                        var column = new Mock<ICanvasColumn>();
+                        column.SetupGet(value => value.Controls).Returns(() =>
+                            controls.Where(control => locations[control] == column.Object).ToList());
+                        column.SetupGet(value => value.Section).Returns(section.Object);
+                        return column.Object;
+                    }).ToList();
+                    section.SetupGet(value => value.Columns).Returns(columns);
+                    section.SetupGet(value => value.Controls).Returns(() => columns.SelectMany(column => column.Controls).ToList());
+                    sections.Add(section.Object);
+                });
+            page.Setup(value => value.AddControl(It.IsAny<ICanvasControl>(), It.IsAny<ICanvasColumn>(), It.IsAny<int>(), It.IsAny<ControlFlexLayoutPosition>()))
+                .Callback<ICanvasControl, ICanvasColumn, int, ControlFlexLayoutPosition>((control, column, order, _) =>
+                {
+                    locations[control] = column;
+                    control.Order = order;
+                    controls.Add(control);
+                });
+            return page;
+
+            T CreateControl<T>() where T : class, ICanvasControl
+            {
+                var control = new Mock<T>();
+                control.SetupAllProperties();
+                control.SetupGet(value => value.Column).Returns(() => locations[control.Object]);
+                return control.Object;
+            }
+        }
 
         [DataTestMethod]
         [DataRow("<div><wp:WebPartZone ID='A' runat='server'/></div>")]
