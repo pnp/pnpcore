@@ -41,7 +41,9 @@ namespace PnP.Core.Modernization
                 return "BlogPage";
             }
 
-            if (FieldExistsAndUsed(item, Constants.ClientSideApplicationIdField) && item[Constants.ClientSideApplicationIdField].ToString().Equals(Constants.FeatureId_Web_ModernPage.ToString(), StringComparison.InvariantCultureIgnoreCase))
+            if (FieldExistsAndUsed(item, Constants.ClientSideApplicationIdField) &&
+                Guid.TryParse(item[Constants.ClientSideApplicationIdField].ToString(), out var applicationId) &&
+                applicationId == Constants.FeatureId_Web_ModernPage)
             {
                 return "ClientSidePage";
             }
