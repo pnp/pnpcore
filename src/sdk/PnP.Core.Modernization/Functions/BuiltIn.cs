@@ -494,30 +494,36 @@ namespace PnP.Core.Modernization.Functions
                 sourceList.EnsureProperty(p=>p.Title);
                 string listTitleToCheck = sourceList.Title;
 
-                IList targetlist = null;
+                if (this.baseTransformationInformation.SourceVersion == SPVersion.SP2010)
+                {
+                    if (listTitleToCheck == "Shared Documents")
+                    {
+                        listTitleToCheck = "Documents";
+                    }
+                    else if (listTitleToCheck == "Calendar")
+                    {
+                        listTitleToCheck = "Events";
+                    }
+                }
+
+                var unavailableMessage = $"List with id {listId} and Title {listTitleToCheck} is not available in the target site collection. This web part will be skipped.";
+                IList targetlist;
                 try
                 {
-                    
-                    if (this.baseTransformationInformation.SourceVersion == SPVersion.SP2010)
-                    {
-                        if (listTitleToCheck == "Shared Documents")
-                        {
-                            listTitleToCheck = "Documents"; 
-                        } 
-                        else if (listTitleToCheck == "Calendar")
-                        {
-                            listTitleToCheck = "Events";
-                        }
-                    }
-
                     targetlist = this.clientContext.Web.GetListByTitle(listTitleToCheck);
-                    targetlist.EnsureProperty(p => p.Id);
                 }
-                catch (Exception ex)
+                catch (ServiceException ex) when (ex.IsNotFound())
                 {
-                    throw new NotAvailableAtTargetException($"List with id {listId} and Title {listTitleToCheck} is not available in the target site collection. This web part will be skipped.", ex);
+                    throw new NotAvailableAtTargetException(unavailableMessage, ex);
                 }
 
+                // Core returns null for an HTTP 404 from GetByTitle.
+                if (targetlist == null)
+                {
+                    throw new NotAvailableAtTargetException(unavailableMessage);
+                }
+
+                targetlist.EnsureProperty(p => p.Id);
                 return targetlist.Id.ToString();
             }
         }

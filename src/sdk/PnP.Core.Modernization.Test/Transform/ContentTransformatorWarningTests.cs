@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -95,27 +96,25 @@ namespace PnP.Core.Modernization.Tests.Transform
         }
 
         [DataTestMethod]
-        [DataRow(WebParts.XsltListView, false)]
-        [DataRow(WebParts.ListView, false)]
-        [DataRow(WebParts.XsltListView, true)]
-        public void UnavailableListWarnsOnceWithDependencyIdentity(string type, bool mappingFunction)
+        [DataRow(WebParts.XsltListView, false, HttpStatusCode.NotFound)]
+        [DataRow(WebParts.ListView, false, HttpStatusCode.NotFound)]
+        [DataRow(WebParts.XsltListView, true, HttpStatusCode.NotFound)]
+        [DataRow(WebParts.ListView, true, HttpStatusCode.NotFound)]
+        [DataRow(WebParts.XsltListView, false, HttpStatusCode.InternalServerError)]
+        [DataRow(WebParts.ListView, false, HttpStatusCode.InternalServerError)]
+        [DataRow(WebParts.XsltListView, true, HttpStatusCode.InternalServerError)]
+        [DataRow(WebParts.ListView, true, HttpStatusCode.InternalServerError)]
+        public void UnavailableListWarnsOnceWithDependencyIdentity(string type, bool mappingFunction, HttpStatusCode status)
         {
             using var source = Context("source", ListResponse);
-            using var target = Context("target", (_, _) =>
-                CoreTestContext.Error("System.ArgumentException", "List does not exist.", -2147024809));
-            var mapping = BasePageTransformator.LoadDefaultWebPartMapping();
-            var definition = mapping.WebParts.Single(p => p.Type == type);
-            if (mappingFunction)
+            using var target = Context("target", (request, _) =>
             {
-                definition.Properties = new[] { new Property { Name = "ListId", Type = PropertyType.guid } };
-                definition.Mappings = new Mappings { Mapping = new[] { new PnP.Core.Modernization.Mapping
-                {
-                    Default = true, Functions = "{ListId} = ListCrossSiteCheck({ListId})"
-                } } };
-            }
-            var part = Part(definition);
-            part.Properties["ListId"] = ListId.ToString();
-            part.Properties["ListName"] = ListId.ToString();
+                StringAssert.Contains(request.RequestUri.AbsolutePath, "/getbytitle(");
+                var response = CoreTestContext.Error("System.IO.FileNotFoundException", "List does not exist.", -2147024894);
+                response.StatusCode = status;
+                return response;
+            });
+            var mapping = ListMapping(type, mappingFunction, out var part);
             var page = Page(target);
             var warnings = new List<LogEntry>();
             var observer = Observer(warnings);
@@ -132,15 +131,16 @@ namespace PnP.Core.Modernization.Tests.Transform
             observer.Verify(log => log.Error(It.IsAny<LogEntry>()), Times.Never);
         }
 
-        [TestMethod]
-        public void AvailableListRetainsControlWithoutSkipWarning()
+        [DataTestMethod]
+        [DataRow(WebParts.XsltListView, false)]
+        [DataRow(WebParts.ListView, false)]
+        [DataRow(WebParts.XsltListView, true)]
+        [DataRow(WebParts.ListView, true)]
+        public void AvailableListRetainsControlWithoutSkipWarning(string type, bool mappingFunction)
         {
             using var source = Context("source", ListResponse);
             using var target = Context("target", ListResponse);
-            var mapping = BasePageTransformator.LoadDefaultWebPartMapping();
-            var part = Part(mapping.WebParts.Single(p => p.Type == WebParts.XsltListView));
-            part.Properties["ListId"] = ListId.ToString();
-            part.Properties["XmlDefinition"] = "<View/>";
+            var mapping = ListMapping(type, mappingFunction, out var part);
             var page = Page(target);
             var warnings = new List<LogEntry>();
 
@@ -148,6 +148,75 @@ namespace PnP.Core.Modernization.Tests.Transform
 
             Assert.AreEqual(1, page.Object.Controls.Count);
             Assert.AreEqual(0, warnings.Count);
+        }
+
+        [DataTestMethod]
+        [DataRow(false, "timeout")]
+        [DataRow(true, "timeout")]
+        [DataRow(false, "access")]
+        [DataRow(true, "access")]
+        [DataRow(false, "service")]
+        [DataRow(true, "service")]
+        [DataRow(false, "argument")]
+        [DataRow(true, "argument")]
+        public void DestinationLookupFailureIsLoggedAndRethrown(bool mappingFunction, string failure)
+        {
+            var sourceRequests = 0;
+            var targetRequests = 0;
+            using var source = Context("source", (request, body) =>
+            {
+                sourceRequests++;
+                return ListResponse(request, body);
+            });
+            var cause = new TimeoutException("Destination lookup timed out.");
+            var errorType = failure switch
+            {
+                "access" => "System.UnauthorizedAccessException",
+                "argument" => "System.ArgumentException",
+                _ => "Microsoft.SharePoint.SPException"
+            };
+            var errorCode = failure switch
+            {
+                "access" => -2147024891,
+                "argument" => -2147024809,
+                _ => -1
+            };
+            using var target = Context("target", (request, _) =>
+            {
+                StringAssert.Contains(request.RequestUri.AbsolutePath, "/getbytitle(");
+                targetRequests++;
+                if (failure == "timeout")
+                    throw cause;
+                return CoreTestContext.Error(errorType, "Destination lookup failed.", errorCode);
+            });
+            var mapping = ListMapping(WebParts.XsltListView, mappingFunction, out var part);
+            var page = Page(target);
+            var warnings = new List<LogEntry>();
+            var observer = Observer(warnings);
+
+            var error = Assert.ThrowsException<TargetInvocationException>(() =>
+                new ContentTransformator(source, target, page.Object, mapping, new PageTransformationInformation(null),
+                    new[] { observer.Object }).Transform(new List<WebPartEntity> { part }));
+
+            Assert.IsTrue(sourceRequests > 0, "The source lookup must succeed before the destination failure.");
+            Assert.IsTrue(targetRequests > 0);
+            Assert.AreEqual(0, page.Object.Controls.Count);
+            Assert.AreEqual(0, warnings.Count);
+            if (failure == "timeout")
+            {
+                Assert.AreSame(cause, error.InnerException);
+            }
+            else
+            {
+                Assert.IsInstanceOfType<SharePointRestServiceException>(error.InnerException);
+                var serviceError = (SharePointRestError)((SharePointRestServiceException)error.InnerException).Error;
+                Assert.AreEqual(errorType, serviceError.Code);
+                Assert.AreEqual(errorCode, serviceError.ServerErrorCode);
+                Assert.AreEqual(failure == "access" ? 403 : 500, serviceError.HttpResponseCode);
+                Assert.AreEqual("Destination lookup failed.", serviceError.Message);
+            }
+            observer.Verify(log => log.Error(It.Is<LogEntry>(entry =>
+                entry.Exception == error && !entry.IgnoreException)), Times.Once);
         }
 
         [TestMethod]
@@ -204,6 +273,31 @@ namespace PnP.Core.Modernization.Tests.Transform
             };
             return request.RequestUri.AbsolutePath.EndsWith("/lists", StringComparison.OrdinalIgnoreCase)
                 ? CoreTestContext.Json(new { value = new[] { list } }) : CoreTestContext.Json(list);
+        }
+
+        private static PageTransformation ListMapping(string type, bool mappingFunction, out WebPartEntity part)
+        {
+            var mapping = BasePageTransformator.LoadDefaultWebPartMapping();
+            var definition = mapping.WebParts.Single(p => p.Type == type);
+            if (mappingFunction)
+            {
+                definition.Properties = new[] { new Property { Name = "ListId", Type = PropertyType.guid } };
+                definition.Mappings = new Mappings { Mapping = new[] { new PnP.Core.Modernization.Mapping
+                {
+                    Default = true, Functions = "{ListId} = ListCrossSiteCheck({ListId})",
+                    ClientSideWebPart = new[] { new ClientSideWebPart
+                    {
+                        Type = ClientSideWebPartType.List, Order = "1",
+                        JsonControlData = "{\"properties\":{\"selectedListId\":\"{ListId}\"}}"
+                    } }
+                } } };
+            }
+            part = Part(definition);
+            part.Properties["ListId"] = ListId.ToString();
+            part.Properties["ListName"] = ListId.ToString();
+            part.Properties["XmlDefinition"] = "<View/>";
+            part.Properties["ListViewXml"] = "<View/>";
+            return mapping;
         }
 
         private static PnPContext Context(string name, Func<HttpRequestMessage, string, HttpResponseMessage> respond = null)
