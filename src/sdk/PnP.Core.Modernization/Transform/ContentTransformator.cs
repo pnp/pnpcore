@@ -142,7 +142,18 @@ namespace PnP.Core.Modernization.Transform
                 {
                     if (!webPartData.CrossSiteTransformationSupported)
                     {
-                        LogWarning(LogStrings.CrossSiteNotSupported, LogStrings.Heading_MappingWebParts);
+                        var type = webPart.TypeShort();
+                        if (type == WebParts.ContentByQuery.GetTypeShort() ||
+                            type == WebParts.ContentBySearch.GetTypeShort() ||
+                            type == WebParts.ResultScript.GetTypeShort())
+                        {
+                            LogWarning(string.Format(LogStrings.Warning_CrossSiteQuerySkipped,
+                                webPart.Title, type, webPart.Id), LogStrings.Heading_MappingWebParts);
+                        }
+                        else
+                        {
+                            LogWarning(LogStrings.CrossSiteNotSupported, LogStrings.Heading_MappingWebParts);
+                        }
                         continue;
                     }
                 }
@@ -164,7 +175,7 @@ namespace PnP.Core.Modernization.Transform
                         // NotAvailableAtTargetException is used to "skip" a web part since it's not valid for the target site collection (only applies to cross site collection transfers)
                         if (ex.InnerException is NotAvailableAtTargetException)
                         {
-                            LogError(LogStrings.Error_NotValidForTargetSiteCollection, LogStrings.Heading_MappingWebParts, ex, true);
+                            LogUnavailableWebPart(webPart, ex);
                             continue;
                         }
 
@@ -222,7 +233,7 @@ namespace PnP.Core.Modernization.Transform
                             // NotAvailableAtTargetException is used to "skip" a web part since it's not valid for the target site collection (only applies to cross site collection transfers)
                             if (ex.InnerException is NotAvailableAtTargetException)
                             {
-                                LogError(LogStrings.Error_NotValidForTargetSiteCollection, LogStrings.Heading_MappingWebParts, ex, true);
+                                LogUnavailableWebPart(webPart, ex);
                                 continue;
                             }
 
@@ -260,6 +271,13 @@ namespace PnP.Core.Modernization.Transform
                     }
                 }
 
+                if (combinedMappinglist.Count == 0 && webPart.TypeShort() == WebParts.SimpleForm.GetTypeShort())
+                {
+                    LogWarning(string.Format(LogStrings.Warning_SimpleFormOmitted,
+                        webPart.Title, webPart.TypeShort(), webPart.Id, mapping.Name), LogStrings.Heading_MappingWebParts);
+                }
+
+                bool siteFeedReplacedByNews = false;
                 // Get the order of the last inserted control in this column
                 int order = LastColumnOrder(webPart.Row - 1, webPart.Column - 1);
                 // Interate the controls for this mapping using their order
@@ -583,6 +601,11 @@ namespace PnP.Core.Modernization.Transform
                             myWebPart.PropertiesJson = jsonDecoded;
 
                             page.AddControl(myWebPart, page.Sections[webPart.Row - 1].Columns[webPart.Column - 1], order);
+                            if (webPart.TypeShort() == WebParts.SiteFeed.GetTypeShort() &&
+                                map.ClientSideWebPart.Type == ClientSideWebPartType.News)
+                            {
+                                siteFeedReplacedByNews = true;
+                            }
                             LogInfo($"{LogStrings.ContentAdded} '{ myWebPart.Title }' {LogStrings.ContentClientToTargetPage}", LogStrings.Heading_AddingWebPartsToPage);
                         }
                         else
@@ -592,12 +615,31 @@ namespace PnP.Core.Modernization.Transform
 
                     }
                 }
+                if (siteFeedReplacedByNews)
+                {
+                    LogWarning(string.Format(LogStrings.Warning_SiteFeedReplacedByNews,
+                        webPart.Title, webPart.TypeShort(), webPart.Id), LogStrings.Heading_MappingWebParts);
+                }
             }
 
             LogInfo(LogStrings.ContentTransformationComplete, LogStrings.Heading_ContentTransform);
         }
 
         #region Helper methods
+        private void LogUnavailableWebPart(WebPartEntity webPart, Exception exception)
+        {
+            var type = webPart.TypeShort();
+            if (type == WebParts.XsltListView.GetTypeShort() || type == WebParts.ListView.GetTypeShort())
+            {
+                LogWarning(string.Format(LogStrings.Warning_ListViewSkipped,
+                    webPart.Title, type, webPart.Id, exception.InnerException.Message), LogStrings.Heading_MappingWebParts);
+            }
+            else
+            {
+                LogError(LogStrings.Error_NotValidForTargetSiteCollection, LogStrings.Heading_MappingWebParts, exception, true);
+            }
+        }
+
         private bool IsCrossSiteTransfer()
         {
 

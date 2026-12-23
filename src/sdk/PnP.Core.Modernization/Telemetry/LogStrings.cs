@@ -239,6 +239,10 @@
         public const string NothingToTransform = "There is nothing to transform - no web parts found";
         public const string NotTransformingTitleBar = "Not transforming Title Bar - this is not used in modern pages";
         public const string CrossSiteNotSupported = "Skipping this web part's transformation - cross site not supported";
+        public const string Warning_CrossSiteQuerySkipped = "Skipped query/search web part '{0}' ({1}, ID {2}): its mapping does not support cross-site transformation. Its controls and results are not migrated, even when the source has no results. Configure a modern query/search replacement at the destination.";
+        public const string Warning_ListViewSkipped = "Skipped list/view web part '{0}' ({1}, ID {2}): {3} Verify the destination list/library and view and the migration identity's access, then migrate or configure the dependency separately before retrying. Page conversion does not copy list data.";
+        public const string Warning_SimpleFormOmitted = "Omitted HTML form '{0}' ({1}, ID {2}): selected mapping '{3}' contains no modern controls. Form fields, submit actions and connections are not preserved. Recreate the form using a supported modern solution or provide an explicit mapping; script execution is not enabled by this conversion.";
+        public const string Warning_SiteFeedReplacedByNews = "Replaced Site Feed '{0}' ({1}, ID {2}) with News. News does not preserve conversations or posting behavior. Configure a separate modern conversation solution if those capabilities are required.";
         public const string ContentWebPartBeingTransformed = "Web Part:'{0}' of type '{1}' is being transformed";
         public const string ProcessingSelectorFunctions = "Processing selector functions";
         public const string ProcessingMappingFunctions = "Processing mapping functions";

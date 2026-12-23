@@ -16,6 +16,48 @@ namespace PnP.Core.Modernization.Tests.Transform
     public class PageTransformatorTests
     {
         [DataTestMethod]
+        [DataRow("{B6917CB1-93A0-4B97-A84D-7CF49975D4EC}", true)]
+        [DataRow("b6917cb1-93a0-4b97-a84d-7cf49975d4ec", true)]
+        [DataRow("invalid", false)]
+        [DataRow(null, false)]
+        public void ModernPageGuardAcceptsStreamGuidFormatting(string applicationId, bool modern)
+        {
+            using var context = CoreTestContext.Create(respond: (_, _) =>
+                CoreTestContext.Json(new { value = Array.Empty<object>() }));
+            var item = CoreTestContext.Item(context);
+            item[Constants.FileRefField] = "/sites/test/SitePages/input.aspx";
+            item[Constants.FileLeafRefField] = "input.aspx";
+            item[Constants.ClientSideApplicationIdField] = applicationId;
+            item["PageLayoutType"] = "Article";
+            var transformator = new PageTransformator(context, new PageTransformation());
+            var observer = new Mock<ILogObserver>();
+            transformator.RegisterObserver(observer.Object);
+
+            var error = Assert.ThrowsException<ArgumentException>(() =>
+                transformator.Transform(new PageTransformationInformation(item) { SkipTelemetry = true }));
+
+            var expected = modern ? LogStrings.Error_SourcePageIsModern : LogStrings.Error_BasicASPXPageCannotTransform;
+            Assert.AreEqual(expected, error.Message);
+            observer.Verify(log => log.Error(It.Is<LogEntry>(entry => entry.Message == expected)), Times.Once);
+        }
+
+        [DataTestMethod]
+        [DataRow("WikiField", "Classic wiki", "WikiPage")]
+        [DataRow("HTML_x0020_File_x0020_Type", "SharePoint.WebPartPage.Document", "WebPartPage")]
+        [DataRow("Body", "Classic blog", "BlogPage")]
+        public void ModernGuidDetectionPreservesClassicPageTypes(string field, string value, string expected)
+        {
+            using var context = CoreTestContext.Create();
+            var item = CoreTestContext.Item(context);
+            item[field] = value;
+            item[Constants.ClientSideApplicationIdField] = Guid.Empty;
+            Assert.AreEqual(expected, item.PageType());
+            item[Constants.ClientSideApplicationIdField] = Constants.FeatureId_Web_ModernPage;
+            item[field] = null;
+            Assert.AreEqual("ClientSidePage", item.PageType());
+        }
+
+        [DataTestMethod]
         [DataRow(false)]
         [DataRow(true)]
         public void SummaryLinksUsesCoreProtocolOnlyWhenLosslessFieldDataIsNeeded(bool populated)
