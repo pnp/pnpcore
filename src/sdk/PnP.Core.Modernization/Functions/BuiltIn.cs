@@ -1077,6 +1077,26 @@ namespace PnP.Core.Modernization.Functions
         #endregion
 
         #region Picture library slideshow functions
+        [FunctionDocumentation(Description = "Resolves the slideshow library at the destination and warns when its dependency is unavailable.",
+                               Example = "{LibraryGuid} = PictureLibrarySlideshowCrossSiteCheck({LibraryGuid})")]
+        [InputDocumentation(Name = "{LibraryGuid}", Description = "Source picture library ID")]
+        [OutputDocumentation(Name = "{LibraryGuid}", Description = "Destination picture library ID")]
+        public string PictureLibrarySlideshowCrossSiteCheck(Guid libraryGuid)
+        {
+            try
+            {
+                return ListCrossSiteCheck(libraryGuid);
+            }
+            catch (NotAvailableAtTargetException ex)
+            {
+                LogWarning($"Picture library slideshow skipped: {ex.Message} " +
+                    $"Destination: {this.clientContext.Uri}. Make the picture library available at the destination with the same title, " +
+                    "or configure an Image Gallery there after conversion. Page conversion does not migrate the library or its pictures.",
+                    LogStrings.Heading_BuiltInFunctions);
+                throw;
+            }
+        }
+
         [FunctionDocumentation(Description = "Builds a dynamic Image Gallery carousel from a picture library slideshow. View filtering and random ordering are not preserved.",
                                Example = "{ImageGalleryJson} = PictureLibrarySlideshowToImageGalleryProperties({LibraryGuid},{Layout},{Speed},{ShowToolbar},{ViewGuid},{Mode},{Title},{ChromeType})")]
         [InputDocumentation(Name = "{LibraryGuid}", Description = "Picture library ID in the destination web")]
@@ -1661,18 +1681,38 @@ namespace PnP.Core.Modernization.Functions
                 }
             }
 
-            // Rewrite url's if needed
-            if (!this.baseTransformationInformation.SkipUrlRewrite)
-            {
-                text = this.urlTransformator.Transform(text);
-            }
-
             var summaryLinksHtmlTransformator = new SummaryLinksHtmlTransformator(base.RegisteredLogObservers)
             {
                 WebPartTitle = webPartTitle
             };
 
-            return summaryLinksHtmlTransformator.Transform(text, false);
+            text = summaryLinksHtmlTransformator.Transform(text, false);
+            using (var document = new HtmlParser().ParseDocument(text))
+            {
+                var assetTransfer = IsCrossSiteTransfer()
+                    ? new AssetTransfer(this.sourceClientContext, this.clientContext, base.RegisteredLogObservers)
+                    : null;
+                foreach (var anchor in document.QuerySelectorAll("a[href]"))
+                {
+                    var url = anchor.GetAttribute("href");
+                    var assetPath = ReturnServerRelativePath(url);
+                    if (assetTransfer != null && assetTransfer.ValidateAssetInSupportedLocation(assetPath))
+                    {
+                        var transferred = assetTransfer.TransferAsset(assetPath, this.clientSidePage?.PageTitle);
+                        if (!string.IsNullOrEmpty(transferred))
+                        {
+                            anchor.SetAttribute("href", transferred);
+                        }
+                        // A failed transfer must not rewrite the retained source link to a nonexistent target.
+                        continue;
+                    }
+                    if (!this.baseTransformationInformation.SkipUrlRewrite)
+                    {
+                        anchor.SetAttribute("href", this.urlTransformator.Transform(url));
+                    }
+                }
+                return document.Body.InnerHtml;
+            }
         }
 
         /// <summary>

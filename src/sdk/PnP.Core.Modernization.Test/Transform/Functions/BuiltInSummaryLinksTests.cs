@@ -61,6 +61,26 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
         }
 
         [TestMethod]
+        public void TextTransform_PreservesEncodedDescriptionsIncludingEntriesWithoutUrls()
+        {
+            var transformator = new SummaryLinksHtmlTransformator();
+            var description = "<div title='_description'>Arrival &amp; &lt;script&gt;alert(1)&lt;/script&gt;</div>";
+            var html = Group + Entry("Linked", UrlField("https://example.org/") + description) +
+                Entry("Missing", description) + Link("No description", "https://example.org/other");
+            using var document = new HtmlParser().ParseDocument(transformator.Transform(html, false));
+            var items = document.QuerySelectorAll("li");
+            Assert.AreEqual(3, items.Length);
+            foreach (var item in items.Take(2))
+            {
+                Assert.AreEqual("Arrival & <script>alert(1)</script>", item.QuerySelector("span").TextContent);
+                Assert.IsNotNull(item.QuerySelector("br"));
+            }
+            Assert.IsNull(items[2].QuerySelector("br"));
+            Assert.AreEqual(0, document.QuerySelectorAll("script").Length);
+            Assert.AreEqual(2, document.QuerySelectorAll("a").Length);
+        }
+
+        [TestMethod]
         public void GetLinks_PreservesValidUrlsAndMetadataWithoutTreatingGroupsAsMissingUrls()
         {
             var observer = new Mock<ILogObserver>();
@@ -230,6 +250,70 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
             return useQuickLinks
                 ? WebUtility.HtmlDecode(TokenParser.ReplaceTokens(selectedMapping.ClientSideWebPart.Single().JsonControlData, webPart))
                 : TokenParser.ReplaceTokens(selectedMapping.ClientSideText.Single().Text, webPart);
+        }
+
+        [DataTestMethod]
+        [DataRow(false, false, false)]
+        [DataRow(false, false, true)]
+        [DataRow(true, false, false)]
+        [DataRow(true, false, true)]
+        [DataRow(true, true, false)]
+        [DataRow(true, true, true)]
+        public void SummaryLinksMapping_UsesActualTransferredAssetAndPreservesInPlaceLinks(
+            bool crossSite, bool useQuickLinks, bool skipUrlRewrite)
+        {
+            using var source = CreateContext(SourceUrl);
+            using var target = CreateContext(crossSite ? TargetUrl : SourceUrl);
+            const string folder = "/sites/summary-target/SiteAssets/SitePages/summary-links-test";
+            var original = $"/sites/summary-source/SiteAssets/campus-{crossSite}-{useQuickLinks}-{skipUrlRewrite}.png";
+            const string transferred = folder + "/actual-campus.png";
+            var id = Guid.NewGuid();
+            var library = new
+            {
+                Id = id, Title = "Site Assets",
+                RootFolder = new { UniqueId = id, ServerRelativeUrl = "/sites/summary-target/SiteAssets" }
+            };
+            var folders = new[]
+            {
+                new { UniqueId = Guid.NewGuid(), Name = "SitePages", ServerRelativeUrl = "/sites/summary-target/SiteAssets/SitePages" },
+                new { UniqueId = Guid.NewGuid(), Name = "summary-links-test", ServerRelativeUrl = folder }
+            };
+            CoreTestContext.SetResponse(target, (request, _) =>
+            {
+                var path = request.RequestUri.AbsolutePath;
+                if (path.Contains("EnsureSiteAssetsLibrary", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(library);
+                Assert.AreEqual("GET", request.Method.Method, "The cached transfer must not upload again.");
+                if (path.Contains("GetFileBy", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new { ListId = id, UniqueId = id });
+                if (path.EndsWith("/lists", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new { value = new[] { library } });
+                if (path.Contains("/lists", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(library);
+                if (path.EndsWith("/folders", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new { value = folders });
+                if (path.Contains("GetFolderBy", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(folders.Last());
+                throw new InvalidOperationException("Unexpected asset request: " + request.RequestUri);
+            });
+            new AssetTransfer(source, target).StoreAssetTransferred(new AssetTransferredEntity
+            {
+                SourceAssetUrl = original, TargetAssetFolderUrl = folder, TargetAssetTransferredUrl = transferred
+            });
+            var observer = new Mock<ILogObserver>();
+            var html = Entry("Campus", UrlField(original) + "<div title='_description'>Accessible arrival</div>");
+            var output = ProcessMapping(source, target, observer, html, useQuickLinks, skipUrlRewrite);
+            if (useQuickLinks)
+            {
+                var data = JObject.Parse(output);
+                Assert.AreEqual(transferred, (string)data["serverProcessedContent"]["links"]["items[0].sourceItem.url"]);
+            }
+            else
+            {
+                using var document = new HtmlParser().ParseDocument(output);
+                Assert.AreEqual(crossSite ? transferred : original, document.QuerySelector("a").GetAttribute("href"));
+                StringAssert.Contains(document.QuerySelector("li").TextContent, "Accessible arrival");
+            }
         }
 
         private static PnPContext CreateContext(string siteUrl)
