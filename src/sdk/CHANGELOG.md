@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - Fixed modernization AngleSharp compatibility for PowerShell 3.x and future 4.x #1954 [YifengMao - YifengMao]
 - Fixes field XML cache not being thread safe. #1949 [jeppesc11 - Jeppe Mastrup Spanggaard]
 - Fixed publishing layout discovery, Markdown content loss and wiki theme color lookup in page modernization #1960 [YifengMao - YifengMao]
+- Fixed minor page modernization bugs #1966 (PRs #1967, #1968, #1969, #1970, #1971, #1972, #1973) [YifengMao - YifengMao]
 
 ## [1.19]
 
