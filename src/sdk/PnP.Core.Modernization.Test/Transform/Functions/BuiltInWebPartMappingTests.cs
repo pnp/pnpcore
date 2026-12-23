@@ -334,6 +334,29 @@ namespace PnP.Core.Modernization.Test.Transform.Functions
         }
 
         [TestMethod]
+        public void SlideshowMapping_MissingTargetLibraryWarnsAndStillSkipsWithoutWriting()
+        {
+            using var source = CreateContext(SourceUrl);
+            using var target = CoreTestContext.Create(TargetUrl, (request, _) =>
+            {
+                Assert.AreEqual("GET", request.Method.Method, "Conversion must not migrate the library.");
+                return new System.Net.Http.HttpResponseMessage(HttpStatusCode.NotFound)
+                {
+                    Content = new System.Net.Http.StringContent("{\"error\":{\"code\":\"-1\",\"message\":\"List not found\"}}")
+                };
+            });
+            var observer = new Mock<ILogObserver>();
+            var exception = Assert.ThrowsException<TargetInvocationException>(() =>
+                Transform(source, target, Slideshow, SlideshowProperties(), observer.Object));
+            Assert.IsInstanceOfType(exception.InnerException, typeof(NotAvailableAtTargetException));
+            observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                entry.Message.Contains("Picture library slideshow skipped") &&
+                entry.Message.Contains(SourceLibraryId.ToString()) &&
+                entry.Message.Contains("Pictures") && entry.Message.Contains(TargetUrl) &&
+                entry.Message.Contains("same title") && entry.Message.Contains("does not migrate"))), Times.Once);
+        }
+
+        [TestMethod]
         public void ClientSideWebPart_PreservesMarkdownSourceAndPreviewThroughMapping()
         {
             using var context = CreateContext(SourceUrl);

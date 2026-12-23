@@ -252,10 +252,12 @@ namespace PnP.Core.Modernization.Functions
                 foreach (var dimension in new[] { "width", "height" })
                 {
                     var value = iframe.GetAttribute(dimension);
-                    if (int.TryParse(value, out var pixels) && pixels > 0)
+                    if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var pixels) || pixels <= 0)
                     {
-                        normalized.SetAttribute(dimension, pixels.ToString(CultureInfo.InvariantCulture));
+                        // Modern Embed requires dimensions; classic iframes default to 300 by 150.
+                        pixels = dimension == "width" ? 300 : 150;
                     }
+                    normalized.SetAttribute(dimension, pixels.ToString(CultureInfo.InvariantCulture));
                 }
                 if (iframe.HasAttribute("allowfullscreen"))
                 {

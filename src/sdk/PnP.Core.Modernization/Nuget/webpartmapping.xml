@@ -659,7 +659,7 @@ configure the page transformation engine to use the community script editor. You
         <!-- Cross-site transformation requires a destination library with the same name.
              Image Gallery uses dynamic library contents; classic view filtering and random ordering are not preserved. -->
         <Properties>
-          <Property Name="LibraryGuid" Type="guid" Functions="{LibraryGuid} = ListCrossSiteCheck({LibraryGuid});"/>
+          <Property Name="LibraryGuid" Type="guid" Functions="{LibraryGuid} = PictureLibrarySlideshowCrossSiteCheck({LibraryGuid});"/>
           <Property Name="Layout" Type="string"/>
           <Property Name="Speed" Type="integer"/>
           <Property Name="ShowToolbar" Type="bool"/>
