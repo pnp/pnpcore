@@ -1768,6 +1768,18 @@ namespace PnP.Core.Modernization.Functions
         #endregion
 
         #region Contact functions
+        [SelectorDocumentation(Description = "Distinguishes an unassigned contact from a failed user lookup.",
+                               Example = "ContactSelector({ContactLoginName},{PersonEmail})")]
+        [InputDocumentation(Name = "{ContactLoginName}", Description = "Configured contact account")]
+        [InputDocumentation(Name = "{PersonEmail}", Description = "Resolved email or account name")]
+        [OutputDocumentation(Name = "Unassigned", Description = "No contact configured")]
+        [OutputDocumentation(Name = "InvalidUser", Description = "Configured contact could not be resolved")]
+        [OutputDocumentation(Name = "ValidUser", Description = "User info is valid")]
+        public string ContactSelector(string loginName, string person)
+        {
+            return string.IsNullOrWhiteSpace(loginName) ? "Unassigned" : UserExistsSelector(person);
+        }
+
         /// <summary>
         /// Checks if the passed value is a user or not
         /// </summary>
@@ -1809,7 +1821,7 @@ namespace PnP.Core.Modernization.Functions
             //TODO: On-Prem User Mapping
             Dictionary<string, string> result = new Dictionary<string, string>();
 
-            if (string.IsNullOrEmpty(person))
+            if (string.IsNullOrWhiteSpace(person))
             {
                 result.Add("PersonName", "");
                 result.Add("PersonEmail", "");
