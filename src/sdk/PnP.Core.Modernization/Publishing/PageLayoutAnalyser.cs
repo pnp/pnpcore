@@ -842,7 +842,7 @@ namespace PnP.Core.Modernization.Publishing
                             // Copy basic fields
                             WebPartField wpf = new WebPartField()
                             {
-                                Name = spField.StaticName,
+                                Name = spField.TypeAsString == "Image" ? spField.InternalName : spField.StaticName,
                                 Row = webPartField.Row,
                                 //RowSpecified = webPartField.RowSpecified,
                                 Column = webPartField.Column,
@@ -866,7 +866,7 @@ namespace PnP.Core.Modernization.Publishing
                                     {
                                         Name = property.Name,
                                         Type = this.CastToEnum<WebPartProperyType>(property.Type),
-                                        Functions = property.Functions,
+                                        Functions = property.Functions?.Replace("{SourceField}", $"{{{wpf.Name}}}"),
                                     });
                                 }
 

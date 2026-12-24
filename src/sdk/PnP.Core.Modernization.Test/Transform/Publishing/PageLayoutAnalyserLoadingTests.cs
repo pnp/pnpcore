@@ -119,6 +119,60 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
             observer.Verify(log => log.Error(It.IsAny<LogEntry>()), Times.Never);
         }
 
+        [DataTestMethod]
+        [DataRow(false, "")]
+        [DataRow(true, "<a href='/other'><img src='/other.png' alt='Other'></a>")]
+        public void MissingAssociationBindsImageFunctionsToTheMatchedField(bool useFieldId, string defaultImage)
+        {
+            const string layoutPath = "/sites/test/_catalogs/masterpage/Hero.aspx";
+            var fileId = Guid.NewGuid();
+            var field = new
+            {
+                Id = Guid.NewGuid(), InternalName = "HeroImage", StaticName = useFieldId ? "Hero" : "HeroImage",
+                TypeAsString = "Image", Hidden = false
+            };
+            var fieldName = useFieldId ? field.Id.ToString() : field.StaticName;
+            using var context = CoreTestContext.Create(respond: (request, _) =>
+            {
+                var path = request.RequestUri.AbsolutePath;
+                if (path.Contains("/GetFileBy", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new
+                    {
+                        UniqueId = fileId, ServerRelativeUrl = layoutPath,
+                        ListItemAllFields = new { Id = 7, FileLeafRef = "Hero.aspx", FileRef = layoutPath, PublishingAssociatedContentType = "" }
+                    });
+                if (path.EndsWith("/contenttypes", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new { value = new[] { new { StringId = "0x0102", Fields = new[] { field } } } });
+                if (path.EndsWith("/download.aspx", StringComparison.OrdinalIgnoreCase))
+                    return new HttpResponseMessage(HttpStatusCode.OK)
+                    {
+                        Content = new StringContent(
+                            "<%@ Register Tagprefix='Publishing' Namespace='Microsoft.SharePoint.Publishing.WebControls' %>" +
+                            $"<Publishing:RichImageField FieldName='{fieldName}' runat='server' />")
+                    };
+                throw new InvalidOperationException($"Unexpected request: {request.RequestUri}");
+            });
+            var page = CoreTestContext.Item(context);
+            page[Constants.PublishingPageLayoutField] = Mock.Of<IFieldUrlValue>(
+                value => value.Url == "https://contoso.sharepoint.com" + layoutPath);
+            page[Constants.ContentTypeIdField] = "0x0102";
+            page["HeroImage"] = "<a href='/hero'><img src='/hero.png' alt='Hero'></a>";
+            page["PublishingPageImage"] = defaultImage;
+            page["PublishingImageCaption"] = "<p>Caption</p>";
+
+            var image = new PageLayoutAnalyser(context).AnalysePageLayoutFromPublishingPage(page).WebParts.Single();
+            var processor = new PublishingFunctionProcessor(page, context, context,
+                new PublishingPageTransformation(), new PublishingPageTransformationInformation(page));
+            var values = image.Property.ToDictionary(p => p.Name, p =>
+                processor.Process(p.Functions, p.Name, PublishingFunctionProcessor.FieldType.String).Item2);
+
+            Assert.AreEqual("HeroImage", image.Name);
+            Assert.AreEqual("/hero.png", values["ImageUrl"]);
+            Assert.AreEqual("Hero", values["AlternativeText"]);
+            Assert.AreEqual("/hero", values["Anchor"]);
+            Assert.AreEqual("Caption", values["Caption"]);
+        }
+
         [TestMethod]
         public void GalleryAnalysisLoadsNativeLayoutFieldsAcrossCamlPages()
         {
