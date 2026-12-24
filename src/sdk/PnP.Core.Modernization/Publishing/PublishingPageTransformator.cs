@@ -525,7 +525,7 @@ namespace PnP.Core.Modernization.Publishing
                 Start();
 #endif
                 PublishingPageHeaderTransformator headerTransformator = new PublishingPageHeaderTransformator(publishingPageTransformationInformation, sourceClientContext, targetClientContext, publishingModel, base.RegisteredLogObservers);
-                headerTransformator.TransformHeader(ref targetPage);
+                headerTransformator.TransformHeader(ref targetPage, pageLayoutMappingModel);
 
 #if DEBUG && MEASURE
                 Stop("Target page header");

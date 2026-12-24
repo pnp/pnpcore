@@ -122,6 +122,12 @@ namespace PnP.Core.Modernization.Publishing
         /// <param name="pageLayoutItem">Page layout list item</param>
         public PageLayout AnalysePageLayout(IListItem pageLayoutItem)
         {
+            return AnalysePageLayout(pageLayoutItem, null, out _);
+        }
+
+        private PageLayout AnalysePageLayout(IListItem pageLayoutItem, IListItem publishingPage, out bool usesPageSchema)
+        {
+            usesPageSchema = false;
             try
             {
                 // REST omits native publishing fields even when explicitly selected.
@@ -140,25 +146,49 @@ namespace PnP.Core.Modernization.Publishing
                     }).Items.Single();
                 }
 
-                // Get the associated page layout content type
-                string assocContentType = pageLayoutItem[Constants.PublishingAssociatedContentTypeField].ToString();
-                var assocContentTypeParts = assocContentType.Split(new string[] { ";#" }, StringSplitOptions.RemoveEmptyEntries);
-
-                // Load content type fields in memory once
-                IFieldCollection contentTypeFields = LoadContentTypeFields(assocContentTypeParts[1]);
-                if (contentTypeFields == null)
+                var fileName = pageLayoutItem[Constants.FileLeafRefField].ToString();
+                pageLayoutItem.Values.TryGetValue(Constants.PublishingAssociatedContentTypeField, out var association);
+                IFieldCollection contentTypeFields;
+                if (string.IsNullOrWhiteSpace(association?.ToString()))
                 {
-                    LogWarning(string.Format(LogStrings.Warning_MissingLayoutContentType,
-                        pageLayoutItem[Constants.FileLeafRefField], assocContentTypeParts[1]), LogStrings.Heading_PageLayoutAnalyser);
-                    return null;
+                    contentTypeFields = publishingPage == null ? null : LoadPageContentTypeFields(publishingPage);
+                    if (contentTypeFields == null || !contentTypeFields.AsRequested().Any())
+                    {
+                        LogWarning(string.Format(LogStrings.Warning_NoLayoutSchema, fileName), LogStrings.Heading_PageLayoutAnalyser);
+                        return null;
+                    }
+
+                    usesPageSchema = true;
+                    LogWarning(string.Format(LogStrings.Warning_UsingPageContentType, fileName), LogStrings.Heading_PageLayoutAnalyser);
+                }
+                else
+                {
+                    var parts = association.ToString().Split(new[] { ";#" }, StringSplitOptions.RemoveEmptyEntries);
+                    if (parts.Length != 2 || !Regex.IsMatch(parts[1], @"^0[xX][0-9a-fA-F]+$"))
+                    {
+                        LogWarning(string.Format(LogStrings.Warning_NoLayoutSchema, fileName), LogStrings.Heading_PageLayoutAnalyser);
+                        return null;
+                    }
+
+                    contentTypeFields = LoadContentTypeFields(parts[1]);
+                    if (contentTypeFields == null)
+                    {
+                        LogWarning(string.Format(LogStrings.Warning_MissingLayoutContentType, fileName, parts[1]), LogStrings.Heading_PageLayoutAnalyser);
+                        return null;
+                    }
                 }
 
-                // Extact page header
                 var extractedHeader = ExtractPageHeaderFromPageLayoutAssociatedContentType(contentTypeFields);
 
                 // Analyze the pagelayout file content
                 var extractedHtmlBlocks = ExtractControlsFromPageLayoutHtml(pageLayoutItem);
-                extractedHtmlBlocks.WebPartFields = CleanExtractedWebPartFields(extractedHtmlBlocks.WebPartFields, contentTypeFields);
+                extractedHtmlBlocks.WebPartFields = CleanExtractedWebPartFields(extractedHtmlBlocks.WebPartFields, contentTypeFields, usesPageSchema);
+                if (usesPageSchema && extractedHtmlBlocks.WebPartFields.Count == 0 &&
+                    extractedHtmlBlocks.WebPartZones.Count == 0 && extractedHtmlBlocks.FixedWebParts.Count == 0)
+                {
+                    LogWarning(string.Format(LogStrings.Warning_NoLayoutControls, fileName), LogStrings.Heading_PageLayoutAnalyser);
+                    return null;
+                }
 
                 // Detect the fields that will become metadata in the target site
                 var extractedMetaDataFields = ExtractMetaDataFromPageLayoutAssociatedContentType(contentTypeFields, extractedHtmlBlocks.WebPartFields, extractedHeader);
@@ -172,7 +202,7 @@ namespace PnP.Core.Modernization.Publishing
                 var layoutMapping = new PageLayout()
                 {
                     // Display name of the page layout
-                    Name = Path.GetFileNameWithoutExtension(pageLayoutItem[Constants.FileLeafRefField].ToString()),
+                    Name = Path.GetFileNameWithoutExtension(fileName),
                     // Default to no page header for now
                     PageHeader = extractedHeader != null ? PageLayoutPageHeader.Custom : PageLayoutPageHeader.None,
                     // Default to autodetect layout model
@@ -228,8 +258,12 @@ namespace PnP.Core.Modernization.Publishing
         /// <param name="publishingPage">Publishing page to analyze the page layout for</param>
         public PageLayout AnalysePageLayoutFromPublishingPage(IListItem publishingPage)
         {
-            //Note: ListItemExtensions class contains this logic - reuse.
-            //TODO: Make more defensive, this could represent the wrong item 
+            return AnalysePageLayoutFromPublishingPage(publishingPage, out _);
+        }
+
+        internal PageLayout AnalysePageLayoutFromPublishingPage(IListItem publishingPage, out bool usesPageSchema)
+        {
+            usesPageSchema = false;
             var pageLayoutFileUrl = publishingPage.PageLayoutFile();
 
             if (!string.IsNullOrEmpty(pageLayoutFileUrl))
@@ -243,7 +277,7 @@ namespace PnP.Core.Modernization.Publishing
                         item => item.Id,
                         item => item.ParentList.QueryProperties(list => list.Id)));
 
-                return AnalysePageLayout(file.ListItemAllFields);
+                return AnalysePageLayout(file.ListItemAllFields, publishingPage, out usesPageSchema);
             }
             else
             {
@@ -721,6 +755,21 @@ namespace PnP.Core.Modernization.Publishing
             return fileContents;
         }
 
+        private static IFieldCollection LoadPageContentTypeFields(IListItem page)
+        {
+            page.Values.TryGetValue(Constants.ContentTypeIdField, out var value);
+            var contentTypeId = value?.ToString() ?? page.EnsureProperty(p => p.ContentType).EnsureProperty(c => c.Id);
+            if (string.IsNullOrWhiteSpace(contentTypeId))
+            {
+                return null;
+            }
+
+            // A list content type may have fields that its site parent doesn't have.
+            page.EnsureProperties(p => p.ParentList.QueryProperties(list => list.Id));
+            return page.ParentList.ContentTypes.QueryProperties(type => type.Fields)
+                .FirstOrDefault(type => type.StringId == contentTypeId)?.Fields;
+        }
+
         /// <summary>
         /// Loads the content type fields
         /// </summary>
@@ -761,7 +810,7 @@ namespace PnP.Core.Modernization.Publishing
         /// <param name="webPartFields">List of extracted web parts</param>
         /// <param name="spFields">Collection of fields</param>
         /// <returns></returns>
-        private List<WebPartField> CleanExtractedWebPartFields(List<WebPartField> webPartFields, IFieldCollection spFields)
+        private List<WebPartField> CleanExtractedWebPartFields(List<WebPartField> webPartFields, IFieldCollection spFields, bool usesPageSchema)
         {
             List<WebPartField> cleanedWebPartFields = new List<WebPartField>();
 
@@ -781,6 +830,10 @@ namespace PnP.Core.Modernization.Publishing
 
                     // Find the field, we'll use the field's type to get the 'default' transformation behaviour
                     IField spField = spFields.AsRequested().FirstOrDefault(p => p.StaticName.Equals(webPartField.Name, StringComparison.InvariantCultureIgnoreCase) || p.Id == fieldId);
+                    if (spField == null && usesPageSchema)
+                    {
+                        LogWarning(string.Format(LogStrings.Warning_FieldNotFoundInSourcePage, webPartField.Name), LogStrings.Heading_PageLayoutAnalyser);
+                    }
                     if (spField != null)
                     {
                         var webPartFieldDefaults = PublishingDefaults.WebPartFieldProperties.Where(p => p.FieldType.Equals(spField.TypeAsString));
@@ -789,7 +842,7 @@ namespace PnP.Core.Modernization.Publishing
                             // Copy basic fields
                             WebPartField wpf = new WebPartField()
                             {
-                                Name = spField.StaticName,
+                                Name = spField.TypeAsString == "Image" ? spField.InternalName : spField.StaticName,
                                 Row = webPartField.Row,
                                 //RowSpecified = webPartField.RowSpecified,
                                 Column = webPartField.Column,
@@ -813,7 +866,7 @@ namespace PnP.Core.Modernization.Publishing
                                     {
                                         Name = property.Name,
                                         Type = this.CastToEnum<WebPartProperyType>(property.Type),
-                                        Functions = property.Functions,
+                                        Functions = property.Functions?.Replace("{SourceField}", $"{{{wpf.Name}}}"),
                                     });
                                 }
 

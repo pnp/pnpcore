@@ -16,6 +16,89 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
     [TestCategory("Offline")]
     public class PageLayoutAnalyserLoadingTests
     {
+        [DataTestMethod]
+        [DataRow(null)]
+        [DataRow(" ")]
+        [DataRow(";#Incomplete;#")]
+        [DataRow("Article;#invalid")]
+        public void LayoutWithoutUsableAssociationAndNoPageIsSkippedWithGuidance(string association)
+        {
+            using var context = CoreTestContext.Create();
+            var item = CoreTestContext.Item(context);
+            item[Constants.FileLeafRefField] = "Incomplete.aspx";
+            item[Constants.PublishingAssociatedContentTypeField] = association;
+            var observer = new Mock<ILogObserver>();
+            var analyser = new PageLayoutAnalyser(context, new[] { observer.Object });
+
+            Assert.IsNull(analyser.AnalysePageLayout(item));
+            observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
+                entry.Message.Contains("Incomplete.aspx") && entry.Message.Contains("explicit page layout mapping"))), Times.Once);
+            observer.Verify(log => log.Error(It.IsAny<LogEntry>()), Times.Never);
+        }
+
+        [TestMethod]
+        public void MissingAssociationUsesOnlyTheCurrentPagesLibrarySchemaAndRetriesFailures()
+        {
+            var layoutName = $"Shared-{Guid.NewGuid():N}";
+            var layoutPath = $"/sites/test/_catalogs/masterpage/{layoutName}.aspx";
+            var fileId = Guid.NewGuid();
+            var observer = new Mock<ILogObserver>();
+            using var context = CoreTestContext.Create();
+            var page = CoreTestContext.Item(context);
+            page[Constants.PublishingPageLayoutField] = Mock.Of<IFieldUrlValue>(
+                value => value.Url == "https://contoso.sharepoint.com" + layoutPath);
+            var listId = page.ParentList.Id;
+            var contentTypeId = "0x0101";
+            var markup = "<%@ Register Tagprefix='Publishing' Namespace='Microsoft.SharePoint.Publishing.WebControls' %>" +
+                "<Publishing:RichHtmlField FieldName='PublishingPageContent' runat='server' />";
+            CoreTestContext.SetResponse(context, (request, _) =>
+            {
+                var path = request.RequestUri.AbsolutePath;
+                if (path.Contains("/GetFileBy", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new
+                    {
+                        UniqueId = fileId, ServerRelativeUrl = layoutPath,
+                        ListItemAllFields = new
+                        {
+                            Id = 7, FileLeafRef = layoutName + ".aspx", FileRef = layoutPath,
+                            PublishingAssociatedContentType = " "
+                        }
+                    });
+                if (path.EndsWith("/contenttypes", StringComparison.OrdinalIgnoreCase))
+                {
+                    StringAssert.Contains(path, listId.ToString());
+                    StringAssert.Contains(Uri.UnescapeDataString(request.RequestUri.Query).Replace('+', ' '),
+                        $"StringId eq '{contentTypeId}'");
+                    if (contentTypeId == "0x0101")
+                        return CoreTestContext.Json(new { value = Array.Empty<object>() });
+                    var name = contentTypeId == "0x0102" ? "PublishingPageContent" : "OtherContent";
+                    var field = new { Id = Guid.NewGuid(), InternalName = name, StaticName = name, TypeAsString = "HTML", Hidden = false };
+                    return CoreTestContext.Json(new { value = new[] { new { StringId = contentTypeId, Fields = new[] { field } } } });
+                }
+                if (path.EndsWith("/_layouts/15/download.aspx", StringComparison.OrdinalIgnoreCase))
+                    return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(markup) };
+                throw new InvalidOperationException($"Unexpected request: {request.RequestUri}");
+            });
+            var manager = new PageLayoutManager(new[] { observer.Object });
+            var mappings = manager.LoadDefaultPageLayoutMappingFile();
+            page[Constants.ContentTypeIdField] = contentTypeId;
+            Assert.ThrowsException<Exception>(() => manager.GetPageLayoutMappingModel(mappings, page));
+            observer.Verify(log => log.Warning(It.Is<LogEntry>(entry => entry.Message.Contains("explicit page layout mapping"))), Times.Once);
+
+            page[Constants.ContentTypeIdField] = contentTypeId = "0x0102";
+            var article = manager.GetPageLayoutMappingModel(mappings, page);
+            Assert.AreEqual("PublishingPageContent", article.WebParts.Single().Name);
+            observer.Verify(log => log.Warning(It.Is<LogEntry>(entry => entry.Message.Contains("source page's library content type"))), Times.Once);
+
+            page[Constants.ContentTypeIdField] = contentTypeId = "0x0103";
+            Assert.ThrowsException<Exception>(() => manager.GetPageLayoutMappingModel(mappings, page));
+            observer.Verify(log => log.Warning(It.Is<LogEntry>(entry => entry.Message.Contains("No content fields"))), Times.Once);
+            markup += "<Publishing:WebPartZone ID='Body' runat='server'></Publishing:WebPartZone>";
+            var zones = manager.GetPageLayoutMappingModel(mappings, page);
+            Assert.IsNull(zones.WebParts);
+            Assert.AreEqual("Body", zones.WebPartZones.Single().ZoneId);
+        }
+
         [TestMethod]
         public void MissingAssociatedContentTypeIdentifiesSkippedLayout()
         {
@@ -34,6 +117,60 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
             observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>
                 entry.Message.Contains("Unresolved.aspx") && entry.Message.Contains("0x0101"))), Times.Once);
             observer.Verify(log => log.Error(It.IsAny<LogEntry>()), Times.Never);
+        }
+
+        [DataTestMethod]
+        [DataRow(false, "")]
+        [DataRow(true, "<a href='/other'><img src='/other.png' alt='Other'></a>")]
+        public void MissingAssociationBindsImageFunctionsToTheMatchedField(bool useFieldId, string defaultImage)
+        {
+            const string layoutPath = "/sites/test/_catalogs/masterpage/Hero.aspx";
+            var fileId = Guid.NewGuid();
+            var field = new
+            {
+                Id = Guid.NewGuid(), InternalName = "HeroImage", StaticName = useFieldId ? "Hero" : "HeroImage",
+                TypeAsString = "Image", Hidden = false
+            };
+            var fieldName = useFieldId ? field.Id.ToString() : field.StaticName;
+            using var context = CoreTestContext.Create(respond: (request, _) =>
+            {
+                var path = request.RequestUri.AbsolutePath;
+                if (path.Contains("/GetFileBy", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new
+                    {
+                        UniqueId = fileId, ServerRelativeUrl = layoutPath,
+                        ListItemAllFields = new { Id = 7, FileLeafRef = "Hero.aspx", FileRef = layoutPath, PublishingAssociatedContentType = "" }
+                    });
+                if (path.EndsWith("/contenttypes", StringComparison.OrdinalIgnoreCase))
+                    return CoreTestContext.Json(new { value = new[] { new { StringId = "0x0102", Fields = new[] { field } } } });
+                if (path.EndsWith("/download.aspx", StringComparison.OrdinalIgnoreCase))
+                    return new HttpResponseMessage(HttpStatusCode.OK)
+                    {
+                        Content = new StringContent(
+                            "<%@ Register Tagprefix='Publishing' Namespace='Microsoft.SharePoint.Publishing.WebControls' %>" +
+                            $"<Publishing:RichImageField FieldName='{fieldName}' runat='server' />")
+                    };
+                throw new InvalidOperationException($"Unexpected request: {request.RequestUri}");
+            });
+            var page = CoreTestContext.Item(context);
+            page[Constants.PublishingPageLayoutField] = Mock.Of<IFieldUrlValue>(
+                value => value.Url == "https://contoso.sharepoint.com" + layoutPath);
+            page[Constants.ContentTypeIdField] = "0x0102";
+            page["HeroImage"] = "<a href='/hero'><img src='/hero.png' alt='Hero'></a>";
+            page["PublishingPageImage"] = defaultImage;
+            page["PublishingImageCaption"] = "<p>Caption</p>";
+
+            var image = new PageLayoutAnalyser(context).AnalysePageLayoutFromPublishingPage(page).WebParts.Single();
+            var processor = new PublishingFunctionProcessor(page, context, context,
+                new PublishingPageTransformation(), new PublishingPageTransformationInformation(page));
+            var values = image.Property.ToDictionary(p => p.Name, p =>
+                processor.Process(p.Functions, p.Name, PublishingFunctionProcessor.FieldType.String).Item2);
+
+            Assert.AreEqual("HeroImage", image.Name);
+            Assert.AreEqual("/hero.png", values["ImageUrl"]);
+            Assert.AreEqual("Hero", values["AlternativeText"]);
+            Assert.AreEqual("/hero", values["Anchor"]);
+            Assert.AreEqual("Caption", values["Caption"]);
         }
 
         [TestMethod]
@@ -95,10 +232,11 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
         }
 
         [DataTestMethod]
-        [DataRow(false, false, "<%@ Register")]
-        [DataRow(true, false, "<%@Register")]
-        [DataRow(true, true, "<%@\tRegister\r\n")]
-        public void PublishingPageAnalysisLoadsGalleryFieldsAndProducesPopulatedMapping(bool hasAssociatedContentType, bool hasFileName, string registration)
+        [DataRow(false, false, "<%@ Register", false)]
+        [DataRow(true, false, "<%@Register", false)]
+        [DataRow(true, true, "<%@\tRegister\r\n", false)]
+        [DataRow(false, false, "<%@ Register", true)]
+        public void PublishingPageAnalysisLoadsGalleryFieldsAndProducesPopulatedMapping(bool hasAssociatedContentType, bool hasFileName, string registration, bool nullCamlAssociation)
         {
             const string siteUrl = "https://contoso.sharepoint.com/sites/test";
             const string layoutPath = "/sites/test/_catalogs/masterpage/CustomLayout.aspx";
@@ -151,7 +289,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                                 new
                                 {
                                     Id = 7, FileLeafRef = "CustomLayout.aspx",
-                                    PublishingAssociatedContentType = $";#Custom Page;#{contentTypeId};#"
+                                    PublishingAssociatedContentType = nullCamlAssociation ? null : $";#Custom Page;#{contentTypeId};#"
                                 }
                             }
                         }
@@ -187,7 +325,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                         UniqueId = fileId, ServerRelativeUrl = layoutPath, ListItemAllFields = item
                     });
                 }
-                if (path.Contains("/lists", StringComparison.OrdinalIgnoreCase))
+                if (path.Contains("/lists", StringComparison.OrdinalIgnoreCase) && !path.Contains("/contenttypes", StringComparison.OrdinalIgnoreCase))
                 {
                     StringAssert.Contains(path, galleryId.ToString());
                     if (path.EndsWith("/items(7)", StringComparison.OrdinalIgnoreCase))
@@ -201,6 +339,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                 }
                 if (path.Contains("/contenttypes", StringComparison.OrdinalIgnoreCase))
                 {
+                    Assert.AreEqual(nullCamlAssociation, path.Contains("/lists", StringComparison.OrdinalIgnoreCase));
                     StringAssert.Contains(Uri.UnescapeDataString(request.RequestUri.AbsoluteUri), canonicalContentTypeId);
                     if (path.EndsWith("/contenttypes", StringComparison.OrdinalIgnoreCase))
                     {
@@ -214,6 +353,7 @@ namespace PnP.Core.Modernization.Tests.Transform.Publishing
                 throw new InvalidOperationException($"Unexpected layout fixture request: {request.Method} {request.RequestUri}");
             });
             var page = CoreTestContext.Item(context);
+            page[Constants.ContentTypeIdField] = canonicalContentTypeId;
             page[Constants.PublishingPageLayoutField] = Mock.Of<IFieldUrlValue>(
                 value => value.Url == siteUrl + "/_catalogs/masterpage/CustomLayout.aspx");
             var analyser = new PageLayoutAnalyser(context, new[] { new UnitTestLogObserver(failOnNonCritical: true) });

@@ -47,7 +47,11 @@ namespace PnP.Core.Modernization.Publishing
         {
             // Get the mapping model to use as it describes how the page header needs to be generated
             var publishingPageTransformationModel = new PageLayoutManager(this.RegisteredLogObservers).GetPageLayoutMappingModel(this.publishingPageTransformation, publishingPageTransformationInformation.SourcePage);
+            TransformHeader(ref targetPage, publishingPageTransformationModel);
+        }
 
+        internal void TransformHeader(ref IPage targetPage, PageLayout publishingPageTransformationModel)
+        {
             // Configure the page header
             if (publishingPageTransformationModel.PageHeader == PageLayoutPageHeader.None)
             {
