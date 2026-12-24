@@ -254,8 +254,26 @@ namespace PnP.Core.Admin.Model.Microsoft365
 
             PnPContext responseContext = null;
 
+            if (groupCreationOptions.AdministrativeUnitId.HasValue)
+            {
+                // The administrative unit members endpoint accepts any directory object type, so unlike
+                // /groups it needs the OData type to know that a group is being created.
+                graphGroupOptions.AdditionalData = new Dictionary<string, object>(graphGroupOptions.AdditionalData ?? new Dictionary<string, object>())
+                {
+                    ["@odata.type"] = "#microsoft.graph.group"
+                };
+            }
+
             var bodyContent = JsonSerializer.Serialize(graphGroupOptions, typeof(GraphGroupOptions), PnPConstants.JsonSerializer_IgnoreNullValues_CamelCase);
-            var response = await (context.Web as Web).RawRequestAsync(new ApiCall("groups", ApiType.Graph, bodyContent), HttpMethod.Post).ConfigureAwait(false);
+
+            // Creating a group inside an administrative unit goes through a different endpoint. Both endpoints
+            // return the created group, so the id read below to locate the linked SharePoint site is available
+            // either way.
+            string groupApiCall = groupCreationOptions.AdministrativeUnitId.HasValue
+                ? $"directory/administrativeUnits/{groupCreationOptions.AdministrativeUnitId.Value}/members"
+                : "groups";
+
+            var response = await (context.Web as Web).RawRequestAsync(new ApiCall(groupApiCall, ApiType.Graph, bodyContent), HttpMethod.Post).ConfigureAwait(false);
 
             if (response.StatusCode == HttpStatusCode.OK || response.StatusCode == HttpStatusCode.Created)
             {

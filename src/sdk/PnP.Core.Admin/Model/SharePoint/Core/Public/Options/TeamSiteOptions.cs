@@ -34,6 +34,15 @@ namespace PnP.Core.Admin.Model.SharePoint
         public Guid? SiteDesignId { get; set; }
 
         /// <summary>
+        /// Id of the Entra ID administrative unit to create the team site's Microsoft 365 group in, if any.
+        /// Requires the AdministrativeUnit.Read.All permission next to the permissions needed to create a
+        /// Microsoft 365 group. When using delegated permissions the signed in user additionally needs a
+        /// Groups Administrator or User Administrator role, either tenant wide or scoped to this
+        /// administrative unit.
+        /// </summary>
+        public Guid? AdministrativeUnitId { get; set; }
+
+        /// <summary>
         /// If true, only group members can post conversations to the group. Only applies when using application permissions to create the site.
         /// </summary>
         public bool? AllowOnlyMembersToPost { get; set; }
