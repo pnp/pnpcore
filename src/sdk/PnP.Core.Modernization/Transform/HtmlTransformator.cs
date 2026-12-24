@@ -91,10 +91,10 @@ namespace PnP.Core.Modernization.Transform
                 RemoveProseZeroWidthSpaces(document.Body);
                 PreserveStrikethrough(document.Body, document);
 
-                // Process headings: RTE does h2, h3, h4 while wiki does h1, h2, h3, h4. Wiki h4 to h6 will become (formatted) text
+                // Reserve h1 for the page title. Work deepest first so each heading shifts only once.
                 TransformHeadings(document, 6, 0);
                 TransformHeadings(document, 5, 0);
-                TransformHeadings(document, 4, 0);
+                TransformHeadings(document, 4, 5);
                 TransformHeadings(document, 3, 4);
                 TransformHeadings(document, 2, 3);
                 TransformHeadings(document, 1, 2);
@@ -697,7 +697,9 @@ namespace PnP.Core.Modernization.Transform
                 var colorClasses = fromNode.ClassList.Where(IsTextColorClass).ToArray();
                 string foregroundColor = fromNode.GetStyle().GetColor();
                 string backgroundColor = fromNode.GetStyle().GetBackgroundColor();
-                bool preserveHeadingAnchor = to != 0 && !string.IsNullOrEmpty(fromNode.Id);
+                // Classic editors also use blank headings as spacers, not navigation targets.
+                bool renderHeading = to != 0 && !string.IsNullOrWhiteSpace(fromNode.TextContent);
+                bool preserveHeadingAnchor = renderHeading && !string.IsNullOrEmpty(fromNode.Id);
                 if (preserveHeadingAnchor || colorClasses.Length > 0 ||
                     !string.IsNullOrEmpty(foregroundColor) || !string.IsNullOrEmpty(backgroundColor))
                 {
@@ -723,7 +725,7 @@ namespace PnP.Core.Modernization.Transform
                     fromNode.AppendChild(headingContent);
                 }
 
-                if (to == 0)
+                if (!renderHeading)
                 {
                     // wrap the content inside a div so that further formatting processing will pick it up
                     var newElement = document.CreateElement("div");

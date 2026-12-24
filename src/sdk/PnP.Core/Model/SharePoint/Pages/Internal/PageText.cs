@@ -145,7 +145,7 @@ namespace PnP.Core.Model.SharePoint
             html.Append($@"<div {TextRteAttribute}=""{Rte}"">");
             if (!string.IsNullOrEmpty(Text))
             {
-                if (Regex.IsMatch(Text.Trim(), @"^<(p|h1|h2|h3|h4|ul|blockquote|pre)(\s+[^>]*)?>\s*", RegexOptions.IgnoreCase))
+                if (Regex.IsMatch(Text.Trim(), @"^<(p|h1|h2|h3|h4|h5|ul|blockquote|pre)(\s+[^>]*)?>\s*", RegexOptions.IgnoreCase))
                 {
                     html.Append(Text);
                 }

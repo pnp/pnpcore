@@ -329,7 +329,7 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
                 new[] { observer.Object },
                 imageLookup: _ => throw new AssertFailedException("An image without a source must not be looked up"),
                 importExternalImage: _ => throw new AssertFailedException("An image without a source must not be imported"));
-            var html = $"<p>before<a href=\"/details\">link<img {attributes} alt=\"missing\" style=\"width: 42px; height: 21px\"></a>after</p>";
+            var html = $"<p>before<a href=\"/details\">link<img {attributes} alt=\"\" style=\"width: 42px; height: 21px\"></a>after</p>";
             var result = transformator.Transform(html, externalImagesOnly);
 
             Assert.AreEqual("<p>before<a href=\"/details\">link</a>after</p>", result);
@@ -339,6 +339,31 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
                 entry.Message.Contains("source HTML"))), Times.Once);
             observer.Verify(log => log.Warning(It.IsAny<LogEntry>()), Times.Once);
             page.Verify(p => p.GetInlineImage(It.IsAny<IPageText>(), It.IsAny<string>(), It.IsAny<PageImageOptions>()), Times.Never);
+        }
+
+        [TestMethod]
+        public void Transform_SourcelessImageKeepsAlternativeTextInPlaceWithoutAddingMarkup()
+        {
+            var transformator = CreateTransformator(CreatePage());
+            const string html = "<p>Before <a href='/details'><img alt='A &amp; B &lt;em&gt;'></a> " +
+                "<img src=' ' alt='Diagnostic'> after</p>";
+            var result = transformator.Transform(html);
+
+            Assert.AreEqual("<p>Before <a href=\"/details\">A &amp; B &lt;em&gt;</a> Diagnostic after</p>", result);
+            Assert.AreEqual(result, transformator.Transform(result, externalImagesOnly: true));
+        }
+
+        [DataTestMethod]
+        [DataRow("alt='  '")]
+        [DataRow("alt='icon' role='presentation'")]
+        [DataRow("alt='icon' role='none'")]
+        [DataRow("alt='icon' aria-hidden='true'")]
+        [DataRow("alt='icon' hidden")]
+        [DataRow("alt='icon' hidden='false' src=' '")]
+        public void Transform_DecorativeSourcelessImageDoesNotAddText(string attributes)
+        {
+            Assert.AreEqual("<p>Before after</p>",
+                CreateTransformator(CreatePage()).Transform($"<p>Before <img {attributes}>after</p>"));
         }
 
         [DataTestMethod]
@@ -675,7 +700,7 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
         }
 
         [TestMethod]
-        public void ContentMapping_RemovesFourSourcelessImagesAndConvertsFourValidImages()
+        public void ContentMapping_KeepsOnlySourcelessImageFallbackTextAndConvertsValidImages()
         {
             using (var context = CreateContext())
             {
@@ -684,7 +709,7 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
                 var observer = new Mock<ILogObserver>();
                 var information = new PageTransformationInformation(null);
                 var html = $"<p>before<img src='{ImageUrl}' alt='one' width='160' height='80'><img></p>" +
-                    $"<table><tr><td><img src=''><img src='{ImageUrl}' alt='two' width='160' height='80'></td></tr></table>" +
+                    $"<table><tr><td><img src='' alt='diagnostic'><img src='{ImageUrl}' alt='two' width='160' height='80'></td></tr></table>" +
                     $"<ul><li><img src=' \t '><img src='{ImageUrl}' alt='three' width='160' height='80'></li></ul>" +
                     $"<p><img style='width:1072px'><img src='{ImageUrl}' alt='four' width='160' height='80'>after</p>";
 
@@ -703,7 +728,7 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
                         document.QuerySelectorAll(".imagePlugin").Select(image => image.GetAttribute("data-alttext")).ToArray());
                     Assert.AreEqual(1, document.QuerySelectorAll("td > .imagePlugin").Length);
                     Assert.AreEqual(1, document.QuerySelectorAll("li > .imagePlugin").Length);
-                    Assert.AreEqual("beforeafter", document.Body.TextContent);
+                    Assert.AreEqual("beforediagnosticafter", document.Body.TextContent);
                 }
                 page.Verify(p => p.GetInlineImage(null, ImageUrl, It.IsAny<PageImageOptions>()), Times.Exactly(4));
                 observer.Verify(log => log.Warning(It.Is<LogEntry>(entry =>

@@ -17,7 +17,7 @@ namespace PnP.Core.Modernization.Test.Transform.RichText
         [DataRow("h1", "h2")]
         [DataRow("h2", "h3")]
         [DataRow("h3", "h4")]
-        [DataRow("h4", "div")]
+        [DataRow("h4", "h5")]
         [DataRow("h5", "div")]
         [DataRow("h6", "div")]
         public void Transform_PreservesStruckHeadings(string sourceTag, string targetTag)

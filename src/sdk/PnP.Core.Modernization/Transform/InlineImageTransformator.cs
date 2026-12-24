@@ -108,7 +108,20 @@ namespace PnP.Core.Modernization.Transform
                     var source = image.GetAttribute("src");
                     if (string.IsNullOrWhiteSpace(source))
                     {
-                        image.Remove();
+                        var alt = image.GetAttribute("alt");
+                        var role = image.GetAttribute("role");
+                        if (string.IsNullOrWhiteSpace(alt) ||
+                            image.HasAttribute("hidden") ||
+                            string.Equals(role, "presentation", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(role, "none", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(image.GetAttribute("aria-hidden"), "true", StringComparison.OrdinalIgnoreCase))
+                        {
+                            image.Remove();
+                        }
+                        else
+                        {
+                            image.Parent.ReplaceChild(document.CreateTextNode(alt), image);
+                        }
                         changed = true;
                         LogWarning("Removed a rich-text image with a missing, empty or whitespace-only src attribute in the source HTML. No image URL was available to migrate.",
                             LogStrings.Heading_ContentTransform);
