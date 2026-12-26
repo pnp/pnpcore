@@ -2,6 +2,7 @@
 using PnP.Core.Services.Core.CSOM.QueryIdentities;
 using PnP.Core.Services.Core.CSOM.Utils;
 using PnP.Core.Services.Core.CSOM.Utils.Model;
+using System;
 using System.Collections.Generic;
 
 namespace PnP.Core.Services.Core.CSOM.Requests.Web
@@ -11,6 +12,8 @@ namespace PnP.Core.Services.Core.CSOM.Requests.Web
         public object Result { get; set; }
 
         internal string ObjectId { get; set; } = "";
+
+        internal Guid? ExpectedFileId { get; set; }
 
         internal string SiteId { get; set; }
 
@@ -28,6 +31,28 @@ namespace PnP.Core.Services.Core.CSOM.Requests.Web
             int propertiesId = idProvider.GetActionId();
 
             List<ActionObjectPath> actionPaths = new();
+            string webIdentity = $"121a659f-e03e-2000-4281-1212829d67dd|740c6a0b-85e2-48a0-a494-e0f1759d4aa7:site:{SiteId}:web:{WebId}";
+            Identity target;
+            if (ExpectedFileId is Guid fileId)
+            {
+                // Resolve the file within the write request, not through a potentially reused URL.
+                var web = new Identity { Id = idProvider.GetActionId(), Name = webIdentity };
+                actionPaths.Add(new ActionObjectPath { ObjectPath = web });
+                target = new ObjectPathMethod
+                {
+                    Id = IdentityPath,
+                    ParentId = web.Id,
+                    Name = "GetFileById",
+                    Parameters = new MethodParameter
+                    {
+                        Properties = new List<Parameter> { new Parameter { Type = "Guid", Value = fileId } }
+                    }
+                };
+            }
+            else
+            {
+                target = new Identity { Id = IdentityPath, Name = webIdentity + ObjectId };
+            }
 
             foreach (CSOMItemField field in FieldsToUpdate)
             {
@@ -62,11 +87,7 @@ namespace PnP.Core.Services.Core.CSOM.Requests.Web
                     Name = "Update",
                     Parameters = new List<Parameter>()
                 },
-                ObjectPath = new Identity()
-                {
-                    Id = IdentityPath,
-                    Name = $"121a659f-e03e-2000-4281-1212829d67dd|740c6a0b-85e2-48a0-a494-e0f1759d4aa7:site:{SiteId}:web:{WebId}{ObjectId}"
-                }
+                ObjectPath = target
             });
 
             return actionPaths;

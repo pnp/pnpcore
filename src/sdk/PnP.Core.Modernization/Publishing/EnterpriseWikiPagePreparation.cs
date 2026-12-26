@@ -108,7 +108,7 @@ namespace PnP.Core.Modernization.Publishing
             }
             requiredFields.Add(category);
 
-            var libraryUrl = UrlUtility.Combine(web.ServerRelativeUrl, "SitePages");
+            var libraryUrl = MappingUrl.Combine(web.ServerRelativeUrl, "SitePages");
             web.Lists.LoadBatch(l => l.Id,l => l.RootFolder.QueryProperties(f => f.ServerRelativeUrl));
             context.Execute();
             IList library = web.Lists.AsRequested().FirstOrDefault(l =>

@@ -137,7 +137,7 @@ namespace PnP.Core.Modernization.Publishing
 
                                     if (!targetSitePagesLibraryLoaded)
                                     {
-                                        var sitePagesServerRelativeUrl = UrlUtility.Combine(targetClientContext.Web.ServerRelativeUrl, "sitepages");
+                                        var sitePagesServerRelativeUrl = MappingUrl.Combine(targetClientContext.Web.ServerRelativeUrl, "sitepages");
                                         targetSitePagesLibrary = this.targetClientContext.Web.GetList(sitePagesServerRelativeUrl);
                                         targetSitePagesLibrary.Fields.LoadBatch(f => f.Id,f => f.Title,f => f.Hidden,f => f.InternalName,f => f.DefaultValue,f => f.Required,f => f.TypeAsString);
                                         this.targetClientContext.Execute();
