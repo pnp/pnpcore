@@ -1,4 +1,4 @@
-# Site Collections
+﻿# Site Collections
 
 The Core SDK Admin library provides SharePoint Admin security related APIs for enumerating, creating, updating and deleting site collections.
 
@@ -146,6 +146,33 @@ using (var newSiteContext = await context.GetSiteCollectionManager().CreateSiteC
 ```
 
 So depending on what `Options` object you pass into the `CreateSiteCollection` method a different type of site collection will be created. The constructors of the respective `Options` classes will ensure you're providing the minimally needed information needed to create the site collection, additional input can always be provided via the other `Options` class attributes.
+
+### Creating a group connected team site in an administrative unit
+
+A group connected team site is created by first creating its Microsoft 365 group via Microsoft Graph. Setting the `AdministrativeUnitId` property on `TeamSiteOptions` creates that group inside the given [Entra ID administrative unit](https://learn.microsoft.com/entra/identity/role-based-access-control/administrative-units) rather than at the root of the directory:
+
+```csharp
+var teamSiteToCreate = new TeamSiteOptions("mynewsite", "My new site")
+{
+    Description = "My site description",
+    Owners = new string[] { "ann@contoso.onmicrosoft.com" },
+    AdministrativeUnitId = Guid.Parse("4ec4b4dc-a83e-4a01-9b09-ff4b77b0d80d")
+};
+
+using (var newSiteContext = await context.GetSiteCollectionManager().CreateSiteCollectionAsync(teamSiteToCreate))
+{
+    // Do work on the created site collection via the newSiteContext
+};
+```
+
+> [!Important]
+> Next to the permissions needed to create a Microsoft 365 group the caller needs the `AdministrativeUnit.Read.All` permission. Using application permissions that is all that is required, `Group.Create` plus `AdministrativeUnit.Read.All` is sufficient and no directory role has to be assigned to the application. When using delegated permissions the signed in user additionally needs a **Groups Administrator** or **User Administrator** role, assigned either tenant wide or at the scope of the target administrative unit.
+
+> [!Note]
+> Placing the group as part of the create is the least privileged option. Creating through the administrative unit needs only `AdministrativeUnit.Read.All`, whereas adding an already created group to the unit afterwards needs `AdministrativeUnit.ReadWrite.All`, which grants write access to every administrative unit in the tenant. For a user whose role is scoped to a single administrative unit it is also the only route available, since such a user cannot create groups at the root of the directory.
+
+> [!Note]
+> `AdministrativeUnitId` only applies to `TeamSiteOptions`. The other site collection types do not create a Microsoft 365 group, and group connecting an existing site via `ConnectSiteToGroupOptions` runs through a SharePoint endpoint that does not accept an administrative unit.
 
 ### Controlling the site collection creation behavior
 

@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Microsoft.Extensions.Configuration;
 using PnP.Core.Admin.Model.Microsoft365;
 using PnP.Core.Admin.Model.SharePoint;
 using PnP.Core.Admin.Model.Teams;
@@ -11,6 +12,7 @@ using PnP.Core.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -671,6 +673,102 @@ namespace PnP.Core.Admin.Test.SharePoint
         }
 
 
+
+        [TestMethod]
+        public async Task CreateTeamSiteInAdministrativeUnitUsingApplicationPermissions()
+        {
+            //TestCommon.Instance.Mocking = false;
+            TestCommon.Instance.UseApplicationPermissions = true;
+
+            // Create the site collection
+            Guid createdGroupId = Guid.Empty;
+            try
+            {
+                using (var context = await TestCommon.Instance.GetContextAsync(TestCommon.NoGroupTestSite))
+                {
+                    // Determine the user to set as owner
+                    await context.Web.LoadAsync(p => p.AssociatedOwnerGroup.QueryProperties(p => p.Users));
+                    var user = context.Web.AssociatedOwnerGroup.Users.AsRequested().FirstOrDefault();
+
+                    // Persist the used site url and administrative unit as we need to have the same
+                    // values when we run an offline test
+                    string alias;
+                    string administrativeUnitId;
+                    if (!TestCommon.Instance.Mocking)
+                    {
+                        administrativeUnitId = TestCommon.GetConfigurationSettings().GetValue<string>("PnPCore:TestAdministrativeUnitId");
+                        Assert.IsFalse(string.IsNullOrEmpty(administrativeUnitId),
+                            "Add PnPCore:TestAdministrativeUnitId to your appsettings file to run this test live");
+
+                        alias = $"pnpcoresdktestteamsiteau{Guid.NewGuid().ToString().Replace("-", "")}";
+                        Dictionary<string, string> properties = new Dictionary<string, string>
+                        {
+                            { "Alias", alias },
+                            { "AdministrativeUnitId", administrativeUnitId }
+                        };
+                        TestManager.SaveProperties(context, properties);
+                    }
+                    else
+                    {
+                        var properties = TestManager.GetProperties(context);
+                        alias = properties["Alias"];
+                        administrativeUnitId = properties["AdministrativeUnitId"];
+                    }
+
+                    TeamSiteOptions teamSiteToCreate = new TeamSiteOptions(alias, "PnP Core SDK Test")
+                    {
+                        Description = "This is a test site collection",
+                        Language = Language.English,
+                        Visibility = GroupVisibility.Private,
+                        Owners = new string[] { user.UserPrincipalName },
+                        AdministrativeUnitId = Guid.Parse(administrativeUnitId)
+                    };
+
+                    SiteCreationOptions siteCreationOptions = new SiteCreationOptions()
+                    {
+                        UsingApplicationPermissions = true,
+                    };
+
+                    using (var newSiteContext = context.GetSiteCollectionManager().CreateSiteCollection(teamSiteToCreate, siteCreationOptions))
+                    {
+                        createdGroupId = newSiteContext.Site.GroupId;
+
+                        Assert.IsTrue(createdGroupId != Guid.Empty);
+
+                        // The site being created is not enough: verify from Graph that the group backing
+                        // it actually became a member of the administrative unit
+                        var apiCall = new ApiCall($"directory/administrativeUnits/{administrativeUnitId}/members/microsoft.graph.group?$select=id", ApiType.Graph);
+                        var response = await (newSiteContext.Web as Web).RawRequestAsync(apiCall, HttpMethod.Get);
+
+                        var members = JsonSerializer.Deserialize<JsonElement>(response.Json).GetProperty("value");
+                        Assert.IsTrue(members.EnumerateArray().Any(m => m.GetProperty("id").GetGuid() == newSiteContext.Site.GroupId));
+                    }
+
+                    if (context.Mode == TestMode.Record)
+                    {
+                        // Add a little delay between creation and deletion
+                        await Task.Delay(TimeSpan.FromSeconds(15));
+                    }
+                }
+            }
+            finally
+            {
+                if (createdGroupId != Guid.Empty)
+                {
+                    using (var context = await TestCommon.Instance.GetContextAsync(TestCommon.NoGroupTestSite, 1))
+                    {
+                        // Deleting the Microsoft 365 group takes the connected site collection with it.
+                        // The SharePoint delete endpoint cannot be used here as it asks the directory
+                        // service to delete the group on the caller's behalf, which is refused when the
+                        // caller is an application.
+                        var deleteCall = new ApiCall($"groups/{createdGroupId}", ApiType.Graph);
+                        await (context.Web as Web).RawRequestAsync(deleteCall, HttpMethod.Delete);
+                    }
+                }
+
+                TestCommon.Instance.UseApplicationPermissions = false;
+            }
+        }
 
         [TestMethod]
         public async Task CreateTeamSiteUsingEmptyDescriptionApplicationPermissions()
