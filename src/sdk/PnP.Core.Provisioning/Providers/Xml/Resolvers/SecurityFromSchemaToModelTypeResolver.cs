@@ -13,11 +13,23 @@ namespace PnP.Core.Provisioning.Providers.Xml.Resolvers
         public string Name => this.GetType().Name;
         public bool CustomCollectionResolver => false;
 
+        private readonly bool _nullWhenMissing;
+
+        public SecurityFromSchemaToModelTypeResolver(bool nullWhenMissing = false)
+        {
+            this._nullWhenMissing = nullWhenMissing;
+        }
+
         public object Resolve(object source, Dictionary<string, IResolver> resolvers = null, bool recursive = false)
         {
-            var result = new ObjectSecurity();
-
             var security = source.GetPublicInstancePropertyValue("Security");
+
+            if (null == security && this._nullWhenMissing)
+            {
+                return (null);
+            }
+
+            var result = new ObjectSecurity();
 
             if (null != security)
             {

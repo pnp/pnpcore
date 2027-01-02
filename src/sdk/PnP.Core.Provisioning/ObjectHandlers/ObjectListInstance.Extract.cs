@@ -132,7 +132,8 @@ namespace PnP.Core.Provisioning.ObjectHandlers
 
                 ListInstance baseTemplateList = FindInBaseTemplate(creationInfo, siteList, webUrl);
 
-                if (baseTemplateList != null && baseTemplateList.Equals(list))
+                if (baseTemplateList != null && baseTemplateList.Equals(list)
+                    && FindListConfiguration(configuration, siteList)?.IncludeItems != true)
                 {
                     continue;
                 }
