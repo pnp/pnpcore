@@ -1672,7 +1672,18 @@ namespace PnP.Core.Model.SharePoint
             return SaveAsync(pageName).GetAwaiter().GetResult();
         }
 
-        public async Task<string> SaveAsync(string pageName = null)
+        public Task<string> SaveAsync(string pageName = null) => SaveCoreAsync(pageName, null, null, null, null);
+
+        // A guarded save either creates a new template file or updates the specified file, never an upsert.
+        internal Task<string> SaveGuardedAsync(string pageName, Guid? expectedFileId, Action<IFile> onCreated,
+            Func<string, Task<IFolder>> ensureFolder, Action<bool> beforeWrite)
+        {
+            if (expectedFileId == Guid.Empty) throw new ArgumentException("An existing file ID is required.", nameof(expectedFileId));
+            return SaveCoreAsync(pageName, expectedFileId, onCreated ?? throw new ArgumentNullException(nameof(onCreated)), ensureFolder, beforeWrite);
+        }
+
+        private async Task<string> SaveCoreAsync(string pageName, Guid? expectedFileId, Action<IFile> onCreated,
+            Func<string, Task<IFolder>> ensureFolder, Action<bool> beforeWrite)
         {
             if (string.IsNullOrEmpty(pageName))
             {
@@ -1741,7 +1752,14 @@ namespace PnP.Core.Model.SharePoint
 
             this.pageName = pageName;
 
-            await EnsurePageListItemAsync(pageName).ConfigureAwait(false);
+            var existing = await EnsurePageListItemAsync(pageName).ConfigureAwait(false);
+            bool MatchesTarget(IFile file, Guid? id) => file == null ? !id.HasValue :
+                file.UniqueId == id && file.ListId == PagesLibrary.Id &&
+                string.Equals(file.ServerRelativeUrl, $"{PagesLibrary.RootFolder.ServerRelativeUrl}/{pageName}", StringComparison.OrdinalIgnoreCase);
+            if (onCreated != null && !MatchesTarget(existing, expectedFileId))
+            {
+                throw new InvalidOperationException("The destination changed before the page could be saved.");
+            }
 
             string serverRelativePageName;
             bool updatingExistingPage = false;
@@ -1755,21 +1773,31 @@ namespace PnP.Core.Model.SharePoint
                 (var folderName, var pageNameWithoutFolder) = PageToPageNameAndFolder(pageName);
                 if (!string.IsNullOrEmpty(folderName))
                 {
-                    folderHostingThePage = await PagesLibrary.RootFolder.EnsureFolderAsync($"{folderName}").ConfigureAwait(false);
+                    folderHostingThePage = ensureFolder == null
+                        ? await PagesLibrary.RootFolder.EnsureFolderAsync(folderName).ConfigureAwait(false)
+                        : await ensureFolder(folderName).ConfigureAwait(false);
                 }
                 else
                 {
                     folderHostingThePage = PagesLibrary.RootFolder;
                 }
 
+                beforeWrite?.Invoke(true);
                 var addedFile = await folderHostingThePage.Files.AddTemplateFileAsync(serverRelativePageName, TemplateFileType.ClientSidePage).ConfigureAwait(false);
+                onCreated?.Invoke(addedFile);
+                if (onCreated != null && !string.Equals(addedFile.ServerRelativeUrl, serverRelativePageName, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("The template was created at an unexpected location.");
 
                 // Since the AddTemplateFile method can alter the page name (# is replaced by -) we need to take that in account
                 pageName = addedFile.ServerRelativeUrl.Replace($"{PagesLibrary.RootFolder.ServerRelativeUrl}/", "");
                 this.pageName = pageName;
 
                 // Get the list item data for the added page
-                await EnsurePageListItemAsync(pageName).ConfigureAwait(false);
+                var created = await EnsurePageListItemAsync(pageName).ConfigureAwait(false);
+                if (onCreated != null && (addedFile.UniqueId == Guid.Empty || !MatchesTarget(created, addedFile.UniqueId)))
+                {
+                    throw new InvalidOperationException("The created page was replaced before its contents could be saved.");
+                }
 
                 // Hanlde the basic page configuration for a new modern page
                 if (LayoutType == PageLayoutType.Spaces)
@@ -1844,14 +1872,7 @@ namespace PnP.Core.Model.SharePoint
                     PageListItem[PageConstants.DescriptionField] = RepostDescription.Length > 300 ? RepostDescription.Substring(0, 300) : RepostDescription;
                 }
 
-                if (updatingExistingPage)
-                {
-                    await PageListItem.SystemUpdateAsync().ConfigureAwait(false);
-                }
-                else
-                {
-                    await PageListItem.UpdateOverwriteVersionAsync().ConfigureAwait(false);
-                }
+                await SaveContentsAsync().ConfigureAwait(false);
 
                 return this.pageName;
             }
@@ -2019,16 +2040,14 @@ namespace PnP.Core.Model.SharePoint
 
             }
 
-            if (updatingExistingPage)
-            {
-                await PageListItem.SystemUpdateAsync().ConfigureAwait(false);
-            }
-            else
-            {
-                await PageListItem.UpdateOverwriteVersionAsync().ConfigureAwait(false);
-            }
-
+            await SaveContentsAsync().ConfigureAwait(false);
             return this.pageName;
+
+            Task SaveContentsAsync()
+            {
+                beforeWrite?.Invoke(false);
+                return updatingExistingPage ? PageListItem.SystemUpdateAsync() : PageListItem.UpdateOverwriteVersionAsync();
+            }
         }
 
         private void SetBannerImageUrlField(string bannerImageUrl)
@@ -2054,10 +2073,10 @@ namespace PnP.Core.Model.SharePoint
                             p => p.Fields.QueryProperties(p => p.InternalName, p => p.FieldTypeKind, p => p.TypeAsString, p => p.Title)
                         )
                     ),
-                    p => p.ServerRelativeUrl, p => p.ListId).ConfigureAwait(false);
+                    p => p.ServerRelativeUrl, p => p.ListId, p => p.UniqueId).ConfigureAwait(false);
         }
 
-        private async Task EnsurePageListItemAsync(string pageName)
+        private async Task<IFile> EnsurePageListItemAsync(string pageName)
         {
             IFile pageFile = await GetPageFileAsync(pageName, PagesLibrary).ConfigureAwait(false);
 
@@ -2090,6 +2109,7 @@ namespace PnP.Core.Model.SharePoint
             {
                 PageListItem = null;
             }
+            return pageFile;
         }
 
         private static Tuple<string, string> PageToPageNameAndFolder(string pageName)

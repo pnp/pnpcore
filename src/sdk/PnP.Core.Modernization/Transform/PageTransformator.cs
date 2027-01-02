@@ -1228,12 +1228,12 @@ namespace PnP.Core.Modernization.Transform
 
                 if (IsBlogPage(pageType))
                 {
-                    var listServerRelativeUrl = UrlUtility.Combine(sourceContext.Web.ServerRelativeUrl, $"lists/{CacheManager.Instance.GetBlogListName(sourceContext)}");
+                    var listServerRelativeUrl = MappingUrl.Combine(sourceContext.Web.ServerRelativeUrl, $"lists/{CacheManager.Instance.GetBlogListName(sourceContext)}");
                     pagesLibrary = sourceContext.Web.GetList(listServerRelativeUrl);
                 }
                 else
                 {
-                    var listServerRelativeUrl = UrlUtility.Combine(sourceContext.Web.ServerRelativeUrl, "SitePages");
+                    var listServerRelativeUrl = MappingUrl.Combine(sourceContext.Web.ServerRelativeUrl, "SitePages");
                     pagesLibrary = sourceContext.Web.GetList(listServerRelativeUrl);
                 }
             }
@@ -1248,7 +1248,7 @@ namespace PnP.Core.Modernization.Transform
             }
 
             PnPContext contextForFile = targetClientContext == null ? sourceClientContext : targetClientContext;
-            var sitePagesServerRelativeUrl = UrlUtility.Combine(contextForFile.Web.ServerRelativeUrl, "sitepages");
+            var sitePagesServerRelativeUrl = MappingUrl.Combine(contextForFile.Web.ServerRelativeUrl, "sitepages");
 
             IFile file = null;
             try

@@ -80,9 +80,12 @@ namespace PnP.Core.Model.SharePoint
             UpdateAsync().GetAwaiter().GetResult();
         }
 
-        public async new Task UpdateAsync()
+        public new Task UpdateAsync() => UpdateAsync(null);
+
+        internal async Task UpdateAsync(Guid? expectedFileId)
         {
             UpdatePropertyBagRequest request = GetUpdatePropertyBag();
+            request.ExpectedFileId = expectedFileId;
             if (request.FieldsToUpdate.Count > 0)
             {
                 ApiCall updatePropertiesCall = new ApiCall(new List<IRequest<object>>() { request })
